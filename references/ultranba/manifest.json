@@ -1,0 +1,25 @@
+{
+  "audit_date": "2026-11-11",
+  "paper": {
+    "title": "UltraNBA: Neural Bundle Adjustment for Pose Refinement in 3D Freehand Ultrasound",
+    "venue": "ICCV Workshops 2025",
+    "doi": "10.1109/ICCVW69036.2025.00458",
+    "url": "https://openaccess.thecvf.com/content/ICCV2025W/APAH/papers/Yesilkaynak_UltraNBA_Neural_Bundle_Adjustment_for_Pose_Refinement_in_3D_Freehand_ICCVW_2025_paper.pdf",
+    "pages": 10,
+    "bytes": 4804696,
+    "sha256": "e7035799b908172215ba06b617bab19dc8538fef16d2f7a4d3bf2878ff8bfb88"
+  },
+  "supplementary_information": {
+    "requested": true,
+    "independent_file_found": false,
+    "cvf_page_has_supp_link": false,
+    "standard_cvf_supplemental_url_status": 404,
+    "note": "The official repository is public reproduction material, not an independent SI file."
+  },
+  "official_repository": {
+    "url": "https://github.com/MrGranddy/UltraNBA",
+    "commit": "2039995608bbea36b10ad4ac6dc8ee2ee054e0f6",
+    "license": "MIT",
+    "contains_synthetic_testing_data": true
+  }
+}

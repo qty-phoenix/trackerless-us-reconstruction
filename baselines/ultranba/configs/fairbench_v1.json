@@ -1,0 +1,46 @@
+{
+  "role": "supplementary_test_time_refinement",
+  "initializer": "same-seed Long-Term best checkpoint",
+  "input_height": 120,
+  "input_width": 160,
+  "source_height": 480,
+  "source_width": 640,
+  "frame_cache": "data/tus-rec2024/preprocessed/two_frame_cnn_fairbench_120x160",
+  "paper_iterations": 500000,
+  "public_config_iterations": 200000,
+  "steps": 200000,
+  "network_depth": 8,
+  "network_width": 128,
+  "frequencies": 16,
+  "coarse_to_fine": [0.1, 0.5],
+  "network_lr": 0.0001,
+  "network_lr_end": 0.00001,
+  "pose_lr": 0.0001,
+  "pose_lr_end": 0.00001,
+  "ssim_weight": 0.75,
+  "max_reflection": 0.34,
+  "stochastic_scatter": true,
+  "ground_truth_pose_available_to_refiner": false,
+  "status": "implementation and full-public-budget single-scan audit complete; cross-scan formal run not justified",
+  "profile": {
+    "scan": "045/LH_Par_C_DtP",
+    "seed": 0,
+    "steps": 200000,
+    "refinement_seconds": 1444.0555982559454,
+    "initial_monitor_loss": 0.591422438621521,
+    "final_monitor_loss": 0.5308990478515625,
+    "initial_metrics_mm": {
+      "GPE": 28.83763131903882,
+      "GLE": 33.63995434974803,
+      "LPE": 0.2033236787408384,
+      "LLE": 0.14816835170878298
+    },
+    "refined_metrics_mm": {
+      "GPE": 29.77914107475018,
+      "GLE": 34.30393997486712,
+      "LPE": 0.5419439232193282,
+      "LLE": 0.506684183880439
+    },
+    "formal_result": false
+  }
+}

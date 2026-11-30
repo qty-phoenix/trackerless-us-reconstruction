@@ -1,0 +1,38 @@
+{
+  "audit_date": "2026-11-11",
+  "paper": {
+    "title": "Geometry aware neural radiance fields for freehand ultrasound reconstruction",
+    "authors": ["Yimeng Dou", "Yin Li", "Tomy Varghese"],
+    "journal": "Biomedical Physics & Engineering Express",
+    "volume": 12,
+    "issue": 4,
+    "article": "045004",
+    "doi": "10.1088/2057-1976/ae74d7",
+    "pmid": "42214381",
+    "pmcid": "PMC13321781",
+    "published_online": "2026-07-01",
+    "license": "CC BY 4.0",
+    "pdf": {
+      "pages": 16,
+      "bytes": 9502722,
+      "sha256": "b80161ff5527ff3cde2f9266b6f4c1c468d146530fa1b108eab73c065be01512"
+    },
+    "jats_xml": {
+      "bytes": 205629,
+      "sha256": "61756e8d03b825cde4b8fbb52144aef485a12f7b6e322af1f8ee5a2be193990a"
+    }
+  },
+  "supplementary_information": {
+    "requested": true,
+    "independent_file_found": false,
+    "jats_supplementary_material_nodes": 0,
+    "jats_media_nodes": 0
+  },
+  "official_repository": {
+    "url": "https://github.com/Alphafrey946/GAU_NERF",
+    "commit": "a2b63cbe64d8477402d1fe542dc1b5fdbe79837e",
+    "files": ["README.md"],
+    "executable_source_available": false,
+    "embargo_end": "2026-12-31"
+  }
+}

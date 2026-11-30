@@ -15,7 +15,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--checkpoint', required=True)
     p.add_argument('--method', choices=('longterm', 'nr_rec_fus', 'moglo_net', 'recon',
-                                        'dc2_net', 'two_frame_cnn'))
+                                        'dc2_net', 'two_frame_cnn', 'cat_flow'))
     p.add_argument('--root', default='data/tus-rec2024')
     p.add_argument('--split', choices=('train', 'val'), default='val')
     p.add_argument('--manifest', default='',
@@ -29,24 +29,48 @@ def main():
     p.add_argument('--rigid-only', action='store_true', help='NR rigid-branch ablation')
     p.add_argument('--online-epochs', type=int, default=None,
                    help='RecON debug/ablation override; formal protocol uses checkpoint value 30')
+    p.add_argument('--cat-flow-stitching', choices=('anchor', 'edge'), default=None,
+                   help='CAT-Flow full-scan policy; edge fuses overlapping adjacent motions')
+    p.add_argument('--cat-longterm-window-edges', choices=('direct', 'adjacent'),
+                   help='Use direct first-frame edges or compose adjacent edges within a CAT Long-Term window')
+    p.add_argument('--window-stride', type=int, default=None,
+                   help='CAT-Flow edge-fusion stride; must be smaller than the checkpoint window')
+    p.add_argument('--ode-samples', type=int, default=None,
+                   help='CAT-Flow independent ODE samples fused on each covered edge')
+    p.add_argument('--zero-noise', action='store_const', const=True, default=None,
+                   help='CAT-Flow deterministic zero initial state instead of Gaussian flow noise')
     p.add_argument('--export-ddfs', action='store_true', help='Write full-resolution GP/GL/LP/LL per scan')
+    p.add_argument('--resume', action='store_true',
+                   help='Continue an interrupted output whose per-scan rows form a valid manifest prefix')
     a = p.parse_args()
     if a.max_scans < 0 or a.chunk_size < 1 or a.cpu_threads < 1:
         p.error('Invalid evaluation limits')
     torch.set_num_threads(a.cpu_threads)
     root, output = Path(a.root), Path(a.output)
-    if (output / 'metrics.json').exists() or (output / 'per_scan.jsonl').exists():
-        raise FileExistsError(f'{output} already has evaluation results; use a new --output')
+    if (output / 'metrics.json').exists():
+        raise FileExistsError(f'{output} already has complete evaluation results')
+    per_scan_path = output / 'per_scan.jsonl'
+    if per_scan_path.exists() and not a.resume:
+        raise FileExistsError(f'{output} has partial evaluation results; use --resume or a new --output')
     manifest = Path(a.manifest) if a.manifest else root / 'manifests' / f'{a.split}.jsonl'
     rows = [json.loads(line) for line in manifest.read_text().splitlines() if line.strip()]
     expected = len(rows) if a.manifest else (72 if a.split == 'val' else 1200)
     if not rows or len(rows) != expected:
         raise ValueError(f'Incomplete manifest {manifest}: {len(rows)}/{expected}')
     selected = rows[:a.max_scans] if a.max_scans else rows
-    predictor = Predictor(a.checkpoint, a.device, a.method, a.rigid_only, a.online_epochs)
-    output.mkdir(parents=True, exist_ok=True)
     results = []
-    for row in selected:
+    if per_scan_path.exists():
+        results = [json.loads(line) for line in per_scan_path.read_text().splitlines()
+                   if line.strip()]
+        completed_ids = [row.get('scan_id') for row in results]
+        expected_ids = [row['id'] for row in selected[:len(results)]]
+        if len(results) > len(selected) or completed_ids != expected_ids:
+            raise ValueError(f'{per_scan_path} is not an exact prefix of {manifest}')
+    predictor = Predictor(a.checkpoint, a.device, a.method, a.rigid_only, a.online_epochs,
+                          a.cat_flow_stitching, a.window_stride, a.ode_samples, a.zero_noise,
+                          cat_longterm_window_edges=a.cat_longterm_window_edges)
+    output.mkdir(parents=True, exist_ok=True)
+    for row in selected[len(results):]:
         started = time.perf_counter()
         # The predictor receives only frames and calibration. Read labels later.
         with h5py.File(root / row['frames_path'], 'r') as source:
@@ -69,7 +93,7 @@ def main():
                   'scoring_seconds': time.perf_counter() - scoring_started}
         results.append(result)
         print(json.dumps(result), flush=True)
-        with (output / 'per_scan.jsonl').open('a') as stream:
+        with per_scan_path.open('a') as stream:
             stream.write(json.dumps(result) + '\n')
         scan_dir = output / row['id']
         scan_dir.mkdir(parents=True, exist_ok=True)
@@ -91,7 +115,17 @@ def main():
                'metric_device': metric_device, 'chunk_size': a.chunk_size,
                'units': 'mm', 'aggregation': 'unweighted mean over scans',
                'pixel_coordinates': 'official x=1..640, y=1..480, x-fastest',
-               'stitching': ('full-sequence adjacent transforms with per-scan online adaptation'
+               'stitching': ('CAT Long-Term regression; stride K-1; '
+                             f'window edges={predictor.cat_longterm_window_edges}'
+                             if predictor.method == 'cat_flow' and predictor.cat_pose_head == 'longterm'
+                             else 'CAT-Flow adjacent-edge pose9 fusion; '
+                             f'stride={predictor.window_stride}; ode_samples={predictor.ode_samples}; '
+                             f'zero_noise={predictor.zero_noise}'
+                             if predictor.method == 'cat_flow' and
+                             predictor.cat_flow_stitching == 'edge' else
+                             'CAT-Flow legacy stride K-1 anchor/retain policy'
+                             if predictor.method == 'cat_flow' else
+                             'full-sequence adjacent transforms with per-scan online adaptation'
                              if predictor.method == 'recon' else
                              'all overlapping windows; average mean-motion estimates on covered edges'
                              if predictor.method == 'dc2_net' else

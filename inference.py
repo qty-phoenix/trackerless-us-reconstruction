@@ -14,6 +14,20 @@ def read_window(frames, start, stop, size, device):
     return F.interpolate(x[:, None], size=size, mode='bilinear', align_corners=False).squeeze(1)
 
 
+def _window_starts(n, window, stride):
+    """Return deterministic starts including a final tail-aligned window."""
+    if n < 2 or window < 2:
+        raise ValueError('Require at least two scan and input frames')
+    if not 1 <= stride < window:
+        raise ValueError('Window stride must be in [1, window-1]')
+    if n <= window:
+        return [0]
+    starts = list(range(0, n - window + 1, stride))
+    if starts[-1] != n - window:
+        starts.append(n - window)
+    return starts
+
+
 def stitch_windows(n, window, predict_window):
     """Anchor each window on an already placed frame; cover short scans and tail.
 
@@ -21,15 +35,8 @@ def stitch_windows(n, window, predict_window):
     Shared policy: stride K-1, final overlapping window, retain existing frames.
     Long-Term uses its (0,j) predictions, preserving within-window long-range edges.
     """
-    if n < 2 or window < 2:
-        raise ValueError('Require at least two scan and input frames')
     global_t = torch.eye(4, dtype=torch.float64).repeat(n, 1, 1)
-    if n <= window:
-        starts = [0]
-    else:
-        starts = list(range(0, n - window + 1, window - 1))
-        if starts[-1] != n - window:
-            starts.append(n - window)
+    starts = _window_starts(n, window, window - 1)
     placed = 0
     for start in starts:
         stop = min(start + window, n)
@@ -42,9 +49,55 @@ def stitch_windows(n, window, predict_window):
     return global_t
 
 
+def stitch_window_edges(n, window, predict_window, stride):
+    """Fuse all overlapping adjacent-edge predictions, then compose a trajectory.
+
+    ``predict_window`` may return either ``[K,4,4]`` or ``[S,K,4,4]``
+    first-frame-relative transforms.  The latter exposes independent generative
+    samples.  Rotation matrices are converted to the CAT-Flow continuous 6-D
+    representation before averaging and are projected back onto SO(3); raw 4x4
+    matrices are never averaged.
+    """
+    from baselines.cat_flow.models import matrix_to_pose9, pose9_to_matrix
+
+    starts = _window_starts(n, window, stride)
+    edge_sum = torch.zeros(n - 1, 9, dtype=torch.float64)
+    edge_count = torch.zeros(n - 1, 1, dtype=torch.float64)
+    for start in starts:
+        stop = min(start + window, n)
+        relative = predict_window(start, stop).detach().cpu().double()
+        if relative.ndim == 3:
+            relative = relative[None]
+        expected = (relative.shape[0], stop - start, 4, 4)
+        if tuple(relative.shape) != expected or not torch.isfinite(relative).all():
+            raise ValueError('Invalid window transforms')
+        adjacent = torch.linalg.inv(relative[:, :-1]) @ relative[:, 1:]
+        pose = matrix_to_pose9(adjacent)
+        edge_sum[start:stop - 1] += pose.sum(0)
+        edge_count[start:stop - 1] += relative.shape[0]
+    if (edge_count == 0).any():
+        raise RuntimeError('Sliding windows did not cover every scan edge')
+    adjacent = pose9_to_matrix(edge_sum / edge_count)
+    trajectory = [torch.eye(4, dtype=torch.float64)]
+    for edge in adjacent:
+        trajectory.append(trajectory[-1] @ edge)
+    return torch.stack(trajectory)
+
+
+def moglo_window_transforms(motion, spatial):
+    """Convert MoGLo adjacent image motions to window-first tool transforms."""
+    from baselines.moglo_net.models import se3_from_vec
+    from baselines.recon.models import chain_relative
+
+    adjacent_image = se3_from_vec(motion)
+    window_image = chain_relative(adjacent_image)
+    return spatial @ window_image @ torch.linalg.inv(spatial)
+
+
 class Predictor:
     def __init__(self, checkpoint, device='cuda', method=None, rigid_only=False,
-                 online_epochs=None):
+                 online_epochs=None, cat_flow_stitching=None, window_stride=None,
+                 ode_samples=None, zero_noise=None, cat_longterm_window_edges=None):
         self.device = select_device(device)
         saved = torch.load(checkpoint, map_location='cpu', weights_only=False)
         self.config = dict(saved.get('config', saved.get('args', {})))
@@ -52,13 +105,50 @@ class Predictor:
         if method is not None and method != inferred:
             raise ValueError(f'Checkpoint method {inferred} does not match {method}')
         self.method = inferred
+        self.cat_longterm_window_edges = cat_longterm_window_edges or 'direct'
+        if cat_longterm_window_edges is not None and (
+                inferred != 'cat_flow' or self.config.get('pose_head') != 'longterm'):
+            raise ValueError('CAT Long-Term window-edge overrides require a CAT Long-Term checkpoint')
+        if self.cat_longterm_window_edges not in ('direct', 'adjacent'):
+            raise ValueError(f'Unknown CAT Long-Term window edges: {self.cat_longterm_window_edges}')
         self.rigid_only = rigid_only
         if online_epochs is not None:
             if self.method != 'recon' or online_epochs < 0:
                 raise ValueError('--online-epochs applies only to RecON and must be nonnegative')
             self.config['online_epochs'] = online_epochs
+        cat_overrides = (cat_flow_stitching is not None or window_stride is not None or
+                         ode_samples is not None or zero_noise is not None)
+        if cat_overrides and self.method != 'cat_flow':
+            raise ValueError('CAT-Flow inference overrides require a CAT-Flow checkpoint')
+        if cat_flow_stitching is not None:
+            self.config['inference_stitching'] = cat_flow_stitching
+        if window_stride is not None:
+            self.config['inference_window_stride'] = window_stride
+        if ode_samples is not None:
+            self.config['inference_ode_samples'] = ode_samples
+        if zero_noise is not None:
+            self.config['inference_zero_noise'] = zero_noise
         self.window = self.config.get('num_samples', 10 if self.method == 'longterm' else 4)
         self.size = self.config.get('height', 120), self.config.get('width', 160)
+        if self.method == 'cat_flow':
+            self.cat_pose_head = self.config.get('pose_head', 'flow')
+            self.cat_flow_stitching = self.config.get('inference_stitching', 'anchor')
+            self.window_stride = int(self.config.get('inference_window_stride', self.window - 1))
+            self.ode_samples = int(self.config.get('inference_ode_samples', 1))
+            self.zero_noise = bool(self.config.get('inference_zero_noise', False))
+            if self.cat_flow_stitching not in ('anchor', 'edge'):
+                raise ValueError('CAT-Flow inference_stitching must be anchor or edge')
+            if not 1 <= self.window_stride < self.window:
+                raise ValueError('CAT-Flow inference_window_stride must be in [1, num_samples-1]')
+            if self.ode_samples < 1:
+                raise ValueError('CAT-Flow inference_ode_samples must be positive')
+            if self.cat_flow_stitching == 'anchor' and self.window_stride != self.window - 1:
+                raise ValueError('A custom window stride requires CAT-Flow edge stitching')
+            if self.cat_flow_stitching == 'anchor' and self.ode_samples != 1:
+                raise ValueError('Multiple ODE samples require CAT-Flow edge stitching')
+            if self.cat_pose_head == 'longterm' and (self.cat_flow_stitching != 'anchor'
+                                                    or self.zero_noise):
+                raise ValueError('CAT Long-Term uses deterministic anchor stitching')
         if self.method == 'longterm':
             self.model = LongTermEfficientNet(num_samples=self.window)
         elif self.method == 'moglo_net':
@@ -80,9 +170,12 @@ class Predictor:
             self.model = TwoFrameCNN(self.config.get('dropout', .25),
                                      self.config.get('height', 128),
                                      self.config.get('width', 128))
+        elif self.method == 'cat_flow':
+            from baselines.cat_flow.models import CATFlowModel
+            self.model = CATFlowModel(self.config)
         else:
             raise ValueError(f'Unknown method {self.method}')
-        self.model.load_state_dict(saved['model'])
+        self.model.load_state_dict(saved.get('model_ema', saved['model']))
         self.model.to(self.device).eval()
         self.online_bank = saved.get('online_bank')
         self.recon_initial_state = saved['model'] if self.method == 'recon' else None
@@ -97,20 +190,49 @@ class Predictor:
         if self.method == 'two_frame_cnn':
             return self._predict_two_frame_cnn(frames, data_path_calib)
 
+        moglo_spatial = None
+        if self.method == 'moglo_net':
+            _, moglo_spatial = calibration_tensors(data_path_calib, self.device,
+                                                    dtype=torch.float32)
+        cat_spatial = None
+        if self.method == 'cat_flow' and self.cat_pose_head != 'longterm':
+            _, cat_spatial = calibration_tensors(data_path_calib, self.device,
+                                                  dtype=torch.float32)
+
         def window_prediction(start, stop):
             x = read_window(frames, start, stop, self.size, self.device)
             length = len(x)
             if length < self.window:
                 x = torch.cat((x, x[-1:].expand(self.window - length, -1, -1)))
-            if self.method == 'longterm':
+            if self.method == 'longterm' or (
+                    self.method == 'cat_flow' and self.cat_pose_head == 'longterm'):
                 transforms = euler_xyz_to_matrix(self.model(x[None]))[0]
                 pairs = pair_samples(self.window, self.window - 1)
+                if self.cat_longterm_window_edges == 'adjacent':
+                    from baselines.recon.models import chain_relative
+                    adjacent_edges = pairs[:, 1] - pairs[:, 0] == 1
+                    return chain_relative(transforms[adjacent_edges])[:length]
                 relative = transforms[pairs[:, 0] == 0]
             elif self.method == 'moglo_net':
-                from baselines.moglo_net.models import se3_from_vec
                 scale = torch.as_tensor(self.config['motion_scale'], device=self.device, dtype=x.dtype)
                 predictions, _, _ = self.model(x[None, :, None])
-                relative = se3_from_vec(predictions.mean(1)[0] * scale)
+                motion = predictions.mean(1)[0] * scale
+                return moglo_window_transforms(motion, moglo_spatial)[:length]
+            elif self.method == 'cat_flow':
+                from baselines.cat_flow.models import chain_pose_deltas
+                # Match the uint8 cache used in training exactly, then use a
+                # deterministic per-window noise draw for auditable ODE sampling.
+                x = x.mul(255).round_().div_(255)
+                generator = torch.Generator(device=self.device)
+                generator.manual_seed(int(self.config.get('seed', 0)) + start * 1000003 + length)
+                pose = self.model.sample(
+                    x[None], self.config.get('ode_steps', 50), generator,
+                    0. if self.zero_noise else self.config.get('flow_noise_sigma', 1.),
+                    num_samples=self.ode_samples)[0]
+                window_image = chain_pose_deltas(
+                    pose, self.config.get('translation_scale_mm', 1.))
+                window_tool = cat_spatial @ window_image @ torch.linalg.inv(cat_spatial)
+                return window_tool[..., :length, :, :]
             else:
                 from baselines.nr_rec_fus.models.rigid_pose import se3_from_vec
                 relative = se3_from_vec(self.model.rigid(x[None]))[0]
@@ -118,7 +240,11 @@ class Predictor:
             return torch.cat((identity, relative))[:length]
 
         with torch.no_grad():
-            global_t = stitch_windows(len(frames), self.window, window_prediction)
+            if self.method == 'cat_flow' and self.cat_flow_stitching == 'edge':
+                global_t = stitch_window_edges(len(frames), self.window, window_prediction,
+                                               self.window_stride)
+            else:
+                global_t = stitch_windows(len(frames), self.window, window_prediction)
             scale, spatial = calibration_tensors(data_path_calib, dtype=torch.float64)
             prediction = ScanPrediction(global_t, scale, spatial)
             if self.method == 'nr_rec_fus' and not self.rigid_only:

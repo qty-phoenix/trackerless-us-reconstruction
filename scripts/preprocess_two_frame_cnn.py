@@ -42,8 +42,9 @@ def main():
     parser.add_argument('--height', type=int, default=128)
     parser.add_argument('--width', type=int, default=128)
     args = parser.parse_args()
-    if args.batch_size < 1 or (args.height, args.width) not in ((128, 128), (120, 160)):
-        parser.error('Require a positive batch and either 128x128 or 120x160 output')
+    if args.batch_size < 1 or (args.height, args.width) not in (
+            (128, 128), (120, 160), (224, 224)):
+        parser.error('Require a positive batch and a supported output size')
     root, index_root, output = map(Path, (args.root, args.preprocessed, args.output))
     device = select_device(args.device)
     output.mkdir(parents=True, exist_ok=True)

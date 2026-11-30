@@ -1,0 +1,21 @@
+{
+  "role": "supplementary_test_time_refinement",
+  "base": "fairbench_v1.json",
+  "purpose": "prevent frame-to-frame pose jitter without test-label access",
+  "steps": 200000,
+  "pose_control_stride": 1,
+  "pose_rotation_scale_mm": 50.0,
+  "pose_magnitude_weight": 0.0005,
+  "pose_velocity_weight": 0.05,
+  "pose_acceleration_weight": 0.02,
+  "pose_rotation_lr_scale": 1.0,
+  "pose_translation_lr_scale": 1.0,
+  "pose_warmup_steps": 0,
+  "field_lr_after_warmup_scale": 1.0,
+  "acceptance_monitor_frames": 9,
+  "minimum_relative_pose_improvement": 0.01,
+  "pose_application_enabled": false,
+  "ground_truth_pose_available_to_refiner": false,
+  "selection": "chosen from cumulative 5k ablation; validated on three manifest-prefix scans",
+  "status": "validation observability audit found no nontrivial safe photometric threshold; optimize for research audit only and always return the initializer"
+}

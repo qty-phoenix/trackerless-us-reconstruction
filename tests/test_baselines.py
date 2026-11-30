@@ -1,4 +1,5 @@
 import json
+import inspect
 from pathlib import Path
 import tempfile
 import unittest
@@ -7,7 +8,7 @@ import numpy as np
 import torch
 from geometry import (ScanPrediction, image_points, landmark_ddfs, score_scan,
                       global_from_labels, local_from_global)
-from inference import stitch_windows
+from inference import moglo_window_transforms, stitch_window_edges, stitch_windows
 from datasets.longterm import LongTermDataset
 from baselines.nr_rec_fus.datasets.nr_rec_dataset import NRRecDataset
 from baselines.nr_rec_fus.models.rigid_pose import se3_from_vec
@@ -24,6 +25,17 @@ from baselines.dc2_net.train import margin_ranking_loss, pearson_case_loss
 from baselines.two_frame_cnn.models import TwoFrameCNN
 from baselines.two_frame_cnn.dataset import TwoFrameDataset
 from baselines.two_frame_cnn.train import motion_labels as two_frame_motion_labels
+from baselines.ultranba.models import BARFField, PoseCorrections, se3_exp as ultranba_se3_exp
+from baselines.ultranba.refine import (UltraNBAConfig, UltraNBARefiner,
+                                      apply_pose_corrections)
+from baselines.ultranba.rendering import linear_probe_rays, render_acoustic
+from baselines.gau_nerf.models import (GAUField, GAUPoseCorrections,
+                                       GeometryAwareGradient, pose_delta)
+from baselines.gau_nerf.refine import (GAUNeRFConfig, GAUNeRFRefiner,
+                                      apply_pose_corrections as apply_gau_corrections)
+from baselines.gau_nerf.rendering import (SeparablePSF, linear_probe_points,
+                                         render_acoustic as render_gau_acoustic)
+from baselines.pose_refinement import SmoothPoseTable, temporal_pose_losses
 
 
 class GeometryTests(unittest.TestCase):
@@ -79,6 +91,66 @@ class GeometryTests(unittest.TestCase):
             torch.testing.assert_close(actual, expected)
             self.assertEqual(calls[-1][1], n)
 
+    def test_overlapping_edge_fusion_recovers_oracle_and_covers_tail(self):
+        for n in (2, 4, 5, 7, 8, 11):
+            params = torch.zeros(n, 6, dtype=torch.float64)
+            params[:, :3] = torch.arange(n, dtype=torch.float64)[:, None] * torch.tensor([1., -.2, .3])
+            params[:, 3:] = torch.arange(n, dtype=torch.float64)[:, None] * torch.tensor([.02, -.03, .05])
+            expected = se3_from_vec(params)
+            calls = []
+            def predict(start, stop):
+                calls.append((start, stop))
+                relative = torch.linalg.inv(expected[start]) @ expected[start:stop]
+                return torch.stack((relative, relative))
+            actual = stitch_window_edges(n, 4, predict, stride=2)
+            torch.testing.assert_close(actual, expected, atol=1e-6, rtol=1e-6)
+            self.assertEqual(calls[-1][1], n)
+
+    def test_edge_fusion_averages_pose9_and_is_deterministic(self):
+        from baselines.cat_flow.models import matrix_to_pose9, pose9_to_matrix
+
+        edge_a = se3_from_vec(torch.tensor([[1., 0., 0., 0., 0., .1]], dtype=torch.float64))[0]
+        edge_b = se3_from_vec(torch.tensor([[3., 0., 0., 0., 0., .3]], dtype=torch.float64))[0]
+        identity = torch.eye(4, dtype=torch.float64)
+        calls = []
+        def predict(start, stop):
+            calls.append((start, stop))
+            edge = edge_a if len(calls) == 1 else edge_b
+            relative = [identity]
+            for _ in range(start + 1, stop):
+                relative.append(relative[-1] @ edge)
+            return torch.stack(relative)
+        first = stitch_window_edges(5, 4, predict, stride=2)
+        expected_middle = pose9_to_matrix(
+            (matrix_to_pose9(edge_a) + matrix_to_pose9(edge_b)) / 2)
+        torch.testing.assert_close(torch.linalg.inv(first[2]) @ first[3], expected_middle)
+        calls.clear()
+        second = stitch_window_edges(5, 4, predict, stride=2)
+        torch.testing.assert_close(first, second)
+
+    def test_edge_fusion_rejects_uncovered_stride(self):
+        with self.assertRaises(ValueError):
+            stitch_window_edges(8, 4, lambda start, stop: torch.eye(4).repeat(stop-start, 1, 1), 4)
+
+    def test_moglo_adjacent_image_motion_becomes_window_first_tool_motion(self):
+        motion = torch.tensor([[1., 0., 0., 0., 0., .25],
+                               [0., 2., 0., .15, 0., 0.],
+                               [-1., 0., 3., 0., -.2, 0.]], dtype=torch.float64)
+        adjacent = se3_from_vec(motion)
+        expected_image = torch.stack((torch.eye(4, dtype=torch.float64),
+                                      adjacent[0],
+                                      adjacent[0] @ adjacent[1],
+                                      adjacent[0] @ adjacent[1] @ adjacent[2]))
+        # Nonidentity image-to-tool calibration makes a missing conjugation visible.
+        spatial = torch.tensor([[0., -1., 0., 7.],
+                                [1., 0., 0., -3.],
+                                [0., 0., 1., 2.],
+                                [0., 0., 0., 1.]], dtype=torch.float64)
+        expected_tool = spatial @ expected_image @ torch.linalg.inv(spatial)
+        actual = moglo_window_transforms(motion, spatial)
+        torch.testing.assert_close(actual, expected_tool)
+        torch.testing.assert_close(actual[0], torch.eye(4, dtype=torch.float64))
+
     def test_nonrigid_identity_anchor_and_zero_field_reduction(self):
         eye = torch.eye(4, dtype=torch.float64)
         g = eye.repeat(3, 1, 1)
@@ -106,6 +178,181 @@ class GeometryTests(unittest.TestCase):
 
 
 class TrainingTests(unittest.TestCase):
+    def test_gau_nerf_anchor_calibration_and_no_label_interface(self):
+        spatial = torch.tensor([[0., -1., 0., 7.], [1., 0., 0., -3.],
+                                [0., 0., 1., 2.], [0., 0., 0., 1.]], dtype=torch.float64)
+        tool = torch.eye(4, dtype=torch.float64).repeat(3, 1, 1)
+        tool[1, 0, 3], tool[2, 1, 3] = 2, 4
+        initializer = ScanPrediction(tool, torch.diag(torch.tensor(
+            [.2, .3, 1., 1.], dtype=torch.float64)), spatial)
+        zero = torch.zeros(3, 6, dtype=torch.float64)
+        reduced = apply_gau_corrections(initializer, zero)
+        torch.testing.assert_close(reduced.tool_global, initializer.tool_global)
+        correction = zero.clone()
+        correction[1, 3] = 1
+        refined = apply_gau_corrections(initializer, correction)
+        torch.testing.assert_close(refined.tool_global[0], initializer.tool_global[0])
+        self.assertFalse(torch.allclose(refined.tool_global[1], initializer.tool_global[1]))
+        poses = GAUPoseCorrections(3)
+        torch.testing.assert_close(poses.all_values()[0], torch.zeros(6))
+        self.assertNotIn('target', inspect.signature(GAUNeRFRefiner.refine).parameters)
+
+    def test_gau_nerf_gradient_schedule_and_pose_only_hook(self):
+        smoother = GeometryAwareGradient(10, .4)
+        self.assertEqual([smoother.weight(i) for i in (0, 3, 4, 10)], [0., 0., .4, 1.])
+        torch.testing.assert_close(smoother.transform(torch.tensor([2.]), 0), torch.tensor([2.]))
+        torch.testing.assert_close(smoother.transform(torch.tensor([6.]), 1), torch.tensor([4.]))
+        torch.testing.assert_close(smoother.transform(torch.tensor([10.]), 5), torch.tensor([9.]))
+        # The coordinate hook changes the pose path but not the direct field-parameter path.
+        smoother = GeometryAwareGradient(10, .4)
+        smoother.previous[None] = torch.tensor([2.])
+        pose = torch.tensor([3.], requires_grad=True)
+        field_weight = torch.tensor([5.], requires_grad=True)
+        coordinates = smoother.attach(pose * 1, 1)
+        (coordinates * field_weight).sum().backward()
+        self.assertEqual(pose.grad.item(), 3.5)  # average of current 5 and previous 2
+        self.assertEqual(field_weight.grad.item(), 3.)
+
+        keyed = GeometryAwareGradient(10, .4)
+        keyed.transform(torch.tensor([2.]), 0, key=3)
+        # A different frame must not inherit frame 3's gradient.
+        torch.testing.assert_close(keyed.transform(torch.tensor([8.]), 1, key=4),
+                                   torch.tensor([8.]))
+        torch.testing.assert_close(keyed.transform(torch.tensor([6.]), 1, key=3),
+                                   torch.tensor([4.]))
+
+    def test_smooth_pose_controls_regularization_and_projection(self):
+        table = SmoothPoseTable(9, control_stride=4)
+        self.assertEqual(table.num_controls, 3)
+        with torch.no_grad():
+            table.rotation[:] = torch.tensor([[.1, 0., 0.], [.2, 0., 0.]])
+            table.translation[:] = torch.tensor([[1., 0., 0.], [2., 0., 0.]])
+        values = table.all_values()
+        torch.testing.assert_close(values[0], torch.zeros(6))
+        torch.testing.assert_close(values[4], torch.tensor([.1, 0., 0., 1., 0., 0.]))
+        torch.testing.assert_close(values[8], torch.tensor([.2, 0., 0., 2., 0., 0.]))
+        losses = temporal_pose_losses(values, rotation_scale_mm=10.)
+        self.assertLess(float(losses['pose_acceleration']), 1e-10)
+        table.project_(max_rotation_deg=1., max_translation_mm=.5)
+        self.assertLessEqual(float(torch.linalg.vector_norm(table.rotation, dim=-1).max()),
+                             np.deg2rad(1.) + 1e-7)
+        self.assertLessEqual(float(torch.linalg.vector_norm(table.translation, dim=-1).max()),
+                             .5 + 1e-7)
+
+    def test_gau_nerf_paper_rotation_parameterization_gradients(self):
+        value = torch.zeros(1, 6, requires_grad=True)
+        matrix = pose_delta(value)
+        torch.testing.assert_close(matrix[0], torch.eye(4))
+        (matrix[0, 0, 1] + matrix[0, 0, 3]).backward()
+        self.assertAlmostEqual(value.grad[0, 2].item(), 1.)
+        self.assertAlmostEqual(value.grad[0, 3].item(), 1.)
+
+    def test_gau_nerf_psf_renderer_and_tiny_loss_decrease(self):
+        torch.manual_seed(3)
+        field = GAUField(depth=2, width=16, frequencies=2, c2f=(.1, .5))
+        psf = SeparablePSF(8, 8)
+        expected = torch.tensor([[.0751136, .1238414, .0751136],
+                                 [.1238414, .2041799, .1238414],
+                                 [.0751136, .1238414, .0751136]])
+        torch.testing.assert_close(psf.kernel_at(4, 4), expected, atol=1e-5, rtol=1e-5)
+        points = linear_probe_points(torch.eye(4), torch.diag(torch.tensor(
+            [.5, .75, 1., 1.])), 8, 8)
+        rendered = render_gau_acoustic(field, points, psf, stochastic=False)
+        self.assertEqual(rendered['intensity_map'].shape, (8, 8))
+        rendered['intensity_map'].mean().backward()
+        self.assertTrue(all(p.grad is not None and torch.isfinite(p.grad).all()
+                            for p in [*field.parameters(), *psf.parameters()]))
+        frames = np.full((3, 8, 8), 128, dtype=np.uint8)
+        scale = torch.diag(torch.tensor([.5, .75, 1., 1.], dtype=torch.float64))
+        initializer = ScanPrediction(torch.eye(4, dtype=torch.float64).repeat(3, 1, 1),
+                                     scale, torch.eye(4, dtype=torch.float64))
+        config = GAUNeRFConfig(steps=20, height=8, width=8, source_height=8,
+                               source_width=8, network_depth=2, network_width=16,
+                               frequencies=2, rays_per_update=64, learning_rate=.005,
+                               weight_decay=0, stochastic_masks=False, log_every=20,
+                               pose_control_stride=0,
+                               acceptance_monitor_frames=3,
+                               minimum_relative_pose_improvement=0.,
+                               pose_application_enabled=False)
+        refined, diagnostics = GAUNeRFRefiner(config, 'cpu', 4).refine(frames, initializer)
+        self.assertLess(diagnostics['last_loss'], diagnostics['first_loss'])
+        self.assertLess(diagnostics['final_monitor_loss'], diagnostics['initial_monitor_loss'])
+        torch.testing.assert_close(refined.tool_global, initializer.tool_global,
+                                   rtol=0, atol=0)
+        self.assertFalse(diagnostics['acceptance']['accepted'])
+        self.assertTrue(diagnostics['acceptance']['photometric_gate_accepted'])
+        self.assertFalse(diagnostics['acceptance']['application_enabled'])
+        self.assertEqual(diagnostics['acceptance']['decision_reason'],
+                         'disabled_by_validation_observability_audit')
+        self.assertEqual(diagnostics['resolved_pose_control_stride'], 2)
+        self.assertEqual(diagnostics['optimized_correction'].shape, (3, 6))
+        self.assertTrue(torch.isfinite(refined.tool_global).all())
+
+    def test_ultranba_pose_anchor_calibration_and_zero_reduction(self):
+        spatial = torch.tensor([[0., -1., 0., 7.], [1., 0., 0., -3.],
+                                [0., 0., 1., 2.], [0., 0., 0., 1.]], dtype=torch.float64)
+        tool = torch.eye(4, dtype=torch.float64).repeat(3, 1, 1)
+        tool[1, 0, 3], tool[2, 1, 3] = 2, 4
+        initializer = ScanPrediction(tool, torch.diag(torch.tensor(
+            [.2, .3, 1., 1.], dtype=torch.float64)), spatial)
+        zero = torch.zeros(3, 6, dtype=torch.float64)
+        reduced = apply_pose_corrections(initializer, zero)
+        torch.testing.assert_close(reduced.tool_global, initializer.tool_global)
+        correction = zero.clone()
+        correction[1, 3] = 1
+        refined = apply_pose_corrections(initializer, correction)
+        torch.testing.assert_close(refined.tool_global[0], initializer.tool_global[0])
+        self.assertFalse(torch.allclose(refined.tool_global[1], initializer.tool_global[1]))
+        poses = PoseCorrections(3)
+        torch.testing.assert_close(poses.all_values()[0], torch.zeros(6))
+        self.assertNotIn('target', inspect.signature(UltraNBARefiner.refine).parameters)
+
+    def test_ultranba_field_renderer_and_tiny_loss_decrease(self):
+        torch.manual_seed(3)
+        field = BARFField(depth=2, width=16, frequencies=2, c2f=(.1, .5))
+        transform = torch.eye(4)
+        scale = torch.diag(torch.tensor([.5, .75, 1., 1.]))
+        origins, directions, depth = linear_probe_rays(transform, scale, 8, 8)
+        rendered = render_acoustic(field, origins, directions, depth, 8,
+                                   stochastic_scatter=False)
+        self.assertEqual(rendered['intensity_map'].shape, (8, 8))
+        rendered['intensity_map'].mean().backward()
+        self.assertTrue(all(p.grad is not None and torch.isfinite(p.grad).all()
+                            for p in field.parameters()))
+        frames = np.full((3, 8, 8), 128, dtype=np.uint8)
+        initializer = ScanPrediction(torch.eye(4, dtype=torch.float64).repeat(3, 1, 1),
+                                     scale.double(), torch.eye(4, dtype=torch.float64))
+        config = UltraNBAConfig(steps=20, height=8, width=8, network_depth=2,
+                                network_width=16, frequencies=2, network_lr=.005,
+                                network_lr_end=.005, pose_lr=0, pose_lr_end=0,
+                                source_height=8, source_width=8, ssim_weight=0,
+                                stochastic_scatter=False, log_every=20,
+                                pose_control_stride=0,
+                                acceptance_monitor_frames=3,
+                                minimum_relative_pose_improvement=0.,
+                                pose_application_enabled=False)
+        refined, diagnostics = UltraNBARefiner(config, 'cpu', 4).refine(frames, initializer)
+        self.assertLess(diagnostics['last_loss'], diagnostics['first_loss'])
+        self.assertLess(diagnostics['final_monitor_loss'], diagnostics['initial_monitor_loss'])
+        torch.testing.assert_close(refined.tool_global, initializer.tool_global,
+                                   rtol=0, atol=0)
+        self.assertFalse(diagnostics['acceptance']['accepted'])
+        self.assertTrue(diagnostics['acceptance']['photometric_gate_accepted'])
+        self.assertFalse(diagnostics['acceptance']['application_enabled'])
+        self.assertEqual(diagnostics['acceptance']['decision_reason'],
+                         'disabled_by_validation_observability_audit')
+        self.assertEqual(diagnostics['resolved_pose_control_stride'], 2)
+        self.assertEqual(diagnostics['optimized_correction'].shape, (3, 6))
+        self.assertTrue(torch.isfinite(refined.tool_global).all())
+
+    def test_ultranba_se3_zero_has_rotation_and_translation_gradients(self):
+        value = torch.zeros(1, 6, requires_grad=True)
+        matrix = ultranba_se3_exp(value)
+        torch.testing.assert_close(matrix[0], torch.eye(4))
+        (matrix[0, 0, 1] + matrix[0, 0, 3]).backward()
+        self.assertAlmostEqual(value.grad[0, 2].item(), -1.)
+        self.assertAlmostEqual(value.grad[0, 3].item(), 1.)
+
     def test_recon_motion_inputs_backbone_and_composition(self):
         torch.manual_seed(0)
         motion = torch.tensor([[[1., 2., 3., .1, -.2, .3],

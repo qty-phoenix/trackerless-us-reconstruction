@@ -1,0 +1,49 @@
+{
+  "role": "supplementary_test_time_refinement",
+  "implementation": "paper-based independent adaptation; official code embargoed until 2026-12-31",
+  "initializer": "same-seed Long-Term best checkpoint",
+  "input_height": 120,
+  "input_width": 160,
+  "source_height": 480,
+  "source_width": 640,
+  "frame_cache": "data/tus-rec2024/preprocessed/two_frame_cnn_fairbench_120x160",
+  "steps": 200000,
+  "rays_per_update": 16384,
+  "network_depth": 8,
+  "network_width": 256,
+  "frequencies": 10,
+  "frequencies_evidence": "not reported; BARF-compatible adaptation choice",
+  "coarse_to_fine": [0.1, 0.5],
+  "coarse_to_fine_absolute_steps": [20000, 100000],
+  "gradient_q": 0.4,
+  "learning_rate": 0.001,
+  "adam_betas": [0.9, 0.99],
+  "adam_epsilon": 1e-9,
+  "weight_decay": 1e-5,
+  "loss": "MSE",
+  "psf_kernel_size": 3,
+  "continuous_bernoulli_scatter": true,
+  "ground_truth_pose_available_to_refiner": false,
+  "status": "implementation and full-paper-budget single-scan audit complete; cross-scan formal run not justified",
+  "profile": {
+    "scan": "045/LH_Par_C_DtP",
+    "seed": 0,
+    "steps": 200000,
+    "refinement_seconds": 2580.9272171990015,
+    "initial_monitor_loss": 0.021341931074857712,
+    "final_monitor_loss": 0.0045468490570783615,
+    "initial_metrics_mm": {
+      "GPE": 28.83763131903882,
+      "GLE": 33.63995434974803,
+      "LPE": 0.2033236787408384,
+      "LLE": 0.14816835170878298
+    },
+    "refined_metrics_mm": {
+      "GPE": 28.18434025063632,
+      "GLE": 33.5425680288558,
+      "LPE": 1.7087457853315373,
+      "LLE": 1.6528394257754109
+    },
+    "formal_result": false
+  }
+}
