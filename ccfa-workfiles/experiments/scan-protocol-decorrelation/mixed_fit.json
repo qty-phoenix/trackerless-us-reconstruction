@@ -1,0 +1,34 @@
+[
+  {
+    "input": "texture",
+    "residual_var": 0.0027643090067312375,
+    "scan_var": 0.0007933603813552287,
+    "subject_var": 0.001383643859786834,
+    "reml_objective": -80684.10639420313,
+    "scans": 1207,
+    "subjects": 53,
+    "cells": 14103,
+    "pair_depths": 101532,
+    "planar_reference": 0.206576735,
+    "tilt_reference": 0.0473296436,
+    "formula": "zncc ~ z * C(protocol, Treatment('L')) * C(orientation) * C(depth, Treatment('shallow')) + I(z ** 2) + planar + tilt + z:planar + z:tilt + C(travel) + C(arm)",
+    "optimizer": "nested random-intercept REML",
+    "bootstrap": "4000 subject resamples at fitted variance ratios"
+  },
+  {
+    "input": "raw",
+    "residual_var": 0.00226804866976132,
+    "scan_var": 0.0005421788334408772,
+    "subject_var": 0.0012738130100726451,
+    "reml_objective": -83612.05080399135,
+    "scans": 1207,
+    "subjects": 53,
+    "cells": 14103,
+    "pair_depths": 101532,
+    "planar_reference": 0.206576735,
+    "tilt_reference": 0.0473296436,
+    "formula": "zncc ~ z * C(protocol, Treatment('L')) * C(orientation) * C(depth, Treatment('shallow')) + I(z ** 2) + planar + tilt + z:planar + z:tilt + C(travel) + C(arm)",
+    "optimizer": "nested random-intercept REML",
+    "bootstrap": "4000 subject resamples at fitted variance ratios"
+  }
+]
