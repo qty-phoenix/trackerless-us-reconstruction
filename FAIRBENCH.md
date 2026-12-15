@@ -35,7 +35,9 @@ training or checkpoint selection.
 - Validation every 25 epochs on 16 fixed windows per selection scan.
 - Best checkpoints use the same four-corner millimetre error of the first
   method-native motion primitive. DC2-Net's primitive remains its paper-defined
-  mean motion over a five-frame segment.
+  mean motion over a five-frame segment. The corrected PLPPI configuration
+  uses the mean four-corner error over its three adjacent transforms to match
+  the three-edge predictions fused at inference.
 - Formal seeds are 0, 1 and 2.
 
 One item contains the native context required by a method (two frames for

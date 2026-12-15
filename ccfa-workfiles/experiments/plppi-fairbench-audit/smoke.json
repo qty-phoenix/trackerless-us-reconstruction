@@ -1,0 +1,90 @@
+{
+  "upstream": "5e9fb5882270a2f4d665e7f402bc3a51ec8808c8",
+  "torch": "2.5.1+cu121",
+  "cuda_available": false,
+  "manifests": {
+    "train": {
+      "scans": 960,
+      "sha256": "e88feeadb3291997d7b1ddbdfcaeb26798ccb513df0e4ceeb38d9f9005567ca7"
+    },
+    "val": {
+      "scans": 120,
+      "sha256": "7078466bf7dced152aea525dab461aa2d30e837953a88c7ff23b914020c8e108"
+    },
+    "internal_test": {
+      "scans": 120,
+      "sha256": "0a09b7b171be68ce2e6ff2fb7b5714c6a4c8be7849802fbe9ef1095c21ff5513"
+    },
+    "external_val": {
+      "scans": 72,
+      "sha256": "f5fec7e1e82e127e8f4da0dde185ef953720d9ed16b306c2e8b7ac00c6afd2c3"
+    }
+  },
+  "training_smoke": {
+    "missing_option_error": "'Namespace' object has no attribute 'model_layer'",
+    "five_dimensional_error": "Expected 3D (unbatched) or 4D (batched) input to conv2d, but got input of size: [2, 6, 1, 120, 160]",
+    "fixed_pool_error": "Given input size: (2048x2x2). Calculated output size: (2048x-2x-2). Output size is too small",
+    "native_image_shape": [
+      1,
+      6,
+      480,
+      640
+    ],
+    "training_shape": [
+      2,
+      6,
+      120,
+      160
+    ],
+    "prediction_shape": [
+      2,
+      5,
+      6
+    ],
+    "selection_windows": 16,
+    "training_scans": [
+      "000/LH_Par_C_DtP",
+      "000/LH_Par_C_PtD"
+    ],
+    "model_parameters": 71572645,
+    "correlation": {
+      "shape": [
+        2,
+        21,
+        21,
+        15,
+        14
+      ],
+      "active_offsets": 195,
+      "stem_grad_l2": 145379.703125
+    },
+    "training_steps": 1,
+    "training_step_seconds": 0.5621577007696033,
+    "pose_roundtrip_max_abs_diff": 4.871777037340763e-08,
+    "tool_trajectory_roundtrip_max_abs_diff": 2.606449257314125e-06
+  },
+  "scan_smoke": {
+    "scan_id": "040/LH_Par_C_DtP",
+    "trajectory_shape": [
+      422,
+      4,
+      4
+    ],
+    "windows": 417,
+    "edges_covered": 421,
+    "observations_per_edge": [
+      1,
+      5
+    ],
+    "scorer": [
+      "GPE",
+      "GLE",
+      "LPE",
+      "LLE"
+    ],
+    "local_pixel_frames": 421,
+    "landmarks": 20,
+    "inference_seconds": 9.822649825830013,
+    "scoring_seconds": 18.345673541072756
+  }
+}

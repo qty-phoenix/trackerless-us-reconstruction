@@ -9,9 +9,12 @@ from models_longterm import LongTermEfficientNet, pair_samples, euler_xyz_to_mat
 from training import select_device
 
 
-def read_window(frames, start, stop, size, device):
-    x = torch.as_tensor(np.asarray(frames[start:stop]).copy(), device=device).float() / 255.
-    return F.interpolate(x[:, None], size=size, mode='bilinear', align_corners=False).squeeze(1)
+def read_window(frames, start, stop, size, device, *, quantize=False):
+    x = torch.as_tensor(np.asarray(frames[start:stop]).copy(), device=device).float()
+    if not quantize:
+        x.div_(255.)
+    x = F.interpolate(x[:, None], size=size, mode='bilinear', align_corners=False).squeeze(1)
+    return x.round_().div_(255.) if quantize else x
 
 
 def _window_starts(n, window, stride):
@@ -132,6 +135,8 @@ class Predictor:
         self.size = self.config.get('height', 120), self.config.get('width', 160)
         if self.method == 'cat_flow':
             self.cat_pose_head = self.config.get('pose_head', 'flow')
+            if self.cat_pose_head in ('local_pair', 'inplane_residual') and cat_overrides:
+                raise ValueError('CAT local-pair inference composes adjacent edges without ODE or window fusion')
             self.cat_flow_stitching = self.config.get('inference_stitching', 'anchor')
             self.window_stride = int(self.config.get('inference_window_stride', self.window - 1))
             self.ode_samples = int(self.config.get('inference_ode_samples', 1))
@@ -152,8 +157,8 @@ class Predictor:
         if self.method == 'longterm':
             self.model = LongTermEfficientNet(num_samples=self.window)
         elif self.method == 'moglo_net':
-            from baselines.moglo_net.models import MoGLoNet
-            self.model = MoGLoNet(num_samples=self.window)
+            from baselines.moglo_net.models import build_model
+            self.model = build_model(self.config | {'num_samples': self.window})
         elif self.method == 'nr_rec_fus':
             from baselines.nr_rec_fus.train import build_model
             self.model = build_model(self.config)
@@ -164,12 +169,18 @@ class Predictor:
             from baselines.dc2_net.models import DC2Net
             self.model = DC2Net(tuple(self.config.get('model_layers', (3, 4, 6, 3))),
                                 self.config.get('groups', 32),
-                                self.config.get('base_width', 4))
+                                self.config.get('base_width', 4), self.config.get('dc2_head_layout', 'linear'))
+        elif self.method == 'dcl_net':
+            from baselines.dcl_net.models import DCLNet
+            self.model = DCLNet()
         elif self.method == 'two_frame_cnn':
             from baselines.two_frame_cnn.models import TwoFrameCNN
             self.model = TwoFrameCNN(self.config.get('dropout', .25),
                                      self.config.get('height', 128),
                                      self.config.get('width', 128))
+        elif self.method == 'plppi':
+            from baselines.plppi.models import build_model
+            self.model = build_model(self.config)
         elif self.method == 'cat_flow':
             from baselines.cat_flow.models import CATFlowModel
             self.model = CATFlowModel(self.config)
@@ -185,10 +196,14 @@ class Predictor:
             raise ValueError('Expected uint8 frames [N,480,640]')
         if self.method == 'recon':
             return self._predict_recon(frames, data_path_calib)
-        if self.method == 'dc2_net':
-            return self._predict_dc2(frames, data_path_calib)
+        if self.method in ('dc2_net', 'dcl_net'):
+            return self._predict_mean_motion(frames, data_path_calib)
         if self.method == 'two_frame_cnn':
             return self._predict_two_frame_cnn(frames, data_path_calib)
+        if self.method == 'plppi':
+            return self._predict_plppi(frames, data_path_calib)
+        if self.method == 'cat_flow' and self.cat_pose_head in ('local_pair', 'inplane_residual'):
+            return self._predict_cat_local_pairs(frames, data_path_calib)
 
         moglo_spatial = None
         if self.method == 'moglo_net':
@@ -214,9 +229,14 @@ class Predictor:
                     return chain_relative(transforms[adjacent_edges])[:length]
                 relative = transforms[pairs[:, 0] == 0]
             elif self.method == 'moglo_net':
+                spatial_model = self.config.get('model') == 'moglo_spatial'
+                if spatial_model and self.config.get('frame_cache'):
+                    x = x.mul(255).round_().div_(255.)
                 scale = torch.as_tensor(self.config['motion_scale'], device=self.device, dtype=x.dtype)
-                predictions, _, _ = self.model(x[None, :, None])
-                motion = predictions.mean(1)[0] * scale
+                with torch.autocast(device_type=self.device.type, dtype=torch.bfloat16,
+                                    enabled=spatial_model and self.device.type == 'cuda' and self.config.get('amp', False)):
+                    predictions, _, _ = self.model(x[None, :, None])
+                motion = predictions.float().mean(1)[0] * scale
                 return moglo_window_transforms(motion, moglo_spatial)[:length]
             elif self.method == 'cat_flow':
                 from baselines.cat_flow.models import chain_pose_deltas
@@ -251,6 +271,43 @@ class Predictor:
                 self._refine_scan(prediction, frames, data_path_calib)
         return prediction
 
+    @torch.no_grad()
+    def _predict_cat_local_pairs(self, frames, data_path_calib):
+        """Predict every adjacent transform once, then compose the trajectory."""
+        from baselines.recon.models import chain_relative
+
+        edge_count = len(frames) - 1
+        batch_size = int(self.config.get('inference_batch_size', 32))
+        if edge_count < 1 or batch_size < 1:
+            raise ValueError('CAT local-pair inference requires at least two frames and a positive batch size')
+        cache_size = tuple(self.config.get('frame_cache_size', self.size))
+        inplane = self.cat_pose_head == 'inplane_residual'
+        quantize = bool(self.config.get('frame_cache')) and not inplane
+        predictions = []
+        for start in range(0, edge_count, batch_size):
+            stop = min(start + batch_size, edge_count)
+            value = read_window(frames, start, stop + 1, cache_size, self.device, quantize=quantize)
+            if inplane:
+                # The frozen initializer uses the archived TwoFrameCNN inference input.
+                value = value.mul(255).round_().div_(255)
+            if cache_size != self.size:
+                value = F.interpolate(value[:, None], size=self.size, mode='bilinear',
+                                      align_corners=False).squeeze(1)
+            prediction = self.model(value[None])
+            if inplane:
+                prediction, _ = prediction
+            predictions.append(prediction[0].cpu().double())
+        transforms = torch.cat(predictions)
+        if not inplane:
+            transforms = euler_xyz_to_matrix(transforms)
+        if not torch.isfinite(transforms).all():
+            raise ValueError('Non-finite CAT local-pair transforms')
+        scale, spatial = calibration_tensors(data_path_calib, dtype=torch.float64)
+        trajectory = chain_relative(transforms)
+        if inplane:
+            trajectory = spatial @ trajectory @ torch.linalg.inv(spatial)
+        return ScanPrediction(trajectory, scale, spatial)
+
     def _predict_two_frame_cnn(self, frames, data_path_calib):
         """Predict every adjacent image transform and compose the scan trajectory."""
         from baselines.recon.models import chain_relative, dof_to_matrix
@@ -276,7 +333,40 @@ class Predictor:
             scale64, spatial64 = calibration_tensors(data_path_calib, dtype=torch.float64)
         return ScanPrediction(tool_global.detach().cpu().double(), scale64, spatial64)
 
-    def _predict_dc2(self, frames, data_path_calib):
+    @torch.inference_mode()
+    def _predict_plppi(self, frames, data_path_calib):
+        from baselines.cat_flow.models import matrix_to_pose9, pose9_to_matrix
+        from baselines.plppi.models import motion_matrices
+        from baselines.recon.models import chain_relative
+
+        n = len(frames)
+        batch_size = int(self.config.get('inference_batch_size', 8))
+        if n < 2 or batch_size < 1:
+            raise ValueError('PLPPI requires at least two frames and a positive inference batch')
+        cached = torch.cat([
+            read_window(frames, start, min(start + 64, n), self.size, self.device, quantize=True)
+            for start in range(0, n, 64)
+        ])
+        padded = self.window - n
+        if padded > 0:
+            cached = torch.cat((cached, cached[-1:].expand(padded, *cached.shape[1:])))
+        windows = cached.unfold(0, self.window, 1).movedim(-1, 1)
+        edge_sum = torch.zeros(n - 1, 9, dtype=torch.float64)
+        edge_count = torch.zeros(n - 1, 1, dtype=torch.float64)
+        offsets = torch.arange(min(self.window, n) - 1)
+        for start in range(0, len(windows), batch_size):
+            motion, _ = self.model(windows[start:start + batch_size].contiguous())
+            pose = matrix_to_pose9(motion_matrices(motion[:, :len(offsets)])).cpu().double()
+            edge_indices = (torch.arange(start, start + len(pose))[:, None] + offsets).flatten()
+            edge_sum.index_add_(0, edge_indices, pose.flatten(0, 1))
+            edge_count.index_add_(0, edge_indices, torch.ones_like(edge_indices[:, None], dtype=torch.float64))
+        if not torch.isfinite(edge_sum).all() or (edge_count == 0).any():
+            raise RuntimeError('Invalid or incomplete PLPPI adjacent-edge predictions')
+        image_global = chain_relative(pose9_to_matrix(edge_sum / edge_count))
+        scale, spatial = calibration_tensors(data_path_calib, dtype=torch.float64)
+        return ScanPrediction(spatial @ image_global @ torch.linalg.inv(spatial), scale, spatial)
+
+    def _predict_mean_motion(self, frames, data_path_calib):
         """Aggregate every overlapping segment's mean motion on covered edges."""
         from baselines.recon.models import chain_relative, dof_to_matrix
         n = len(frames)
@@ -287,18 +377,26 @@ class Predictor:
         batch_size = self.config.get('inference_batch_size', 16)
         motion_scale = torch.as_tensor(self.config['motion_scale'], device=self.device,
                                        dtype=torch.float32)
+        dcl = self.method == 'dcl_net'
+        motion_mean = motion_scale.new_tensor(self.config['motion_mean']) if dcl else 0
+        centered_dc2 = not dcl and self.config.get('dc2_head_layout', 'linear') != 'linear'
+        if centered_dc2:
+            from baselines.dc2_net.models import native_dc2_motion
+            scale, _ = calibration_tensors(data_path_calib, self.device, dtype=torch.float32)
+            center_mm = scale @ scale.new_tensor([320.5, 240.5, 0, 1])
         predictions = []
         with torch.no_grad():
             for offset in range(0, len(starts), batch_size):
                 group = []
                 for start in starts[offset:offset + batch_size]:
                     value = read_window(frames, start, min(start + window, n),
-                                        self.size, self.device)
+                                        self.size, self.device, quantize=dcl and bool(self.config.get('frame_cache')))
                     if len(value) < window:
                         value = torch.cat((value, value[-1:].expand(window - len(value), -1, -1)))
                     group.append(value)
                 estimate, _, _ = self.model(torch.stack(group))
-                predictions.append(estimate * motion_scale)
+                motion = estimate * motion_scale + motion_mean
+                predictions.append(native_dc2_motion(motion, center_mm) if centered_dc2 else motion)
             estimates = torch.cat(predictions)
             edge_sum = estimates.new_zeros(n - 1, 6)
             edge_count = estimates.new_zeros(n - 1, 1)
@@ -307,10 +405,13 @@ class Predictor:
                 edge_sum[start:stop] += estimate
                 edge_count[start:stop] += 1
             if (edge_count == 0).any():
-                raise RuntimeError('DC2-Net sliding windows did not cover every scan edge')
+                raise RuntimeError(f'{self.method} sliding windows did not cover every scan edge')
             motion = edge_sum / edge_count
             motion = torch.cat((motion[:, :3], torch.deg2rad(motion[:, 3:])), -1)
-            global_image = chain_relative(dof_to_matrix(motion))
+            adjacent = dof_to_matrix(motion)
+            if dcl:
+                adjacent = torch.linalg.inv(adjacent)
+            global_image = chain_relative(adjacent)
             _, spatial = calibration_tensors(data_path_calib, self.device, dtype=torch.float32)
             tool_global = spatial @ global_image @ torch.linalg.inv(spatial)
             scale64, spatial64 = calibration_tensors(data_path_calib, dtype=torch.float64)

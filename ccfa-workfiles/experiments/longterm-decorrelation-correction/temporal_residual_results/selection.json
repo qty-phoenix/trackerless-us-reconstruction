@@ -1,0 +1,20 @@
+{
+  "epochs": {
+    "motion": 5,
+    "motion_texture": 5
+  },
+  "selection": "Mean validation GPE over the three residual-head seeds",
+  "validation_pixels": "24 x 32 midpoint grid",
+  "calibration_sha256": "57db82fc4bf3c4a5ee079bef6151035eb013fac3b769210b96f36ffdb37e14b3",
+  "normalization_sha256": "d2cd37322b172a1769cf611f2c339254eb36e0c95edf621b07711cc5e541d38a",
+  "drift_weight": 2.0,
+  "training_scans": 120,
+  "training_pairs": 9600,
+  "eligible_pairs": 6361,
+  "longterm_seed": 0,
+  "residual_seeds": [
+    0,
+    1,
+    2
+  ]
+}

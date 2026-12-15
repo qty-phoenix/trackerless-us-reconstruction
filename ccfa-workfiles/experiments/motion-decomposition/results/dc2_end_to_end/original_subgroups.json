@@ -1,0 +1,203 @@
+{
+  "summary": [
+    {
+      "role": "internal_test",
+      "subset": "plane_dominant",
+      "layout": "original",
+      "scans": 113,
+      "subjects": 5,
+      "seeds": 3,
+      "per_seed": [
+        {
+          "seed": 0,
+          "plane_pixel_mm": 0.10584942651815493,
+          "normal_pixel_mm": 0.09028306951038964
+        },
+        {
+          "seed": 1,
+          "plane_pixel_mm": 0.11732651814966905,
+          "normal_pixel_mm": 0.09924445185354881
+        },
+        {
+          "seed": 2,
+          "plane_pixel_mm": 0.1286680534156607,
+          "normal_pixel_mm": 0.09152489090681484
+        }
+      ],
+      "mean": {
+        "plane_pixel_mm": 0.11728133269449488,
+        "normal_pixel_mm": 0.09368413742358443
+      },
+      "sd": {
+        "plane_pixel_mm": 0.00931572021427268,
+        "normal_pixel_mm": 0.003964286612175213
+      }
+    },
+    {
+      "role": "internal_test",
+      "subset": "normal_dominant",
+      "layout": "original",
+      "scans": 101,
+      "subjects": 5,
+      "seeds": 3,
+      "per_seed": [
+        {
+          "seed": 0,
+          "plane_pixel_mm": 0.08853494762709949,
+          "normal_pixel_mm": 0.15716861890601982
+        },
+        {
+          "seed": 1,
+          "plane_pixel_mm": 0.08610906426963051,
+          "normal_pixel_mm": 0.16512747522150295
+        },
+        {
+          "seed": 2,
+          "plane_pixel_mm": 0.11100056973705485,
+          "normal_pixel_mm": 0.14191415094403606
+        }
+      ],
+      "mean": {
+        "plane_pixel_mm": 0.09521486054459495,
+        "normal_pixel_mm": 0.1547367483571863
+      },
+      "sd": {
+        "plane_pixel_mm": 0.011206030773581878,
+        "normal_pixel_mm": 0.009631548915843233
+      }
+    },
+    {
+      "role": "internal_test",
+      "subset": "mixed_motion",
+      "layout": "original",
+      "scans": 120,
+      "subjects": 5,
+      "seeds": 3,
+      "per_seed": [
+        {
+          "seed": 0,
+          "plane_pixel_mm": 0.09340332904320399,
+          "normal_pixel_mm": 0.13441834710314696
+        },
+        {
+          "seed": 1,
+          "plane_pixel_mm": 0.09666080229899401,
+          "normal_pixel_mm": 0.15031217695226054
+        },
+        {
+          "seed": 2,
+          "plane_pixel_mm": 0.11602184001178098,
+          "normal_pixel_mm": 0.13033019085160477
+        }
+      ],
+      "mean": {
+        "plane_pixel_mm": 0.10202865711799299,
+        "normal_pixel_mm": 0.13835357163567075
+      },
+      "sd": {
+        "plane_pixel_mm": 0.009983641908218242,
+        "normal_pixel_mm": 0.008619142889434462
+      }
+    },
+    {
+      "role": "external_val",
+      "subset": "plane_dominant",
+      "layout": "original",
+      "scans": 68,
+      "subjects": 3,
+      "seeds": 3,
+      "per_seed": [
+        {
+          "seed": 0,
+          "plane_pixel_mm": 0.0953365550977294,
+          "normal_pixel_mm": 0.08662985130936873
+        },
+        {
+          "seed": 1,
+          "plane_pixel_mm": 0.10525249888685367,
+          "normal_pixel_mm": 0.09643793281991687
+        },
+        {
+          "seed": 2,
+          "plane_pixel_mm": 0.12123925857273866,
+          "normal_pixel_mm": 0.08632066946812034
+        }
+      ],
+      "mean": {
+        "plane_pixel_mm": 0.10727610418577392,
+        "normal_pixel_mm": 0.08979615119913531
+      },
+      "sd": {
+        "plane_pixel_mm": 0.010671105710685214,
+        "normal_pixel_mm": 0.004698144717251214
+      }
+    },
+    {
+      "role": "external_val",
+      "subset": "mixed_motion",
+      "layout": "original",
+      "scans": 72,
+      "subjects": 3,
+      "seeds": 3,
+      "per_seed": [
+        {
+          "seed": 0,
+          "plane_pixel_mm": 0.08928841183867989,
+          "normal_pixel_mm": 0.12882332616917874
+        },
+        {
+          "seed": 1,
+          "plane_pixel_mm": 0.09384877997618596,
+          "normal_pixel_mm": 0.14944942053139293
+        },
+        {
+          "seed": 2,
+          "plane_pixel_mm": 0.11217740354877018,
+          "normal_pixel_mm": 0.12622368579132964
+        }
+      ],
+      "mean": {
+        "plane_pixel_mm": 0.09843819845454534,
+        "normal_pixel_mm": 0.1348321441639671
+      },
+      "sd": {
+        "plane_pixel_mm": 0.00989186726064314,
+        "normal_pixel_mm": 0.010390319495402598
+      }
+    },
+    {
+      "role": "external_val",
+      "subset": "normal_dominant",
+      "layout": "original",
+      "scans": 54,
+      "subjects": 3,
+      "seeds": 3,
+      "per_seed": [
+        {
+          "seed": 0,
+          "plane_pixel_mm": 0.08798729695891246,
+          "normal_pixel_mm": 0.14262078388732458
+        },
+        {
+          "seed": 1,
+          "plane_pixel_mm": 0.08797069106093652,
+          "normal_pixel_mm": 0.15647968971600645
+        },
+        {
+          "seed": 2,
+          "plane_pixel_mm": 0.1086872194269089,
+          "normal_pixel_mm": 0.134505160386239
+        }
+      ],
+      "mean": {
+        "plane_pixel_mm": 0.09488173581558595,
+        "normal_pixel_mm": 0.14453521132985667
+      },
+      "sd": {
+        "plane_pixel_mm": 0.009761953433128077,
+        "normal_pixel_mm": 0.009072623991648082
+      }
+    }
+  ],
+  "contrasts": []
+}

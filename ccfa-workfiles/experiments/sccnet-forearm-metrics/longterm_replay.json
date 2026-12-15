@@ -1,0 +1,294 @@
+{
+  "cuda": [
+    {
+      "seed": 0,
+      "split": "internal_test",
+      "scan_id": "045/LH_Par_C_DtP",
+      "num_frames": 399,
+      "checkpoint_sha256_verified": true,
+      "device": "cuda",
+      "torch": "2.5.1+cu121",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "max_replayed_translation_diff_mm": 0.0,
+      "max_replayed_rotation_element_diff": 0.0,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "seed": 0,
+      "split": "external_val",
+      "scan_id": "050/LH_Par_C_DtP",
+      "num_frames": 447,
+      "checkpoint_sha256_verified": true,
+      "device": "cuda",
+      "torch": "2.5.1+cu121",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "max_replayed_translation_diff_mm": 0.0,
+      "max_replayed_rotation_element_diff": 0.0,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "seed": 1,
+      "split": "internal_test",
+      "scan_id": "046/LH_Par_L_PtD",
+      "num_frames": 501,
+      "checkpoint_sha256_verified": true,
+      "device": "cuda",
+      "torch": "2.5.1+cu121",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "max_replayed_translation_diff_mm": 0.0,
+      "max_replayed_rotation_element_diff": 0.0,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "seed": 1,
+      "split": "external_val",
+      "scan_id": "051/LH_Par_L_PtD",
+      "num_frames": 450,
+      "checkpoint_sha256_verified": true,
+      "device": "cuda",
+      "torch": "2.5.1+cu121",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "max_replayed_translation_diff_mm": 0.0,
+      "max_replayed_rotation_element_diff": 0.0,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "seed": 2,
+      "split": "internal_test",
+      "scan_id": "047/LH_Per_C_DtP",
+      "num_frames": 467,
+      "checkpoint_sha256_verified": true,
+      "device": "cuda",
+      "torch": "2.5.1+cu121",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "max_replayed_translation_diff_mm": 0.0,
+      "max_replayed_rotation_element_diff": 0.0,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "seed": 2,
+      "split": "external_val",
+      "scan_id": "052/LH_Per_C_DtP",
+      "num_frames": 576,
+      "checkpoint_sha256_verified": true,
+      "device": "cuda",
+      "torch": "2.5.1+cu121",
+      "device_name": "NVIDIA GeForce RTX 3090",
+      "max_replayed_translation_diff_mm": 0.0,
+      "max_replayed_rotation_element_diff": 0.0,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    }
+  ],
+  "cpu": [
+    {
+      "seed": 0,
+      "split": "internal_test",
+      "scan_id": "045/LH_Par_C_DtP",
+      "num_frames": 399,
+      "checkpoint_sha256_verified": true,
+      "device": "cpu",
+      "torch": "2.5.1+cu121",
+      "device_name": "CPU",
+      "max_replayed_translation_diff_mm": 0.020235857087877538,
+      "max_replayed_rotation_element_diff": 6.016266038449958e-05,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 3.3146818623208674e-12,
+        "GLE": 2.9842794901924208e-12,
+        "LPE": 1.7208456881689926e-15,
+        "LLE": 6.744604874597826e-15
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0007438441897882342,
+        "GLE": 0.001386052076014721,
+        "LPE": 1.932300285167887e-06,
+        "LLE": 1.8252940397867068e-05
+      }
+    },
+    {
+      "seed": 0,
+      "split": "external_val",
+      "scan_id": "050/LH_Par_C_DtP",
+      "num_frames": 447,
+      "checkpoint_sha256_verified": true,
+      "device": "cpu",
+      "torch": "2.5.1+cu121",
+      "device_name": "CPU",
+      "max_replayed_translation_diff_mm": 0.013743352237192058,
+      "max_replayed_rotation_element_diff": 4.726241488793581e-05,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 2.842170943040401e-14,
+        "GLE": 3.907985046680551e-14,
+        "LPE": 2.8033131371785203e-15,
+        "LLE": 1.6930901125533637e-14
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.0045710541838417384,
+        "GLE": 0.004100880536864082,
+        "LPE": 5.7996412487770765e-06,
+        "LLE": 4.373471815255492e-08
+      }
+    },
+    {
+      "seed": 1,
+      "split": "internal_test",
+      "scan_id": "046/LH_Par_L_PtD",
+      "num_frames": 501,
+      "checkpoint_sha256_verified": true,
+      "device": "cpu",
+      "torch": "2.5.1+cu121",
+      "device_name": "CPU",
+      "max_replayed_translation_diff_mm": 0.02350117222731588,
+      "max_replayed_rotation_element_diff": 9.483703525325904e-05,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 8.526512829121202e-14,
+        "GLE": 1.1013412404281553e-13,
+        "LPE": 1.3877787807814457e-16,
+        "LLE": 1.0824674490095276e-15
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.003451605468782759,
+        "GLE": 0.005180546254148766,
+        "LPE": 1.144397615945869e-05,
+        "LLE": 1.6697170290902452e-05
+      }
+    },
+    {
+      "seed": 1,
+      "split": "external_val",
+      "scan_id": "051/LH_Par_L_PtD",
+      "num_frames": 450,
+      "checkpoint_sha256_verified": true,
+      "device": "cpu",
+      "torch": "2.5.1+cu121",
+      "device_name": "CPU",
+      "max_replayed_translation_diff_mm": 0.024225495766262362,
+      "max_replayed_rotation_element_diff": 7.99681691952131e-05,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 1.9895196601282805e-13,
+        "GLE": 1.8829382497642655e-13,
+        "LPE": 6.106226635438361e-16,
+        "LLE": 1.3461454173580023e-14
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.002511598691569361,
+        "GLE": 0.002767081980305619,
+        "LPE": 2.5098198119022364e-05,
+        "LLE": 2.7174512880756563e-06
+      }
+    },
+    {
+      "seed": 2,
+      "split": "internal_test",
+      "scan_id": "047/LH_Per_C_DtP",
+      "num_frames": 467,
+      "checkpoint_sha256_verified": true,
+      "device": "cpu",
+      "torch": "2.5.1+cu121",
+      "device_name": "CPU",
+      "max_replayed_translation_diff_mm": 0.06528661837855423,
+      "max_replayed_rotation_element_diff": 0.00030393352539148655,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 7.105427357601002e-14,
+        "GLE": 7.993605777301127e-14,
+        "LPE": 7.771561172376096e-16,
+        "LLE": 9.076073226310655e-15
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.019192151035142047,
+        "GLE": 0.009806557168728247,
+        "LPE": 0.00011392218434774781,
+        "LLE": 6.074678598058658e-05
+      }
+    },
+    {
+      "seed": 2,
+      "split": "external_val",
+      "scan_id": "052/LH_Per_C_DtP",
+      "num_frames": 576,
+      "checkpoint_sha256_verified": true,
+      "device": "cpu",
+      "torch": "2.5.1+cu121",
+      "device_name": "CPU",
+      "max_replayed_translation_diff_mm": 0.07744645947796591,
+      "max_replayed_rotation_element_diff": 0.00031590819889004695,
+      "archived_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 2.5579538487363607e-13,
+        "GLE": 2.4158453015843406e-13,
+        "LPE": 1.609823385706477e-15,
+        "LLE": 1.2156942119645464e-14
+      },
+      "replayed_full_resolution_fairbench_abs_diff_mm": {
+        "GPE": 0.018835154454720282,
+        "GLE": 0.027142622757693857,
+        "LPE": 0.00013156243734741002,
+        "LLE": 0.00014146359442640533
+      }
+    }
+  ]
+}

@@ -16,7 +16,7 @@ LANES = {
     0: ('two_frame_cnn', 'moglo_net', 'longterm'),
     1: ('dc2_net', 'nr_rec_fus', 'recon'),
 }
-METHODS = tuple(dict.fromkeys(method for methods in LANES.values() for method in methods))
+METHODS = tuple(dict.fromkeys(method for methods in LANES.values() for method in methods)) + ('plppi', 'dcl_net')
 
 
 def utc():
@@ -33,7 +33,7 @@ def write_status(status_path, key, **values):
         temporary.replace(status_path)
 
 
-def lane(root, queue_status_path, gpu, methods, seeds, resume_incomplete):
+def lane(root, queue_status_path, gpu, methods, seeds, resume_incomplete, config):
     log_path = root / f'queue_gpu{gpu}.log'
     with log_path.open('a', buffering=1) as log:
         for seed in seeds:
@@ -54,6 +54,8 @@ def lane(root, queue_status_path, gpu, methods, seeds, resume_incomplete):
                         '--seed', str(seed)]
                 if experiment_status_path.exists():
                     argv.append('--resume')
+                if config is not None:
+                    argv.extend(('--config', str(config)))
                 write_status(queue_status_path, key, state='running', gpu=gpu, command=argv,
                              started_utc=utc())
                 print(json.dumps({'event': 'start', 'job': key, 'gpu': gpu, 'utc': utc()}),
@@ -78,10 +80,13 @@ def main():
     parser.add_argument('--methods', nargs='+', choices=METHODS,
                         help='Override the method lane; requires exactly one --gpus value')
     parser.add_argument('--resume-incomplete', action='store_true')
+    parser.add_argument('--config', type=Path, help='Use a custom configuration for a single explicit method')
     parser.add_argument('--status-name', default='queue_status.json')
     args = parser.parse_args()
     if args.methods and len(args.gpus) != 1:
         parser.error('--methods requires exactly one GPU')
+    if args.config is not None and (not args.methods or len(args.methods) != 1 or not args.config.is_file()):
+        parser.error('--config requires a readable file and exactly one explicit method')
     root = Path(args.output).resolve()
     root.mkdir(parents=True, exist_ok=True)
     queue_status_path = root / args.status_name
@@ -91,7 +96,7 @@ def main():
     with ThreadPoolExecutor(max_workers=2) as pool:
         futures = [pool.submit(lane, root, queue_status_path, gpu,
                                tuple(args.methods) if args.methods else LANES[gpu], args.seeds,
-                               args.resume_incomplete) for gpu in args.gpus]
+                               args.resume_incomplete, args.config.resolve() if args.config else None) for gpu in args.gpus]
         for future in futures:
             future.result()
     status = json.loads(queue_status_path.read_text())

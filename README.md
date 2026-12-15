@@ -235,6 +235,32 @@ Long-Term 原有 `runs/longterm/best.pt` 可直接交给新评估器。若恢复
 
 直接返回两组全像素位移需要约 `7.37 MB × (N-1)` 内存。离线评估通常只需要四项误差，不必物化这些数组；若需要保存位移，给 `evaluate.py` 添加 `--export-ddfs`，使用 `.npy` 内存映射逐块写入 GP、LP，并保存 GL、LL。
 
+### 三维轨迹定性对比图
+
+`scripts.visualize_scan_trajectories` 用真实位姿把原始灰度超声切片复合到统一体素网格，把各方法的四角轨迹叠加在同一个首帧图像毫米坐标系中。示例使用 FairBench 内部测试受试者 045 同一侧、同一扫描方向的直线、C 形和 S 形扫描。红色为示例方法 CAT local-pair。
+
+```bash
+python -m pip install -r requirements-visualization.txt
+python -m scripts.visualize_scan_trajectories \
+  --config ccfa-workfiles/figures/ultrasound-trajectories/straight-c-s.json
+```
+
+单扫描也可以直接指定方法归档、镜头及输出。首个预测方法默认使用红色，后续方法使用不同默认颜色。下面的目录应包含 `045/LH_Par_C_DtP/prediction.npz`。
+
+```bash
+python -m scripts.visualize_scan_trajectories \
+  --scan 045/LH_Par_C_DtP \
+  --method Long-Term runs/fairbench_v1_formal/seed_0/longterm/longterm/internal_test '#cc252b' \
+  --camera 55 33 --zoom 1.08 --frame-step 180 --line-width 3.2 \
+  --size 1800 1300 --output runs/qualitative/c-shape.png
+```
+
+- **数据与位姿。** `--root` 默认是 `data/tus-rec2024`，扫描 ID 可重复指定以生成横排图。默认从训练和公开验证清单查找原始 HDF5 `frames`（`[N,480,640]`、`uint8`）、跟踪器 `tforms`（`[N,4,4]`，工具到世界）和标定 CSV。可用 `--manifest`、`--calibration` 和 `--ground-truth` 覆盖路径。外部真值支持 HDF5 的 `tforms` 或 NPZ 的 `tool_to_world`。
+- **预测文件。** `--method NAME PATH [COLOR]` 支持评分输出目录或单个 NPZ。原生归档的 `tool_global` 是 `[N,4,4]` 的首帧相对工具变换。自定义 NPZ 可用 `image_global` 表示首帧相对图像毫米变换，或用 `tool_relative`、`image_relative` 表示 `[N-1,4,4]` 的相邻变换，每个矩阵把后帧映到前帧。相邻矩阵走项目的 `chain_relative`。存在归档标定和同目录 `reference.npz` 时，脚本会核对它们与所选扫描一致。NR 归档含形变场时，角点沿用评分器的同一位移定义。
+- **对齐与线框。** 真值用首帧工具位姿锚定，预测按评分时保存的首帧坐标原样使用。每帧取原图坐标 `(1,1)`、`(W,1)`、`(W,H)`、`(1,H)` 四个像素中心。首帧、末帧和按 `--frame-step` 采样的帧绘制矩形，四条纵向轨迹经过每一帧。用 `--no-show-truth` 可隐藏真值线框。
+- **渲染与导出。** 默认每帧、每像素参与三线性复合，`--voxel-mm` 默认 0.65 mm。第一步用扫描中均匀抽取的切片找出固定黑色背景，再在复合时保留扇区内原始灰度。`--render-mode slices --slice-step 8` 可切换为带纹理的采样切片。用 `--opacity`、`--intensity LOW HIGH` 和 `--background-threshold` 控制显示。相机角度为绕图像深度轴的方位角和仰角，横排图共享相机距离和视场角。加 `--geometry-dir DIR` 导出可用 ParaView 打开的 `scene.vtm` 及其配套体数据和折线文件。只导出几何时无需显示服务。
+- **交互和批处理。** 有桌面时添加 `--interactive` 打开可旋转、缩放的 VTK 窗口。无桌面 PNG 导出需要可用的 EGL 或 OSMesa 后端，也可使用 Xvfb。安装了 OSMesa 的 Linux 机器可用 `VTK_DEFAULT_OPENGL_WINDOW=vtkOSOpenGLRenderWindow` 指定后端。JSON 字段使用下划线，对应命令行长选项。JSON 路径相对于配置文件。每个 `scans` 对象可指定 `id`、`title`、`camera`、`ground_truth`，也可以用 `predictions` 按方法名提供该扫描的文件路径。
+
 ### 流程检查
 
 ```bash

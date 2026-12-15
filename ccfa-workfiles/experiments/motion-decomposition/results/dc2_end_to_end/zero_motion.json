@@ -1,0 +1,30 @@
+{
+  "internal_test": {
+    "plane_dominant": {
+      "scans": 113,
+      "normal_pixel_mm": 0.08342010572204664
+    },
+    "mixed_motion": {
+      "scans": 120,
+      "normal_pixel_mm": 0.23379918133639987
+    },
+    "normal_dominant": {
+      "scans": 101,
+      "normal_pixel_mm": 0.3277695987591172
+    }
+  },
+  "external_val": {
+    "plane_dominant": {
+      "scans": 68,
+      "normal_pixel_mm": 0.08337728124121402
+    },
+    "mixed_motion": {
+      "scans": 72,
+      "normal_pixel_mm": 0.22740479321666557
+    },
+    "normal_dominant": {
+      "scans": 54,
+      "normal_pixel_mm": 0.32463502168923014
+    }
+  }
+}

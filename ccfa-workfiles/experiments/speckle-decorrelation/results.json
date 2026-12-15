@@ -1,0 +1,1550 @@
+{
+  "bins_mm": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6
+  ],
+  "depth_radii_mm": [
+    [
+      42,
+      54
+    ],
+    [
+      66,
+      78
+    ],
+    [
+      90,
+      102
+    ]
+  ],
+  "estimates": {
+    "rho_before": {
+      "mean": -0.2711991636230624,
+      "ci95": [
+        -0.285062513412653,
+        -0.25755491988534945
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_after": {
+      "mean": -0.32873925563302725,
+      "ci95": [
+        -0.34365885808680297,
+        -0.31397441053839725
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_cubic": {
+      "mean": -0.3303223511829407,
+      "ci95": [
+        -0.3454143727814295,
+        -0.3155074374865303
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_raw_before": {
+      "mean": -0.2270928802222651,
+      "ci95": [
+        -0.24135522590234887,
+        -0.21281424999297707
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_raw_after": {
+      "mean": -0.25861869690670514,
+      "ci95": [
+        -0.2731400371812166,
+        -0.24381038295515764
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_change": {
+      "mean": -0.05754009200996488,
+      "ci95": [
+        -0.06325558201040929,
+        -0.0520613260750297
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_cubic_change": {
+      "mean": -0.05912318755987834,
+      "ci95": [
+        -0.06490187184493991,
+        -0.05353446951257342
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_after_low_tilt": {
+      "mean": -0.33112473254191677,
+      "ci95": [
+        -0.35042840023271093,
+        -0.3117700393329364
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_after_controlled": {
+      "mean": -0.31500680667594766,
+      "ci95": [
+        -0.32863387991373705,
+        -0.30157115391292366
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_after_without_static": {
+      "mean": -0.3287752572953425,
+      "ci95": [
+        -0.34369284684339313,
+        -0.3140095479784225
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_after_avg_local_separation": {
+      "mean": -0.3345323767148915,
+      "ci95": [
+        -0.34981955660178254,
+        -0.31963573253855193
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "zncc_gain": {
+      "mean": 0.03513295830714506,
+      "ci95": [
+        0.03336605354400061,
+        0.03696472977063415
+      ],
+      "n": 53,
+      "negative": 0,
+      "positive": 53
+    },
+    "near_zero_gain": {
+      "mean": 0.0012556964382069314,
+      "ci95": [
+        0.0005229297898195537,
+        0.0020378570026443887
+      ],
+      "n": 32,
+      "negative": 10,
+      "positive": 22
+    },
+    "near_zero_cubic_gain": {
+      "mean": -0.000440021742601763,
+      "ci95": [
+        -0.0013631338835632311,
+        0.0004949731867459775
+      ],
+      "n": 32,
+      "negative": 20,
+      "positive": 12
+    },
+    "slope_texture_shallow": {
+      "mean": -0.28774086940709376,
+      "ci95": [
+        -0.3018159522659729,
+        -0.2747205759004072
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "slope_texture_middle": {
+      "mean": -0.2147913432211352,
+      "ci95": [
+        -0.2293987532328169,
+        -0.20039151595852844
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "slope_texture_deep": {
+      "mean": -0.22022049239278585,
+      "ci95": [
+        -0.23189289318369036,
+        -0.20868040601377918
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "slope_texture_deep_minus_shallow": {
+      "mean": 0.06584572508031274,
+      "ci95": [
+        0.05146027088816163,
+        0.08104522731959593
+      ],
+      "n": 53,
+      "negative": 3,
+      "positive": 50
+    },
+    "slope_texture_middle_minus_shallow": {
+      "mean": 0.07233252574930804,
+      "ci95": [
+        0.059414871110828285,
+        0.0855241882309113
+      ],
+      "n": 53,
+      "negative": 5,
+      "positive": 48
+    },
+    "slope_texture_deep_minus_middle": {
+      "mean": -0.005350804141682447,
+      "ci95": [
+        -0.02101510230752551,
+        0.009595567433175044
+      ],
+      "n": 53,
+      "negative": 26,
+      "positive": 27
+    },
+    "slope_raw_shallow": {
+      "mean": -0.15605498701073048,
+      "ci95": [
+        -0.16433157867489406,
+        -0.1481348744311791
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "slope_raw_middle": {
+      "mean": -0.10267919319186768,
+      "ci95": [
+        -0.11484739835848899,
+        -0.09048337542266605
+      ],
+      "n": 53,
+      "negative": 52,
+      "positive": 1
+    },
+    "slope_raw_deep": {
+      "mean": -0.14292270873577081,
+      "ci95": [
+        -0.15379497060552802,
+        -0.13263244182814313
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "slope_raw_deep_minus_shallow": {
+      "mean": 0.012274534679628236,
+      "ci95": [
+        0.00045051480505024197,
+        0.02450665140652703
+      ],
+      "n": 53,
+      "negative": 26,
+      "positive": 27
+    },
+    "slope_raw_middle_minus_shallow": {
+      "mean": 0.05269975007131058,
+      "ci95": [
+        0.04105020427443643,
+        0.06417978917444384
+      ],
+      "n": 53,
+      "negative": 5,
+      "positive": 48
+    },
+    "slope_raw_deep_minus_middle": {
+      "mean": -0.0393024013491312,
+      "ci95": [
+        -0.05390228687014982,
+        -0.024994251504976858
+      ],
+      "n": 53,
+      "negative": 40,
+      "positive": 13
+    },
+    "rho_low_tilt_shallow": {
+      "mean": -0.32920807203180474,
+      "ci95": [
+        -0.35182469946709344,
+        -0.3064059499788297
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_low_tilt_middle": {
+      "mean": -0.24805617119671597,
+      "ci95": [
+        -0.2667314400750306,
+        -0.230272519733595
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_low_tilt_deep": {
+      "mean": -0.27784704442197833,
+      "ci95": [
+        -0.29846712666840547,
+        -0.25771824885333855
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "rho_low_tilt_deep_minus_shallow": {
+      "mean": 0.051361027609826526,
+      "ci95": [
+        0.02814040797161693,
+        0.07329706220406082
+      ],
+      "n": 53,
+      "negative": 11,
+      "positive": 42
+    },
+    "rotation_texture": {
+      "mean": 0.10041908366886448,
+      "ci95": [
+        0.055023919906370934,
+        0.14760678077019818
+      ],
+      "n": 53,
+      "negative": 14,
+      "positive": 39
+    },
+    "rotation_controlled_texture": {
+      "mean": 0.09727761860623334,
+      "ci95": [
+        0.05535609832607697,
+        0.14119200861499634
+      ],
+      "n": 53,
+      "negative": 15,
+      "positive": 38
+    },
+    "rotation_cubic": {
+      "mean": 0.10001387845049645,
+      "ci95": [
+        0.05483592417775165,
+        0.1472472221367639
+      ],
+      "n": 53,
+      "negative": 15,
+      "positive": 38
+    },
+    "rotation_controlled_cubic": {
+      "mean": 0.09666112707270413,
+      "ci95": [
+        0.054363927757198234,
+        0.14102054201591332
+      ],
+      "n": 53,
+      "negative": 15,
+      "positive": 38
+    },
+    "rotation_raw": {
+      "mean": 0.08088318478215868,
+      "ci95": [
+        0.03999092531423323,
+        0.12308374343799049
+      ],
+      "n": 53,
+      "negative": 15,
+      "positive": 38
+    },
+    "rotation_controlled_raw": {
+      "mean": 0.0809590780495106,
+      "ci95": [
+        0.04243422271893096,
+        0.1201846253178288
+      ],
+      "n": 53,
+      "negative": 17,
+      "positive": 36
+    },
+    "rotation_trimmed": {
+      "mean": 0.12524627295066418,
+      "ci95": [
+        0.07802893461695858,
+        0.17721583268438074
+      ],
+      "n": 53,
+      "negative": 11,
+      "positive": 42
+    },
+    "rotation_small_center": {
+      "mean": 0.08338310161308582,
+      "ci95": [
+        0.019414117945194927,
+        0.15528231021881853
+      ],
+      "n": 53,
+      "negative": 18,
+      "positive": 35
+    },
+    "rotation_large_center": {
+      "mean": 0.16159848361111243,
+      "ci95": [
+        0.08840232334027322,
+        0.23996710683535233
+      ],
+      "n": 53,
+      "negative": 16,
+      "positive": 37
+    },
+    "rotation_shallow": {
+      "mean": 0.008975128610650192,
+      "ci95": [
+        -0.07121363504563563,
+        0.08761145845600918
+      ],
+      "n": 53,
+      "negative": 28,
+      "positive": 25
+    },
+    "rotation_middle": {
+      "mean": 0.2105355803981474,
+      "ci95": [
+        0.11442230918564254,
+        0.3006105386946651
+      ],
+      "n": 53,
+      "negative": 11,
+      "positive": 42
+    },
+    "rotation_deep": {
+      "mean": 0.12145391307077555,
+      "ci95": [
+        0.037405465555256805,
+        0.20426867612116803
+      ],
+      "n": 53,
+      "negative": 17,
+      "positive": 36
+    },
+    "rotation_complete_shallow_middle": {
+      "mean": 0.05844706910120165,
+      "ci95": [
+        -0.07156933915706998,
+        0.18293904017041038
+      ],
+      "n": 47,
+      "negative": 20,
+      "positive": 27
+    },
+    "rotation_before": {
+      "mean": 0.1037513563576133,
+      "ci95": [
+        0.06361065702243893,
+        0.14566662193871233
+      ],
+      "n": 53,
+      "negative": 16,
+      "positive": 37
+    },
+    "reversal_lateral": {
+      "mean": -0.021890491452506038,
+      "ci95": [
+        -0.039947722421955476,
+        -0.003820607039094623
+      ],
+      "n": 51,
+      "negative": 32,
+      "positive": 19
+    },
+    "reversal_axial": {
+      "mean": -0.01629143082331328,
+      "ci95": [
+        -0.03143054597799629,
+        -0.00161155830353639
+      ],
+      "n": 37,
+      "negative": 23,
+      "positive": 14
+    },
+    "far_minus_near_after": {
+      "mean": -0.10916703150894282,
+      "ci95": [
+        -0.1153954685245463,
+        -0.10297966125038718
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    },
+    "far_minus_near_before": {
+      "mean": -0.09592174281698287,
+      "ci95": [
+        -0.10317294581650004,
+        -0.0889069049519671
+      ],
+      "n": 53,
+      "negative": 53,
+      "positive": 0
+    }
+  },
+  "translation_curves": [
+    [
+      {
+        "mean": 0.5615127182511184,
+        "ci95": [
+          0.5499256647712225,
+          0.5733783472058873
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.5554664361433922,
+        "ci95": [
+          0.5433088270352938,
+          0.5677868964315085
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.5386351369557559,
+        "ci95": [
+          0.5261022594817452,
+          0.5512036848215419
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.5167471836163887,
+        "ci95": [
+          0.5034691857821585,
+          0.5299126652742306
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.48339161347731047,
+        "ci95": [
+          0.46869721050907115,
+          0.49776638840501114
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.4137205176750006,
+        "ci95": [
+          0.3949298236659513,
+          0.43218780943815777
+        ],
+        "n": 47,
+        "negative": 0,
+        "positive": 47
+      }
+    ],
+    [
+      {
+        "mean": 0.6057495830877927,
+        "ci95": [
+          0.5946347404875515,
+          0.6169552192107849
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.5942481632078055,
+        "ci95": [
+          0.5826446684374373,
+          0.6055799218948973
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.570817248072886,
+        "ci95": [
+          0.5593047087270745,
+          0.5823080742921938
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.538874395858031,
+        "ci95": [
+          0.5268921672294221,
+          0.5506677202886363
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.4979016125609163,
+        "ci95": [
+          0.48502003268770727,
+          0.5109729969948573
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.4208890538711381,
+        "ci95": [
+          0.40377571921518934,
+          0.4375781802581579
+        ],
+        "n": 47,
+        "negative": 0,
+        "positive": 47
+      }
+    ]
+  ],
+  "depth_curves": [
+    [
+      {
+        "mean": 0.7060724787308098,
+        "ci95": [
+          0.6982125723443369,
+          0.7141783766039796
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.5788420783740702,
+        "ci95": [
+          0.5663326874309751,
+          0.5912401606466227
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.48501707462816585,
+        "ci95": [
+          0.46809086639937675,
+          0.5018993011142115
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      }
+    ],
+    [
+      {
+        "mean": 0.6850604274853647,
+        "ci95": [
+          0.6770628553421029,
+          0.6932145815493953
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.5683788664380741,
+        "ci95": [
+          0.5563354048058242,
+          0.5805798931260209
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.47595291614857826,
+        "ci95": [
+          0.4600001168075938,
+          0.492168898473084
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      }
+    ],
+    [
+      {
+        "mean": 0.6519884493921546,
+        "ci95": [
+          0.6436591440639845,
+          0.6606087851402536
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.5482334474088596,
+        "ci95": [
+          0.536703834549467,
+          0.5598357659870175
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.4617531780140829,
+        "ci95": [
+          0.44529903100000695,
+          0.4778965478778053
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      }
+    ],
+    [
+      {
+        "mean": 0.614901210326238,
+        "ci95": [
+          0.606629829043938,
+          0.623610763715419
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.5197341282740002,
+        "ci95": [
+          0.5072742431711762,
+          0.5321706731000144
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.4343430746443866,
+        "ci95": [
+          0.41848916726279345,
+          0.45045931773337783
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      }
+    ],
+    [
+      {
+        "mean": 0.572661816637857,
+        "ci95": [
+          0.562818939640818,
+          0.582697460202455
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.4800930721317921,
+        "ci95": [
+          0.4670149424841937,
+          0.4930331076711951
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      },
+      {
+        "mean": 0.3966407015694773,
+        "ci95": [
+          0.37991773682379876,
+          0.41338059666644583
+        ],
+        "n": 53,
+        "negative": 0,
+        "positive": 53
+      }
+    ],
+    [
+      {
+        "mean": 0.4931257057483328,
+        "ci95": [
+          0.48031621450685663,
+          0.5061271349693715
+        ],
+        "n": 46,
+        "negative": 0,
+        "positive": 46
+      },
+      {
+        "mean": 0.41290730691713473,
+        "ci95": [
+          0.3959327002927952,
+          0.4299015108344305
+        ],
+        "n": 50,
+        "negative": 0,
+        "positive": 50
+      },
+      {
+        "mean": 0.3262584009895383,
+        "ci95": [
+          0.3035531881632034,
+          0.34875126194131195
+        ],
+        "n": 47,
+        "negative": 0,
+        "positive": 47
+      }
+    ]
+  ],
+  "coverage": {
+    "available_pairs": 640071,
+    "sampled_pairs": 101760,
+    "scans": 1272,
+    "subjects": 53,
+    "valid_patches_by_depth": [
+      987635,
+      871725,
+      542748
+    ],
+    "static_pose_pairs": 1,
+    "near_zero_pairs": 65,
+    "rotation_pairs": 15933,
+    "rotation_trimmed_pairs": 14229,
+    "rotation_small_center_pairs": 7088,
+    "rotation_large_center_pairs": 8845,
+    "rotation_shallow_pairs": 15933,
+    "rotation_middle_pairs": 15810,
+    "rotation_deep_pairs": 10748,
+    "rotation_complete_shallow_middle_pairs": 4450,
+    "reversal_lateral_comparisons": 11929,
+    "reversal_axial_comparisons": 8003,
+    "pairs_with_score": 79212,
+    "pairs_low_tilt_with_score": 36495,
+    "patches_with_score": 2402108,
+    "contributing_scans": {
+      "rho_before": 1271,
+      "rho_after": 1271,
+      "rho_cubic": 1271,
+      "rho_raw_before": 1271,
+      "rho_raw_after": 1271,
+      "rho_change": 1271,
+      "rho_cubic_change": 1271,
+      "rho_after_low_tilt": 952,
+      "rho_after_controlled": 1271,
+      "rho_after_without_static": 1271,
+      "rho_after_avg_local_separation": 1271,
+      "zncc_gain": 1272,
+      "near_zero_gain": 62,
+      "near_zero_cubic_gain": 62,
+      "slope_texture_shallow": 1270,
+      "slope_texture_middle": 1272,
+      "slope_texture_deep": 1248,
+      "slope_texture_deep_minus_shallow": 1246,
+      "slope_texture_middle_minus_shallow": 1270,
+      "slope_texture_deep_minus_middle": 1248,
+      "slope_raw_shallow": 1270,
+      "slope_raw_middle": 1272,
+      "slope_raw_deep": 1248,
+      "slope_raw_deep_minus_shallow": 1246,
+      "slope_raw_middle_minus_shallow": 1270,
+      "slope_raw_deep_minus_middle": 1248,
+      "rho_low_tilt_shallow": 952,
+      "rho_low_tilt_middle": 952,
+      "rho_low_tilt_deep": 952,
+      "rho_low_tilt_deep_minus_shallow": 952,
+      "rotation_texture": 933,
+      "rotation_controlled_texture": 933,
+      "rotation_cubic": 933,
+      "rotation_controlled_cubic": 933,
+      "rotation_raw": 933,
+      "rotation_controlled_raw": 933,
+      "rotation_trimmed": 909,
+      "rotation_small_center": 513,
+      "rotation_large_center": 648,
+      "rotation_shallow": 933,
+      "rotation_middle": 933,
+      "rotation_deep": 733,
+      "rotation_complete_shallow_middle": 313,
+      "rotation_before": 933,
+      "reversal_lateral": 328,
+      "reversal_axial": 158,
+      "far_minus_near_after": 572,
+      "far_minus_near_before": 572
+    }
+  },
+  "role": {
+    "external_val": {
+      "scans": 72,
+      "subjects": 3,
+      "pairs": 5760,
+      "counts": {
+        "static_pose_pairs": 0,
+        "near_zero_pairs": 4,
+        "rotation_pairs": 413,
+        "rotation_trimmed_pairs": 400,
+        "rotation_small_center_pairs": 191,
+        "rotation_large_center_pairs": 222,
+        "rotation_shallow_pairs": 413,
+        "rotation_middle_pairs": 413,
+        "rotation_deep_pairs": 303,
+        "rotation_complete_shallow_middle_pairs": 146,
+        "reversal_lateral_comparisons": 114,
+        "reversal_axial_comparisons": 0,
+        "pairs_with_score": 4757,
+        "pairs_low_tilt_with_score": 2585,
+        "patches_with_score": 138414
+      },
+      "estimates": {
+        "rho_before": {
+          "mean": -0.19972673803520227,
+          "ci95": [
+            -0.246459394243044,
+            -0.15364986370025804
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "rho_after": {
+          "mean": -0.25597488067632923,
+          "ci95": [
+            -0.28317220188367465,
+            -0.22858810592445536
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "rho_change": {
+          "mean": -0.05624814264112694,
+          "ci95": [
+            -0.07493824222419732,
+            -0.03671280764063064
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "rho_after_low_tilt": {
+          "mean": -0.24121553957977646,
+          "ci95": [
+            -0.3193419860073657,
+            -0.20133027493103275
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "slope_texture_deep_minus_shallow": {
+          "mean": 0.024978624524706033,
+          "ci95": [
+            0.006521144518113517,
+            0.036746069936732684
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "rotation_texture": {
+          "mean": 0.159575532582473,
+          "ci95": [
+            -0.17973851966085286,
+            0.6123467283611149
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2
+        },
+        "reversal_lateral": {
+          "mean": -0.04139876717494594,
+          "ci95": [
+            -0.1637790948152542,
+            0.08211639523506165
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1
+        },
+        "reversal_axial": {
+          "mean": null,
+          "ci95": null,
+          "n": 0,
+          "negative": 0,
+          "positive": 0
+        }
+      }
+    },
+    "internal_test": {
+      "scans": 120,
+      "subjects": 5,
+      "pairs": 9600,
+      "counts": {
+        "static_pose_pairs": 0,
+        "near_zero_pairs": 6,
+        "rotation_pairs": 909,
+        "rotation_trimmed_pairs": 885,
+        "rotation_small_center_pairs": 411,
+        "rotation_large_center_pairs": 498,
+        "rotation_shallow_pairs": 909,
+        "rotation_middle_pairs": 902,
+        "rotation_deep_pairs": 685,
+        "rotation_complete_shallow_middle_pairs": 249,
+        "reversal_lateral_comparisons": 253,
+        "reversal_axial_comparisons": 52,
+        "pairs_with_score": 7948,
+        "pairs_low_tilt_with_score": 4002,
+        "patches_with_score": 228274
+      },
+      "estimates": {
+        "rho_before": {
+          "mean": -0.23844284986635297,
+          "ci95": [
+            -0.2603501515401513,
+            -0.21464865870868644
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "rho_after": {
+          "mean": -0.29971019074490163,
+          "ci95": [
+            -0.3255222803581419,
+            -0.2743393801837516
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "rho_change": {
+          "mean": -0.06126734087854861,
+          "ci95": [
+            -0.08489234015800594,
+            -0.041785842534053284
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "rho_after_low_tilt": {
+          "mean": -0.2849885130792494,
+          "ci95": [
+            -0.3199375495117728,
+            -0.24989281893027115
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "slope_texture_deep_minus_shallow": {
+          "mean": 0.02507310023017976,
+          "ci95": [
+            -0.015453207593825454,
+            0.06559940805418499
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3
+        },
+        "rotation_texture": {
+          "mean": 0.1172124955997107,
+          "ci95": [
+            -0.03543284276891173,
+            0.24994678057165812
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4
+        },
+        "reversal_lateral": {
+          "mean": -0.028714186356713373,
+          "ci95": [
+            -0.11567692458629608,
+            0.058248551872869335
+          ],
+          "n": 4,
+          "negative": 2,
+          "positive": 2
+        },
+        "reversal_axial": {
+          "mean": 0.008753390982747078,
+          "ci95": [
+            -0.06488801538944244,
+            0.0823947973549366
+          ],
+          "n": 2,
+          "negative": 1,
+          "positive": 1
+        }
+      }
+    },
+    "train": {
+      "scans": 960,
+      "subjects": 40,
+      "pairs": 76800,
+      "counts": {
+        "static_pose_pairs": 1,
+        "near_zero_pairs": 51,
+        "rotation_pairs": 13484,
+        "rotation_trimmed_pairs": 11862,
+        "rotation_small_center_pairs": 5973,
+        "rotation_large_center_pairs": 7511,
+        "rotation_shallow_pairs": 13484,
+        "rotation_middle_pairs": 13368,
+        "rotation_deep_pairs": 8868,
+        "rotation_complete_shallow_middle_pairs": 3813,
+        "reversal_lateral_comparisons": 11307,
+        "reversal_axial_comparisons": 7771,
+        "pairs_with_score": 58225,
+        "pairs_low_tilt_with_score": 25999,
+        "patches_with_score": 1804019
+      },
+      "estimates": {
+        "rho_before": {
+          "mean": -0.28647949381685156,
+          "ci95": [
+            -0.3005422309520016,
+            -0.2725029589979854
+          ],
+          "n": 40,
+          "negative": 40,
+          "positive": 0
+        },
+        "rho_after": {
+          "mean": -0.3429146103016813,
+          "ci95": [
+            -0.3586255231962103,
+            -0.32654387311633504
+          ],
+          "n": 40,
+          "negative": 40,
+          "positive": 0
+        },
+        "rho_change": {
+          "mean": -0.05643511648482974,
+          "ci95": [
+            -0.06292959155564466,
+            -0.050014506354731904
+          ],
+          "n": 40,
+          "negative": 40,
+          "positive": 0
+        },
+        "rho_after_low_tilt": {
+          "mean": -0.34544708341374747,
+          "ci95": [
+            -0.36811149882767574,
+            -0.32228310936110544
+          ],
+          "n": 40,
+          "negative": 40,
+          "positive": 0
+        },
+        "slope_texture_deep_minus_shallow": {
+          "mean": 0.07575078877244779,
+          "ci95": [
+            0.05903007420128567,
+            0.09345434644207631
+          ],
+          "n": 40,
+          "negative": 1,
+          "positive": 39
+        },
+        "rotation_texture": {
+          "mean": 0.0945151828332728,
+          "ci95": [
+            0.046370698106425946,
+            0.14240162485001548
+          ],
+          "n": 40,
+          "negative": 11,
+          "positive": 29
+        },
+        "reversal_lateral": {
+          "mean": -0.019040026707813105,
+          "ci95": [
+            -0.037651917798814126,
+            -0.0008785600208357285
+          ],
+          "n": 39,
+          "negative": 25,
+          "positive": 14
+        },
+        "reversal_axial": {
+          "mean": -0.021460803969713123,
+          "ci95": [
+            -0.03824503786788259,
+            -0.006507768921293436
+          ],
+          "n": 30,
+          "negative": 21,
+          "positive": 9
+        }
+      }
+    },
+    "val": {
+      "scans": 120,
+      "subjects": 5,
+      "pairs": 9600,
+      "counts": {
+        "static_pose_pairs": 0,
+        "near_zero_pairs": 4,
+        "rotation_pairs": 1127,
+        "rotation_trimmed_pairs": 1082,
+        "rotation_small_center_pairs": 513,
+        "rotation_large_center_pairs": 614,
+        "rotation_shallow_pairs": 1127,
+        "rotation_middle_pairs": 1127,
+        "rotation_deep_pairs": 892,
+        "rotation_complete_shallow_middle_pairs": 242,
+        "reversal_lateral_comparisons": 255,
+        "reversal_axial_comparisons": 180,
+        "pairs_with_score": 8282,
+        "pairs_low_tilt_with_score": 3909,
+        "patches_with_score": 231401
+      },
+      "estimates": {
+        "rho_before": {
+          "mean": -0.22459629118217456,
+          "ci95": [
+            -0.24582507786138025,
+            -0.1990773500829207
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "rho_after": {
+          "mean": -0.28802410814593954,
+          "ci95": [
+            -0.32654094462582306,
+            -0.25379194231058333
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "rho_change": {
+          "mean": -0.06342781696376498,
+          "ci95": [
+            -0.08143367996060666,
+            -0.050265307660665115
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "rho_after_low_tilt": {
+          "mean": -0.3166276608072229,
+          "ci95": [
+            -0.3445494327228496,
+            -0.2887058888915962
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "slope_texture_deep_minus_shallow": {
+          "mean": 0.051898100726729124,
+          "ci95": [
+            0.02625580231920807,
+            0.07754039913425019
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "rotation_texture": {
+          "mean": 0.0953630090745866,
+          "ci95": [
+            0.0016063064655370107,
+            0.2039003563229031
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4
+        },
+        "reversal_lateral": {
+          "mean": -0.026960195104281104,
+          "ci95": [
+            -0.06476514376699924,
+            0.007805126781264942
+          ],
+          "n": 5,
+          "negative": 3,
+          "positive": 2
+        },
+        "reversal_axial": {
+          "mean": 0.004706879332661629,
+          "ci95": [
+            -0.016771765798330306,
+            0.02046147845685482
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4
+        }
+      }
+    }
+  },
+  "orientation": {
+    "Par": {
+      "scans": 636,
+      "subjects": 53,
+      "pairs": 50880,
+      "counts": {
+        "static_pose_pairs": 0,
+        "near_zero_pairs": 29,
+        "rotation_pairs": 8956,
+        "rotation_trimmed_pairs": 8102,
+        "rotation_small_center_pairs": 5264,
+        "rotation_large_center_pairs": 3692,
+        "rotation_shallow_pairs": 8956,
+        "rotation_middle_pairs": 8877,
+        "rotation_deep_pairs": 6169,
+        "rotation_complete_shallow_middle_pairs": 2925,
+        "reversal_lateral_comparisons": 6129,
+        "reversal_axial_comparisons": 6966,
+        "pairs_with_score": 40297,
+        "pairs_low_tilt_with_score": 17006,
+        "patches_with_score": 1218286
+      },
+      "estimates": {
+        "rho_before": {
+          "mean": -0.16806499539437103,
+          "ci95": [
+            -0.18405349868486043,
+            -0.15228584011768134
+          ],
+          "n": 53,
+          "negative": 53,
+          "positive": 0
+        },
+        "rho_after": {
+          "mean": -0.22093797360061534,
+          "ci95": [
+            -0.23763430589635343,
+            -0.20432285933242486
+          ],
+          "n": 53,
+          "negative": 53,
+          "positive": 0
+        },
+        "rho_change": {
+          "mean": -0.05287297820624438,
+          "ci95": [
+            -0.059926081392889394,
+            -0.04574258890665155
+          ],
+          "n": 53,
+          "negative": 53,
+          "positive": 0
+        },
+        "rho_after_low_tilt": {
+          "mean": -0.16190682985027732,
+          "ci95": [
+            -0.18839536392330883,
+            -0.13389860538441942
+          ],
+          "n": 53,
+          "negative": 50,
+          "positive": 3
+        },
+        "slope_texture_deep_minus_shallow": {
+          "mean": 0.053748889029542044,
+          "ci95": [
+            0.0329908859280394,
+            0.07560522914402876
+          ],
+          "n": 53,
+          "negative": 18,
+          "positive": 35
+        },
+        "rotation_texture": {
+          "mean": 0.11556489790019912,
+          "ci95": [
+            0.06469247440230258,
+            0.17240821175139054
+          ],
+          "n": 53,
+          "negative": 17,
+          "positive": 36
+        },
+        "reversal_lateral": {
+          "mean": -0.021544902817334163,
+          "ci95": [
+            -0.040068188472721325,
+            -0.003949503066073439
+          ],
+          "n": 50,
+          "negative": 29,
+          "positive": 21
+        },
+        "reversal_axial": {
+          "mean": -0.014468843032604347,
+          "ci95": [
+            -0.030485470764428764,
+            0.0003947753510745609
+          ],
+          "n": 37,
+          "negative": 21,
+          "positive": 16
+        }
+      }
+    },
+    "Per": {
+      "scans": 636,
+      "subjects": 53,
+      "pairs": 50880,
+      "counts": {
+        "static_pose_pairs": 1,
+        "near_zero_pairs": 36,
+        "rotation_pairs": 6977,
+        "rotation_trimmed_pairs": 6127,
+        "rotation_small_center_pairs": 1824,
+        "rotation_large_center_pairs": 5153,
+        "rotation_shallow_pairs": 6977,
+        "rotation_middle_pairs": 6933,
+        "rotation_deep_pairs": 4579,
+        "rotation_complete_shallow_middle_pairs": 1525,
+        "reversal_lateral_comparisons": 5800,
+        "reversal_axial_comparisons": 1037,
+        "pairs_with_score": 38915,
+        "pairs_low_tilt_with_score": 19489,
+        "patches_with_score": 1183822
+      },
+      "estimates": {
+        "rho_before": {
+          "mean": -0.37400136872123285,
+          "ci95": [
+            -0.3933397797271844,
+            -0.3544723824451902
+          ],
+          "n": 53,
+          "negative": 53,
+          "positive": 0
+        },
+        "rho_after": {
+          "mean": -0.4362392195765087,
+          "ci95": [
+            -0.4561810657530687,
+            -0.4161251907622104
+          ],
+          "n": 53,
+          "negative": 53,
+          "positive": 0
+        },
+        "rho_change": {
+          "mean": -0.06223785085527581,
+          "ci95": [
+            -0.06969021892283013,
+            -0.05513552728201587
+          ],
+          "n": 53,
+          "negative": 53,
+          "positive": 0
+        },
+        "rho_after_low_tilt": {
+          "mean": -0.46380627056366475,
+          "ci95": [
+            -0.4866738066034537,
+            -0.44040030894051074
+          ],
+          "n": 53,
+          "negative": 53,
+          "positive": 0
+        },
+        "slope_texture_deep_minus_shallow": {
+          "mean": 0.07832019746430874,
+          "ci95": [
+            0.0613516288489936,
+            0.09475022677570129
+          ],
+          "n": 53,
+          "negative": 6,
+          "positive": 47
+        },
+        "rotation_texture": {
+          "mean": 0.06403705108355989,
+          "ci95": [
+            -0.0059276169131468465,
+            0.13518296701920382
+          ],
+          "n": 53,
+          "negative": 22,
+          "positive": 31
+        },
+        "reversal_lateral": {
+          "mean": -0.030950961924970384,
+          "ci95": [
+            -0.07159674373903478,
+            0.007588465227612032
+          ],
+          "n": 32,
+          "negative": 18,
+          "positive": 14
+        },
+        "reversal_axial": {
+          "mean": -0.007109665869804168,
+          "ci95": [
+            -0.0334388253348664,
+            0.017127902064800124
+          ],
+          "n": 12,
+          "negative": 7,
+          "positive": 5
+        }
+      }
+    }
+  },
+  "sampled_quantiles": {
+    "abs_tz_mm": [
+      0.03249988355322465,
+      0.1905548383348472,
+      0.4454733995236884,
+      0.523861772787161,
+      0.6923903394561759
+    ],
+    "tilt_deg": [
+      0.01945745079994921,
+      0.05300830966578826,
+      0.1284659044706885,
+      0.17039164573158988,
+      0.29960443813303594
+    ],
+    "local_sep_span_mm": [
+      0.029089001022843675,
+      0.0789756760491194,
+      0.18066266454441549,
+      0.23229474006764367,
+      0.3865428899025138
+    ]
+  }
+}

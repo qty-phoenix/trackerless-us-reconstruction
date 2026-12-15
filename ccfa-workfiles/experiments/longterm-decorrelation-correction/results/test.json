@@ -1,0 +1,2067 @@
+{
+  "selection": {
+    "prior": "scale_9_edge",
+    "constant_challenger": "scale_9_edge",
+    "alphas": {
+      "single": 0.25,
+      "depth_equal": 0.25,
+      "depth_conf": 1.0
+    },
+    "best_local_alphas": {
+      "single": 1.0,
+      "depth_equal": 1.0,
+      "depth_conf": 2.0
+    },
+    "selection": "validation scan mean GPE among active weights",
+    "calibration_sha256": "57db82fc4bf3c4a5ee079bef6151035eb013fac3b769210b96f36ffdb37e14b3",
+    "checkpoint_sha256": "83f0917dd963da3a76fce167f5b484890aa54099c47d0d29f407bc99b3519cf9"
+  },
+  "summary": [
+    {
+      "role": "internal_test",
+      "method": "original",
+      "alpha": null,
+      "scans": 120,
+      "subjects": 5,
+      "edges": 56670,
+      "eligible": 0,
+      "mean_abs_update_mm": 0.0,
+      "normal_MAE": 0.1109530940425376,
+      "magnitude_MAE": 0.09472963155371669,
+      "GPE": 17.057263513562443,
+      "LPE": 0.17714882525066822,
+      "GLE": 15.783302731603447,
+      "LLE": 0.16113610480876986,
+      "end_GPE": 30.674034488060723
+    },
+    {
+      "role": "internal_test",
+      "method": "scale_edge",
+      "alpha": null,
+      "scans": 120,
+      "subjects": 5,
+      "edges": 56670,
+      "eligible": 0,
+      "mean_abs_update_mm": 0.001071126198376956,
+      "normal_MAE": 0.1110112208697613,
+      "magnitude_MAE": 0.09486495983414983,
+      "GPE": 17.140568562025823,
+      "LPE": 0.1771854785011203,
+      "GLE": 15.87100746747532,
+      "LLE": 0.1612005440222151,
+      "end_GPE": 30.83824237970235
+    },
+    {
+      "role": "internal_test",
+      "method": "scale_9_edge",
+      "alpha": null,
+      "scans": 120,
+      "subjects": 5,
+      "edges": 56670,
+      "eligible": 0,
+      "mean_abs_update_mm": 0.01635032614690684,
+      "normal_MAE": 0.11157027242479206,
+      "magnitude_MAE": 0.09420697517212843,
+      "GPE": 16.322883438651342,
+      "LPE": 0.17772390327775084,
+      "GLE": 14.954701539755975,
+      "LLE": 0.16144960093518473,
+      "end_GPE": 29.149526147804917
+    },
+    {
+      "role": "internal_test",
+      "method": "single",
+      "alpha": 0.25,
+      "scans": 120,
+      "subjects": 5,
+      "edges": 56670,
+      "eligible": 40364,
+      "mean_abs_update_mm": 0.014135602948309851,
+      "normal_MAE": 0.1106951452157153,
+      "magnitude_MAE": 0.0934992139497852,
+      "GPE": 16.343804293390686,
+      "LPE": 0.17703610836564554,
+      "GLE": 14.990413229838797,
+      "LLE": 0.1607775111995391,
+      "end_GPE": 29.269185237097155
+    },
+    {
+      "role": "internal_test",
+      "method": "depth_equal",
+      "alpha": 0.25,
+      "scans": 120,
+      "subjects": 5,
+      "edges": 56670,
+      "eligible": 40364,
+      "mean_abs_update_mm": 0.014521002464015886,
+      "normal_MAE": 0.11080372998040336,
+      "magnitude_MAE": 0.09351189915194304,
+      "GPE": 16.35477514415807,
+      "LPE": 0.1771288611883484,
+      "GLE": 15.0011848457861,
+      "LLE": 0.1608252789063,
+      "end_GPE": 29.25646446525684
+    },
+    {
+      "role": "internal_test",
+      "method": "depth_conf",
+      "alpha": 1.0,
+      "scans": 120,
+      "subjects": 5,
+      "edges": 56670,
+      "eligible": 40364,
+      "mean_abs_update_mm": 0.014601116053202091,
+      "normal_MAE": 0.11047123916356677,
+      "magnitude_MAE": 0.09325687436164264,
+      "GPE": 16.415474074515082,
+      "LPE": 0.17685214879865954,
+      "GLE": 15.07716959362048,
+      "LLE": 0.16051748625868464,
+      "end_GPE": 29.379607443891032
+    },
+    {
+      "role": "external_val",
+      "method": "original",
+      "alpha": null,
+      "scans": 72,
+      "subjects": 3,
+      "edges": 34674,
+      "eligible": 0,
+      "mean_abs_update_mm": 0.0,
+      "normal_MAE": 0.1083018996762683,
+      "magnitude_MAE": 0.09384218124483144,
+      "GPE": 16.74835473920136,
+      "LPE": 0.17236532418970446,
+      "GLE": 16.268424964744018,
+      "LLE": 0.15757121467262283,
+      "end_GPE": 31.049002240953932
+    },
+    {
+      "role": "external_val",
+      "method": "scale_edge",
+      "alpha": null,
+      "scans": 72,
+      "subjects": 3,
+      "edges": 34674,
+      "eligible": 0,
+      "mean_abs_update_mm": 0.001004823160216881,
+      "normal_MAE": 0.10839923017473953,
+      "magnitude_MAE": 0.0940094338190794,
+      "GPE": 16.851902810247747,
+      "LPE": 0.17242861717973512,
+      "GLE": 16.382245328002604,
+      "LLE": 0.15769722688520843,
+      "end_GPE": 31.23527859792343
+    },
+    {
+      "role": "external_val",
+      "method": "scale_9_edge",
+      "alpha": null,
+      "scans": 72,
+      "subjects": 3,
+      "edges": 34674,
+      "eligible": 0,
+      "mean_abs_update_mm": 0.015338235974814417,
+      "normal_MAE": 0.10820011987607134,
+      "magnitude_MAE": 0.09270251138872047,
+      "GPE": 15.640504663358563,
+      "LPE": 0.17240759270110517,
+      "GLE": 14.992280324367478,
+      "LLE": 0.15683604830140907,
+      "end_GPE": 29.012451154639773
+    },
+    {
+      "role": "external_val",
+      "method": "single",
+      "alpha": 0.25,
+      "scans": 72,
+      "subjects": 3,
+      "edges": 34674,
+      "eligible": 24555,
+      "mean_abs_update_mm": 0.014210302684801187,
+      "normal_MAE": 0.10751595070203367,
+      "magnitude_MAE": 0.09200817850589219,
+      "GPE": 15.669697329682545,
+      "LPE": 0.17189373894625903,
+      "GLE": 15.050307349036794,
+      "LLE": 0.15619723235224992,
+      "end_GPE": 29.111824891160495
+    },
+    {
+      "role": "external_val",
+      "method": "depth_equal",
+      "alpha": 0.25,
+      "scans": 72,
+      "subjects": 3,
+      "edges": 34674,
+      "eligible": 24555,
+      "mean_abs_update_mm": 0.014652895570759772,
+      "normal_MAE": 0.10755726710384697,
+      "magnitude_MAE": 0.0919791137852529,
+      "GPE": 15.655097728681357,
+      "LPE": 0.17191821736133098,
+      "GLE": 15.03375848496272,
+      "LLE": 0.15627000871940855,
+      "end_GPE": 29.072610502381394
+    },
+    {
+      "role": "external_val",
+      "method": "depth_conf",
+      "alpha": 1.0,
+      "scans": 72,
+      "subjects": 3,
+      "edges": 34674,
+      "eligible": 24555,
+      "mean_abs_update_mm": 0.01526234342412789,
+      "normal_MAE": 0.107081729888865,
+      "magnitude_MAE": 0.09144087851429807,
+      "GPE": 15.689077158603393,
+      "LPE": 0.17157395929633273,
+      "GLE": 15.093414545456264,
+      "LLE": 0.15585050714622917,
+      "end_GPE": 29.131396847099293
+    }
+  ],
+  "contrasts": [
+    {
+      "role": "internal_test",
+      "method": "original",
+      "baseline": "scale_9_edge",
+      "scans": 120,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.0006171783822544589,
+          "ci95": [
+            -0.0013251301964235089,
+            0.00029385255963805074
+          ],
+          "n": 5,
+          "negative": 4,
+          "positive": 1,
+          "scan_mean_delta": -0.0006171783822544589,
+          "scan_improved": 79
+        },
+        "magnitude_MAE": {
+          "mean": 0.000522656381588269,
+          "ci95": [
+            -0.0003123884857726979,
+            0.0014482964436523377
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": 0.000522656381588269,
+          "scan_improved": 44
+        },
+        "GPE": {
+          "mean": 0.7343800749111045,
+          "ci95": [
+            0.4517127838708624,
+            1.0170473659513466
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 0.7343800749111045,
+          "scan_improved": 55
+        },
+        "LPE": {
+          "mean": -0.0005750780270825777,
+          "ci95": [
+            -0.0010636292054698607,
+            0.00013672348993929974
+          ],
+          "n": 5,
+          "negative": 4,
+          "positive": 1,
+          "scan_mean_delta": -0.0005750780270825777,
+          "scan_improved": 82
+        },
+        "GLE": {
+          "mean": 0.8286011918474732,
+          "ci95": [
+            0.6188026777915784,
+            1.0372793615656999
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 0.8286011918474733,
+          "scan_improved": 59
+        },
+        "LLE": {
+          "mean": -0.0003134961264148919,
+          "ci95": [
+            -0.0012362757586338144,
+            0.0008037896084225794
+          ],
+          "n": 5,
+          "negative": 3,
+          "positive": 2,
+          "scan_mean_delta": -0.00031349612641489187,
+          "scan_improved": 68
+        },
+        "end_GPE": {
+          "mean": 1.5245083402558048,
+          "ci95": [
+            0.8338103668438748,
+            2.338363163326742
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 1.5245083402558046,
+          "scan_improved": 54
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "scale_edge",
+      "baseline": "original",
+      "scans": 120,
+      "effects": {
+        "normal_MAE": {
+          "mean": 5.812682722369951e-05,
+          "ci95": [
+            1.290055123627197e-05,
+            0.00011587677471772869
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 5.8126827223699505e-05,
+          "scan_improved": 66
+        },
+        "magnitude_MAE": {
+          "mean": 0.00013532828043313149,
+          "ci95": [
+            8.16830527478736e-05,
+            0.00019459936543529997
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 0.00013532828043313149,
+          "scan_improved": 30
+        },
+        "GPE": {
+          "mean": 0.08330504846338121,
+          "ci95": [
+            0.06835144138178088,
+            0.09825865554498156
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 0.08330504846338123,
+          "scan_improved": 42
+        },
+        "LPE": {
+          "mean": 3.665325045206919e-05,
+          "ci95": [
+            3.0915850582453422e-06,
+            8.269654344232255e-05
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4,
+          "scan_mean_delta": 3.665325045206919e-05,
+          "scan_improved": 64
+        },
+        "GLE": {
+          "mean": 0.08770473587187173,
+          "ci95": [
+            0.07617836341611661,
+            0.09774286170385703
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 0.08770473587187172,
+          "scan_improved": 48
+        },
+        "LLE": {
+          "mean": 6.443921344523734e-05,
+          "ci95": [
+            1.150851639072456e-06,
+            0.0001405353439436313
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4,
+          "scan_mean_delta": 6.443921344523734e-05,
+          "scan_improved": 58
+        },
+        "end_GPE": {
+          "mean": 0.16420789164162725,
+          "ci95": [
+            0.12600586054782356,
+            0.20821525012753567
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 0.16420789164162725,
+          "scan_improved": 45
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "scale_edge",
+      "baseline": "scale_9_edge",
+      "scans": 120,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.0005590515550307595,
+          "ci95": [
+            -0.0013122296451872368,
+            0.0004090094527766033
+          ],
+          "n": 5,
+          "negative": 4,
+          "positive": 1,
+          "scan_mean_delta": -0.0005590515550307594,
+          "scan_improved": 79
+        },
+        "magnitude_MAE": {
+          "mean": 0.0006579846620214005,
+          "ci95": [
+            -0.00023070543302482435,
+            0.0016428958090876377
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": 0.0006579846620214005,
+          "scan_improved": 44
+        },
+        "GPE": {
+          "mean": 0.8176851233744857,
+          "ci95": [
+            0.5200642252526433,
+            1.1153060214963282
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 0.8176851233744858,
+          "scan_improved": 55
+        },
+        "LPE": {
+          "mean": -0.0005384247766305086,
+          "ci95": [
+            -0.0010605376204116156,
+            0.0002194200333816223
+          ],
+          "n": 5,
+          "negative": 4,
+          "positive": 1,
+          "scan_mean_delta": -0.0005384247766305086,
+          "scan_improved": 82
+        },
+        "GLE": {
+          "mean": 0.9163059277193447,
+          "ci95": [
+            0.6949810412076951,
+            1.1335615923509423
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 0.9163059277193448,
+          "scan_improved": 59
+        },
+        "LLE": {
+          "mean": -0.0002490569129696545,
+          "ci95": [
+            -0.0012351249069947419,
+            0.0009443249523662107
+          ],
+          "n": 5,
+          "negative": 3,
+          "positive": 2,
+          "scan_mean_delta": -0.00024905691296965457,
+          "scan_improved": 67
+        },
+        "end_GPE": {
+          "mean": 1.6887162318974318,
+          "ci95": [
+            0.9598162273916984,
+            2.546578413454278
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5,
+          "scan_mean_delta": 1.6887162318974318,
+          "scan_improved": 53
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "scale_9_edge",
+      "baseline": "original",
+      "scans": 120,
+      "effects": {
+        "normal_MAE": {
+          "mean": 0.0006171783822544589,
+          "ci95": [
+            -0.00029385255963805074,
+            0.0013251301964235089
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4,
+          "scan_mean_delta": 0.0006171783822544589,
+          "scan_improved": 41
+        },
+        "magnitude_MAE": {
+          "mean": -0.000522656381588269,
+          "ci95": [
+            -0.0014482964436523377,
+            0.0003123884857726979
+          ],
+          "n": 5,
+          "negative": 3,
+          "positive": 2,
+          "scan_mean_delta": -0.000522656381588269,
+          "scan_improved": 76
+        },
+        "GPE": {
+          "mean": -0.7343800749111045,
+          "ci95": [
+            -1.0170473659513466,
+            -0.4517127838708624
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.7343800749111045,
+          "scan_improved": 65
+        },
+        "LPE": {
+          "mean": 0.0005750780270825777,
+          "ci95": [
+            -0.00013672348993929974,
+            0.0010636292054698607
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4,
+          "scan_mean_delta": 0.0005750780270825777,
+          "scan_improved": 38
+        },
+        "GLE": {
+          "mean": -0.8286011918474732,
+          "ci95": [
+            -1.0372793615656999,
+            -0.6188026777915784
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.8286011918474733,
+          "scan_improved": 61
+        },
+        "LLE": {
+          "mean": 0.0003134961264148919,
+          "ci95": [
+            -0.0008037896084225794,
+            0.0012362757586338144
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": 0.00031349612641489187,
+          "scan_improved": 52
+        },
+        "end_GPE": {
+          "mean": -1.5245083402558048,
+          "ci95": [
+            -2.338363163326742,
+            -0.8338103668438748
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -1.5245083402558046,
+          "scan_improved": 66
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "single",
+      "baseline": "original",
+      "scans": 120,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.000257948826822302,
+          "ci95": [
+            -0.0011827102417299512,
+            0.0004064130194667196
+          ],
+          "n": 5,
+          "negative": 3,
+          "positive": 2,
+          "scan_mean_delta": -0.000257948826822302,
+          "scan_improved": 52
+        },
+        "magnitude_MAE": {
+          "mean": -0.0012304176039314887,
+          "ci95": [
+            -0.002141552908486243,
+            -0.0005329167064461305
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0012304176039314887,
+          "scan_improved": 83
+        },
+        "GPE": {
+          "mean": -0.7134592201717569,
+          "ci95": [
+            -0.963291443524809,
+            -0.4726775182372694
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.7134592201717569,
+          "scan_improved": 74
+        },
+        "LPE": {
+          "mean": -0.00011271688502269377,
+          "ci95": [
+            -0.0007989454038864104,
+            0.00035186205293987263
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4,
+          "scan_mean_delta": -0.00011271688502269376,
+          "scan_improved": 52
+        },
+        "GLE": {
+          "mean": -0.7928895017646503,
+          "ci95": [
+            -0.960311066278571,
+            -0.6254679372507297
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.7928895017646503,
+          "scan_improved": 73
+        },
+        "LLE": {
+          "mean": -0.000358593609230754,
+          "ci95": [
+            -0.001332823447275205,
+            0.00047027762287100695
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": -0.00035859360923075405,
+          "scan_improved": 61
+        },
+        "end_GPE": {
+          "mean": -1.4048492509635648,
+          "ci95": [
+            -2.084576369055893,
+            -0.8610339078832844
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -1.4048492509635648,
+          "scan_improved": 67
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "single",
+      "baseline": "scale_9_edge",
+      "scans": 120,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.000875127209076761,
+          "ci95": [
+            -0.0009913451574764091,
+            -0.0007524429607259579
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.000875127209076761,
+          "scan_improved": 103
+        },
+        "magnitude_MAE": {
+          "mean": -0.0007077612223432197,
+          "ci95": [
+            -0.0009253939661037658,
+            -0.0004676135409500807
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0007077612223432196,
+          "scan_improved": 86
+        },
+        "GPE": {
+          "mean": 0.020920854739347572,
+          "ci95": [
+            -0.03204184059450072,
+            0.0704349626889986
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": 0.020920854739347572,
+          "scan_improved": 68
+        },
+        "LPE": {
+          "mean": -0.0006877949121052716,
+          "ci95": [
+            -0.000774410386725645,
+            -0.0006011794374848982
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0006877949121052716,
+          "scan_improved": 99
+        },
+        "GLE": {
+          "mean": 0.03571169008282268,
+          "ci95": [
+            -0.019920516762577275,
+            0.08692472985906517
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": 0.035711690082822684,
+          "scan_improved": 65
+        },
+        "LLE": {
+          "mean": -0.0006720897356456459,
+          "ci95": [
+            -0.0008085782140421494,
+            -0.0005290338388526256
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0006720897356456459,
+          "scan_improved": 78
+        },
+        "end_GPE": {
+          "mean": 0.11965908929223971,
+          "ci95": [
+            -0.04515920940569002,
+            0.2676928362726579
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": 0.11965908929223973,
+          "scan_improved": 64
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "depth_equal",
+      "baseline": "original",
+      "scans": 120,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.00014936406213425746,
+          "ci95": [
+            -0.0010509192828323873,
+            0.0005244815825097513
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": -0.00014936406213425743,
+          "scan_improved": 52
+        },
+        "magnitude_MAE": {
+          "mean": -0.0012177324017736571,
+          "ci95": [
+            -0.0020610031652435394,
+            -0.0005078952667697699
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0012177324017736571,
+          "scan_improved": 84
+        },
+        "GPE": {
+          "mean": -0.7024883694043742,
+          "ci95": [
+            -0.9477251905126554,
+            -0.4572515482960931
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.7024883694043742,
+          "scan_improved": 70
+        },
+        "LPE": {
+          "mean": -1.9964062319839644e-05,
+          "ci95": [
+            -0.0006904145651213063,
+            0.0004355582726744432
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4,
+          "scan_mean_delta": -1.9964062319839658e-05,
+          "scan_improved": 52
+        },
+        "GLE": {
+          "mean": -0.782117885817347,
+          "ci95": [
+            -0.9532756024161042,
+            -0.6109601692185899
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.7821178858173471,
+          "scan_improved": 68
+        },
+        "LLE": {
+          "mean": -0.0003108259024698365,
+          "ci95": [
+            -0.0012992146013496928,
+            0.0005743699155876088
+          ],
+          "n": 5,
+          "negative": 3,
+          "positive": 2,
+          "scan_mean_delta": -0.00031082590246983647,
+          "scan_improved": 62
+        },
+        "end_GPE": {
+          "mean": -1.4175700228038848,
+          "ci95": [
+            -2.1187756742971855,
+            -0.847700517046834
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -1.417570022803885,
+          "scan_improved": 67
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "depth_equal",
+      "baseline": "scale_9_edge",
+      "scans": 120,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.0007665424443887163,
+          "ci95": [
+            -0.0009093572764258316,
+            -0.000621556558260534
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0007665424443887164,
+          "scan_improved": 107
+        },
+        "magnitude_MAE": {
+          "mean": -0.000695076020185388,
+          "ci95": [
+            -0.00086565078455814,
+            -0.0005456376813127194
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0006950760201853879,
+          "scan_improved": 98
+        },
+        "GPE": {
+          "mean": 0.03189170550673022,
+          "ci95": [
+            -0.00722695218433424,
+            0.06932217543869121
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": 0.03189170550673023,
+          "scan_improved": 60
+        },
+        "LPE": {
+          "mean": -0.0005950420894024174,
+          "ci95": [
+            -0.0007028370428344912,
+            -0.0004877753567787145
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0005950420894024175,
+          "scan_improved": 107
+        },
+        "GLE": {
+          "mean": 0.04648330603012607,
+          "ci95": [
+            0.007320245442400367,
+            0.08564636661785179
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": 0.04648330603012607,
+          "scan_improved": 59
+        },
+        "LLE": {
+          "mean": -0.0006243220288847283,
+          "ci95": [
+            -0.0008053937273453675,
+            -0.0004501274888385506
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0006243220288847283,
+          "scan_improved": 81
+        },
+        "end_GPE": {
+          "mean": 0.10693831745191999,
+          "ci95": [
+            -0.013890150202959311,
+            0.22776678510679932
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": 0.10693831745191999,
+          "scan_improved": 60
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "depth_conf",
+      "baseline": "original",
+      "scans": 120,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.00048185487897084466,
+          "ci95": [
+            -0.001252791035232855,
+            6.442604237371408e-05
+          ],
+          "n": 5,
+          "negative": 4,
+          "positive": 1,
+          "scan_mean_delta": -0.00048185487897084466,
+          "scan_improved": 55
+        },
+        "magnitude_MAE": {
+          "mean": -0.0014727571920740707,
+          "ci95": [
+            -0.0023119215021511637,
+            -0.0008259655356331781
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.001472757192074071,
+          "scan_improved": 81
+        },
+        "GPE": {
+          "mean": -0.6417894390473613,
+          "ci95": [
+            -0.8529759433417852,
+            -0.4306029347529375
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.6417894390473613,
+          "scan_improved": 71
+        },
+        "LPE": {
+          "mean": -0.0002966764520086739,
+          "ci95": [
+            -0.0008900442097554247,
+            9.199096421495615e-05
+          ],
+          "n": 5,
+          "negative": 4,
+          "positive": 1,
+          "scan_mean_delta": -0.0002966764520086739,
+          "scan_improved": 54
+        },
+        "GLE": {
+          "mean": -0.7061331379829682,
+          "ci95": [
+            -0.8412774545072953,
+            -0.570988821458641
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.7061331379829682,
+          "scan_improved": 69
+        },
+        "LLE": {
+          "mean": -0.000618618550085183,
+          "ci95": [
+            -0.0013680379408522931,
+            0.00017569142177384101
+          ],
+          "n": 5,
+          "negative": 4,
+          "positive": 1,
+          "scan_mean_delta": -0.000618618550085183,
+          "scan_improved": 68
+        },
+        "end_GPE": {
+          "mean": -1.2944270441696875,
+          "ci95": [
+            -1.8878349773375411,
+            -0.830996101920576
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -1.2944270441696875,
+          "scan_improved": 65
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "depth_conf",
+      "baseline": "scale_9_edge",
+      "scans": 120,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.0010990332612253035,
+          "ci95": [
+            -0.0013700773242842816,
+            -0.0008446789471385165
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0010990332612253037,
+          "scan_improved": 98
+        },
+        "magnitude_MAE": {
+          "mean": -0.0009501008104858017,
+          "ci95": [
+            -0.0013495442136907446,
+            -0.000648825134906623
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0009501008104858019,
+          "scan_improved": 83
+        },
+        "GPE": {
+          "mean": 0.09259063586374312,
+          "ci95": [
+            0.00868657572540692,
+            0.17722170461436354
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4,
+          "scan_mean_delta": 0.09259063586374311,
+          "scan_improved": 54
+        },
+        "LPE": {
+          "mean": -0.0008717544790912517,
+          "ci95": [
+            -0.0010819649631041155,
+            -0.000675139499120603
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0008717544790912517,
+          "scan_improved": 96
+        },
+        "GLE": {
+          "mean": 0.12246805386450495,
+          "ci95": [
+            0.034499912524323835,
+            0.20427485643901067
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4,
+          "scan_mean_delta": 0.12246805386450493,
+          "scan_improved": 56
+        },
+        "LLE": {
+          "mean": -0.0009321146765000748,
+          "ci95": [
+            -0.0013582012191563381,
+            -0.0004775680607809718
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0,
+          "scan_mean_delta": -0.0009321146765000748,
+          "scan_improved": 73
+        },
+        "end_GPE": {
+          "mean": 0.23008129608611722,
+          "ci95": [
+            0.0028142649232987494,
+            0.45734832724893576
+          ],
+          "n": 5,
+          "negative": 2,
+          "positive": 3,
+          "scan_mean_delta": 0.23008129608611724,
+          "scan_improved": 57
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "original",
+      "baseline": "scale_9_edge",
+      "scans": 72,
+      "effects": {
+        "normal_MAE": {
+          "mean": 0.00010177980019695206,
+          "ci95": [
+            -0.0009423679860805275,
+            0.0008777538576328105
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "scan_mean_delta": 0.00010177980019695205,
+          "scan_improved": 34
+        },
+        "magnitude_MAE": {
+          "mean": 0.0011396698561109682,
+          "ci95": [
+            -0.00012715320880400498,
+            0.0019186932550077898
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "scan_mean_delta": 0.0011396698561109682,
+          "scan_improved": 19
+        },
+        "GPE": {
+          "mean": 1.1078500758427998,
+          "ci95": [
+            0.560030799815039,
+            1.454342508714711
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 1.1078500758427998,
+          "scan_improved": 21
+        },
+        "LPE": {
+          "mean": -4.226851140073177e-05,
+          "ci95": [
+            -0.0008473019173466523,
+            0.0005484689864554958
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "scan_mean_delta": -4.226851140073177e-05,
+          "scan_improved": 39
+        },
+        "GLE": {
+          "mean": 1.276144640376539,
+          "ci95": [
+            0.7917529997108256,
+            1.5225860478476338
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 1.2761446403765389,
+          "scan_improved": 24
+        },
+        "LLE": {
+          "mean": 0.0007351663712137575,
+          "ci95": [
+            -0.000570828516494057,
+            0.0014133529234777425
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "scan_mean_delta": 0.0007351663712137575,
+          "scan_improved": 33
+        },
+        "end_GPE": {
+          "mean": 2.0365510863141574,
+          "ci95": [
+            0.9484678339056941,
+            2.609283546828652
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 2.0365510863141574,
+          "scan_improved": 27
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "scale_edge",
+      "baseline": "original",
+      "scans": 72,
+      "effects": {
+        "normal_MAE": {
+          "mean": 9.733049847122151e-05,
+          "ci95": [
+            2.8442274454190328e-05,
+            0.00015479596229535839
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 9.73304984712215e-05,
+          "scan_improved": 28
+        },
+        "magnitude_MAE": {
+          "mean": 0.00016725257424797516,
+          "ci95": [
+            8.32522669414884e-05,
+            0.00022520456664169072
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.00016725257424797513,
+          "scan_improved": 10
+        },
+        "GPE": {
+          "mean": 0.10354807104638404,
+          "ci95": [
+            0.07525957088003214,
+            0.11986826277987594
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.10354807104638403,
+          "scan_improved": 17
+        },
+        "LPE": {
+          "mean": 6.329299003065438e-05,
+          "ci95": [
+            7.056636022845578e-06,
+            0.0001096734630322294
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 6.329299003065438e-05,
+          "scan_improved": 29
+        },
+        "GLE": {
+          "mean": 0.1138203632585833,
+          "ci95": [
+            0.09007809864608092,
+            0.12708454558406787
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.1138203632585833,
+          "scan_improved": 21
+        },
+        "LLE": {
+          "mean": 0.00012601221258558935,
+          "ci95": [
+            2.946835512438716e-05,
+            0.00019828787336681011
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.00012601221258558938,
+          "scan_improved": 27
+        },
+        "end_GPE": {
+          "mean": 0.18627635696949854,
+          "ci95": [
+            0.12600849246914114,
+            0.22427883010619207
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.18627635696949854,
+          "scan_improved": 21
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "scale_edge",
+      "baseline": "scale_9_edge",
+      "scans": 72,
+      "effects": {
+        "normal_MAE": {
+          "mean": 0.00019911029866817356,
+          "ci95": [
+            -0.0009139257116263372,
+            0.0010325498199281688
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "scan_mean_delta": 0.00019911029866817356,
+          "scan_improved": 34
+        },
+        "magnitude_MAE": {
+          "mean": 0.0013069224303589432,
+          "ci95": [
+            -4.3900941862516585e-05,
+            0.0021438978216494803
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "scan_mean_delta": 0.0013069224303589434,
+          "scan_improved": 19
+        },
+        "GPE": {
+          "mean": 1.2113981468891841,
+          "ci95": [
+            0.6352903706950711,
+            1.574210771494587
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 1.211398146889184,
+          "scan_improved": 20
+        },
+        "LPE": {
+          "mean": 2.1024478629922626e-05,
+          "ci95": [
+            -0.0008402452813238067,
+            0.0006581424494877253
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "scan_mean_delta": 2.1024478629922623e-05,
+          "scan_improved": 38
+        },
+        "GLE": {
+          "mean": 1.3899650036351223,
+          "ci95": [
+            0.8818310983569065,
+            1.6468844933932347
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 1.389965003635122,
+          "scan_improved": 24
+        },
+        "LLE": {
+          "mean": 0.0008611785837993469,
+          "ci95": [
+            -0.00054136016136967,
+            0.0015636333327433132
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "scan_mean_delta": 0.0008611785837993469,
+          "scan_improved": 32
+        },
+        "end_GPE": {
+          "mean": 2.2228274432836557,
+          "ci95": [
+            1.0744763263748351,
+            2.8178252951618146
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 2.2228274432836557,
+          "scan_improved": 27
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "scale_9_edge",
+      "baseline": "original",
+      "scans": 72,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.00010177980019695206,
+          "ci95": [
+            -0.0008777538576328105,
+            0.0009423679860805275
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": -0.00010177980019695205,
+          "scan_improved": 38
+        },
+        "magnitude_MAE": {
+          "mean": -0.0011396698561109682,
+          "ci95": [
+            -0.0019186932550077898,
+            0.00012715320880400498
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": -0.0011396698561109682,
+          "scan_improved": 53
+        },
+        "GPE": {
+          "mean": -1.1078500758427998,
+          "ci95": [
+            -1.454342508714711,
+            -0.560030799815039
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.1078500758427998,
+          "scan_improved": 51
+        },
+        "LPE": {
+          "mean": 4.226851140073177e-05,
+          "ci95": [
+            -0.0005484689864554958,
+            0.0008473019173466523
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": 4.226851140073177e-05,
+          "scan_improved": 33
+        },
+        "GLE": {
+          "mean": -1.276144640376539,
+          "ci95": [
+            -1.5225860478476338,
+            -0.7917529997108256
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.2761446403765389,
+          "scan_improved": 48
+        },
+        "LLE": {
+          "mean": -0.0007351663712137575,
+          "ci95": [
+            -0.0014133529234777425,
+            0.000570828516494057
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": -0.0007351663712137575,
+          "scan_improved": 39
+        },
+        "end_GPE": {
+          "mean": -2.0365510863141574,
+          "ci95": [
+            -2.609283546828652,
+            -0.9484678339056941
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -2.0365510863141574,
+          "scan_improved": 45
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "single",
+      "baseline": "original",
+      "scans": 72,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.0007859489742346237,
+          "ci95": [
+            -0.0018756085162529006,
+            0.00019878223891269613
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": -0.0007859489742346236,
+          "scan_improved": 39
+        },
+        "magnitude_MAE": {
+          "mean": -0.0018340027389392654,
+          "ci95": [
+            -0.0030723612610739476,
+            -0.0004811200937219452
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0018340027389392656,
+          "scan_improved": 57
+        },
+        "GPE": {
+          "mean": -1.0786574095188153,
+          "ci95": [
+            -1.3754565500260096,
+            -0.5642406303486286
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.0786574095188155,
+          "scan_improved": 52
+        },
+        "LPE": {
+          "mean": -0.00047158524344543423,
+          "ci95": [
+            -0.0012359904994773928,
+            0.0002693858142098545
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": -0.00047158524344543423,
+          "scan_improved": 38
+        },
+        "GLE": {
+          "mean": -1.218117615707224,
+          "ci95": [
+            -1.4962577883202843,
+            -0.7266742589914994
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.2181176157072238,
+          "scan_improved": 48
+        },
+        "LLE": {
+          "mean": -0.0013739823203729072,
+          "ci95": [
+            -0.002632167348532882,
+            7.169647265838827e-05
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": -0.0013739823203729072,
+          "scan_improved": 46
+        },
+        "end_GPE": {
+          "mean": -1.9371773497934424,
+          "ci95": [
+            -2.4982641204168385,
+            -0.8617937454679706
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.9371773497934426,
+          "scan_improved": 45
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "single",
+      "baseline": "scale_9_edge",
+      "scans": 72,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.0006841691740376715,
+          "ci95": [
+            -0.0009978546586200902,
+            -0.000311067116325093
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0006841691740376715,
+          "scan_improved": 55
+        },
+        "magnitude_MAE": {
+          "mean": -0.0006943328828282973,
+          "ci95": [
+            -0.0011536680060661578,
+            -0.0003210573398927839
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0006943328828282973,
+          "scan_improved": 55
+        },
+        "GPE": {
+          "mean": 0.029192666323984415,
+          "ci95": [
+            -0.004209830533589587,
+            0.07888595868870119
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "scan_mean_delta": 0.029192666323984415,
+          "scan_improved": 36
+        },
+        "LPE": {
+          "mean": -0.000513853754846166,
+          "ci95": [
+            -0.000687521513021897,
+            -0.0002761236483798032
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0005138537548461659,
+          "scan_improved": 54
+        },
+        "GLE": {
+          "mean": 0.05802702466931522,
+          "ci95": [
+            0.017837085250873463,
+            0.09116524803774606
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.058027024669315225,
+          "scan_improved": 33
+        },
+        "LLE": {
+          "mean": -0.0006388159491591495,
+          "ci95": [
+            -0.0012691926418752948,
+            -0.00014812316176648506
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0006388159491591495,
+          "scan_improved": 44
+        },
+        "end_GPE": {
+          "mean": 0.09937373652071484,
+          "ci95": [
+            0.05363775779128691,
+            0.15780936333313425
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.09937373652071485,
+          "scan_improved": 32
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "depth_equal",
+      "baseline": "original",
+      "scans": 72,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.0007446325724213204,
+          "ci95": [
+            -0.0017158135554933,
+            0.00023814750670322384
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": -0.0007446325724213205,
+          "scan_improved": 37
+        },
+        "magnitude_MAE": {
+          "mean": -0.0018630674595785195,
+          "ci95": [
+            -0.0029489413505150923,
+            -0.00047729906936684927
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0018630674595785195,
+          "scan_improved": 58
+        },
+        "GPE": {
+          "mean": -1.093257010520005,
+          "ci95": [
+            -1.4249451891193912,
+            -0.5623494421257834
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.0932570105200048,
+          "scan_improved": 52
+        },
+        "LPE": {
+          "mean": -0.00044710682837349964,
+          "ci95": [
+            -0.0011450992250810407,
+            0.0002931074875480496
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": -0.0004471068283734996,
+          "scan_improved": 36
+        },
+        "GLE": {
+          "mean": -1.2346664797812987,
+          "ci95": [
+            -1.4882314256306775,
+            -0.7342405909153236
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.2346664797812987,
+          "scan_improved": 49
+        },
+        "LLE": {
+          "mean": -0.0013012059532142809,
+          "ci95": [
+            -0.0023855636278922077,
+            0.00018755481765127778
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": -0.0013012059532142809,
+          "scan_improved": 43
+        },
+        "end_GPE": {
+          "mean": -1.976391738572538,
+          "ci95": [
+            -2.5435655571425957,
+            -0.8765305820543512
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.9763917385725382,
+          "scan_improved": 45
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "depth_equal",
+      "baseline": "scale_9_edge",
+      "scans": 72,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.0006428527722243685,
+          "ci95": [
+            -0.0008380596978604897,
+            -0.000386278139435312
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0006428527722243684,
+          "scan_improved": 54
+        },
+        "magnitude_MAE": {
+          "mean": -0.0007233976034675512,
+          "ci95": [
+            -0.0010302480955073025,
+            -0.0005354924367244968
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0007233976034675512,
+          "scan_improved": 63
+        },
+        "GPE": {
+          "mean": 0.014593065322794906,
+          "ci95": [
+            -0.002318642310744375,
+            0.02939731959531981
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2,
+          "scan_mean_delta": 0.014593065322794906,
+          "scan_improved": 37
+        },
+        "LPE": {
+          "mean": -0.0004893753397742313,
+          "ci95": [
+            -0.0005966302386255449,
+            -0.00031730135089854647
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0004893753397742313,
+          "scan_improved": 56
+        },
+        "GLE": {
+          "mean": 0.04147816059524028,
+          "ci95": [
+            0.025863447940480382,
+            0.05751240879550209
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.04147816059524028,
+          "scan_improved": 37
+        },
+        "LLE": {
+          "mean": -0.0005660395820005235,
+          "ci95": [
+            -0.0010225889212346205,
+            -0.0002922561259241704
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0005660395820005235,
+          "scan_improved": 49
+        },
+        "end_GPE": {
+          "mean": 0.060159347741619205,
+          "ci95": [
+            0.04282280168745848,
+            0.07193725185134274
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.060159347741619205,
+          "scan_improved": 35
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "depth_conf",
+      "baseline": "original",
+      "scans": 72,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.0012201697874032976,
+          "ci95": [
+            -0.002394784098805435,
+            -5.3833574764877136e-05
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0012201697874032976,
+          "scan_improved": 43
+        },
+        "magnitude_MAE": {
+          "mean": -0.0024013027305333757,
+          "ci95": [
+            -0.003923500447949987,
+            -0.0006338758521894809
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.002401302730533376,
+          "scan_improved": 61
+        },
+        "GPE": {
+          "mean": -1.0592775805979693,
+          "ci95": [
+            -1.4192275590583219,
+            -0.5222599590366656
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.0592775805979693,
+          "scan_improved": 52
+        },
+        "LPE": {
+          "mean": -0.000791364893371737,
+          "ci95": [
+            -0.0016266385776258808,
+            2.806259679465073e-05
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1,
+          "scan_mean_delta": -0.000791364893371737,
+          "scan_improved": 41
+        },
+        "GLE": {
+          "mean": -1.175010419287753,
+          "ci95": [
+            -1.4797176994539456,
+            -0.6268161901869911
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.175010419287753,
+          "scan_improved": 49
+        },
+        "LLE": {
+          "mean": -0.0017207075263936543,
+          "ci95": [
+            -0.0030652358069024354,
+            -7.766866039314822e-05
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0017207075263936543,
+          "scan_improved": 44
+        },
+        "end_GPE": {
+          "mean": -1.917605393854642,
+          "ci95": [
+            -2.605192432918828,
+            -0.7132516182958284
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -1.9176053938546422,
+          "scan_improved": 44
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "depth_conf",
+      "baseline": "scale_9_edge",
+      "scans": 72,
+      "effects": {
+        "normal_MAE": {
+          "mean": -0.0011183899872063455,
+          "ci95": [
+            -0.0015170302411726243,
+            -0.0008419381596010076
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0011183899872063455,
+          "scan_improved": 57
+        },
+        "magnitude_MAE": {
+          "mean": -0.001261632874422408,
+          "ci95": [
+            -0.0020048071929421978,
+            -0.0007610290609934859
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0012616328744224077,
+          "scan_improved": 61
+        },
+        "GPE": {
+          "mean": 0.04857249524483065,
+          "ci95": [
+            0.035114949656389026,
+            0.07283169529972951
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.04857249524483065,
+          "scan_improved": 34
+        },
+        "LPE": {
+          "mean": -0.0008336334047724688,
+          "ci95": [
+            -0.001078169591170385,
+            -0.0006034913025950196
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0008336334047724688,
+          "scan_improved": 55
+        },
+        "GLE": {
+          "mean": 0.10113422108878607,
+          "ci95": [
+            0.042868348393688104,
+            0.1649368095238345
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.10113422108878609,
+          "scan_improved": 35
+        },
+        "LLE": {
+          "mean": -0.0009855411551798969,
+          "ci95": [
+            -0.0017022611002448483,
+            -0.0006058651884076367
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0,
+          "scan_mean_delta": -0.0009855411551798969,
+          "scan_improved": 45
+        },
+        "end_GPE": {
+          "mean": 0.11894569245951518,
+          "ci95": [
+            0.004091113909823714,
+            0.2352162156098656
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3,
+          "scan_mean_delta": 0.1189456924595152,
+          "scan_improved": 35
+        }
+      }
+    }
+  ]
+}

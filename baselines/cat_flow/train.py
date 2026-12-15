@@ -28,6 +28,59 @@ def motion_labels(tforms, spatial, translation_scale_mm=1.):
     return matrix_to_pose9(matrices, translation_scale_mm)
 
 
+def local_pair_objective(params, tforms, scale, spatial, size):
+    """Supervise every adjacent tool transform using calibrated image corners."""
+    with torch.autocast(device_type=params.device.type, enabled=False):
+        predicted = euler_xyz_to_matrix(params.float())
+        tforms = tforms.float()
+        target = torch.linalg.solve(tforms[:, :-1], tforms[:, 1:])
+        image_to_tool = spatial.float() @ scale.float()
+        corners = reference_image_points(*size)
+        predicted_points = transform_points(predicted, image_to_tool, corners)
+        target_points = transform_points(target, image_to_tool, corners)
+        difference = predicted_points - target_points
+        loss = difference.square().mean()
+
+        with torch.no_grad():
+            static_points = (image_to_tool @ corners.to(params.device))[:3]
+            relative_rotation = predicted[..., :3, :3] @ target[..., :3, :3].transpose(-1, -2)
+            skew = torch.stack((relative_rotation[..., 2, 1] - relative_rotation[..., 1, 2],
+                                relative_rotation[..., 0, 2] - relative_rotation[..., 2, 0],
+                                relative_rotation[..., 1, 0] - relative_rotation[..., 0, 1]), -1)
+            trace = relative_rotation.diagonal(dim1=-2, dim2=-1).sum(-1)
+            angle = torch.atan2(skew.norm(dim=-1), trace - 1)
+            distance = difference.norm(dim=2).mean()
+            metrics = {
+                'distance_mm': distance,
+                'adjacent_distance_mm': distance,
+                'translation_error_mm': (predicted[..., :3, 3] - target[..., :3, 3]).norm(dim=-1).mean(),
+                'rotation_error_deg': torch.rad2deg(angle).mean(),
+                'predicted_motion_mm': (predicted_points - static_points).norm(dim=2).mean(),
+                'zero_motion_distance_mm': (target_points - static_points).norm(dim=2).mean(),
+            }
+    return loss, metrics
+
+
+def inplane_residual_objective(predicted, base, tforms, scale, spatial, size):
+    """Fit the residual to the x/y displacement error at the image center."""
+    with torch.autocast(device_type=predicted.device.type, enabled=False):
+        height, width = size
+        center = scale.float() @ scale.new_tensor([320.5 * width / 640, 240.5 * height / 480, 0., 1.]).float()
+        tforms = tforms.float()
+        image_to_tool = spatial.float()
+        target = torch.linalg.solve(image_to_tool, torch.linalg.solve(tforms[:, :-1], tforms[:, 1:]) @ image_to_tool)
+        difference = ((predicted.float() - target)[..., :2, :] @ center)
+        loss = difference.square().mean()
+        with torch.no_grad():
+            distance = difference.norm(dim=-1).mean()
+            baseline_difference = (base.float() - target)[..., :2, :] @ center
+            metrics = {'distance_mm': distance,
+                       'inplane_center_error_mm': distance,
+                       'baseline_inplane_center_error_mm': baseline_difference.norm(dim=-1).mean(),
+                       'inplane_correction_mm': (predicted[..., :2, 3] - base[..., :2, 3]).norm(dim=-1).mean()}
+    return loss, metrics
+
+
 def objective(model, batch, scale, spatial, config, device):
     frames = batch['frames'].to(device)
     output_size = int(config['height']), int(config['width'])
@@ -37,6 +90,11 @@ def objective(model, batch, scale, spatial, config, device):
                                size=output_size, mode='bilinear',
                                align_corners=False).reshape(batch_size, length, *output_size)
     tforms = batch['tforms'].to(device)
+    if model.pose_head == 'local_pair':
+        return local_pair_objective(model(frames), tforms, scale, spatial, output_size)
+    if model.pose_head == 'inplane_residual':
+        predicted, base = model(frames)
+        return inplane_residual_objective(predicted, base, tforms, scale, spatial, output_size)
     if model.pose_head == 'longterm':
         points = reference_image_points(*output_size)
         image_to_tool = spatial @ scale
@@ -179,8 +237,14 @@ def main():
     config.setdefault('pair_time_encoding', False)
     config.setdefault('confidence_value_gate', False)
     config.setdefault('pose_head', 'flow')
-    config.setdefault('selection_metric', 'val_trajectory_distance_mm'
-                      if config['pose_head'] == 'longterm' else 'val_selection_distance_mm')
+    selection_metrics = {'local_pair': 'val_adjacent_distance_mm',
+                         'inplane_residual': 'val_inplane_center_error_mm',
+                         'longterm': 'val_trajectory_distance_mm'}
+    config.setdefault('selection_metric', selection_metrics.get(
+        config['pose_head'], 'val_selection_distance_mm'))
+    local_pairs = config['pose_head'] in ('local_pair', 'inplane_residual')
+    if local_pairs and config['sample_range'] != config['num_samples']:
+        raise ValueError('CAT local-pair training requires contiguous frames')
     seed_all(config['seed'])
     device = select_device(args.device)
     size = config['height'], config['width']
@@ -191,6 +255,8 @@ def main():
                     config.get('frame_cache'))
     train = CATFlowDataset(dataset_args[0], 'train', *dataset_args[1:])
     val = CATFlowDataset(dataset_args[0], 'val', *dataset_args[1:])
+    if local_pairs and config.get('frame_cache'):
+        config['frame_cache_size'] = [train.height, train.width]
     selection_val_scans = int(config.get('selection_val_scans', 0))
     if selection_val_scans:
         if not 1 < selection_val_scans <= len(val.rows):
@@ -202,6 +268,15 @@ def main():
         if val.val_windows < 1:
             raise ValueError('selection_val_windows_per_scan must be positive')
     model = CATFlowModel(config).to(device)
+    if model.pose_head == 'inplane_residual' and not args.resume:
+        baseline_path = Path(config['baseline_checkpoint'])
+        baseline = torch.load(baseline_path, map_location='cpu', weights_only=False)
+        baseline_config = baseline['config']
+        if (baseline.get('method', baseline_config.get('method')) != 'two_frame_cnn' or
+                (baseline_config['height'], baseline_config['width']) != size):
+            raise ValueError('In-plane residual training requires a TwoFrameCNN checkpoint at the input size')
+        model.pose_initializer.load_state_dict(baseline.get('model_ema', baseline['model']))
+        print(json.dumps({'frozen_pose_initializer': str(baseline_path.resolve())}), flush=True)
     encoder_checkpoint = config.get('encoder_checkpoint')
     if encoder_checkpoint:
         saved = torch.load(encoder_checkpoint, map_location='cpu', weights_only=False)

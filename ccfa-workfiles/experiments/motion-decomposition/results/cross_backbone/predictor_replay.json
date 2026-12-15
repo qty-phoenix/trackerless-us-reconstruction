@@ -1,0 +1,11 @@
+{
+  "scan": "040/LH_Par_C_DtP",
+  "two_frame_cnn": {
+    "translation_mm": 0.0016200917556883354,
+    "rotation": 3.5552460694679997e-06
+  },
+  "dcl_net": {
+    "translation_mm": 1.0368812168856656e-05,
+    "rotation": 1.819764886556996e-07
+  }
+}

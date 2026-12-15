@@ -10,7 +10,7 @@ p.add_argument('--brief', action='store_true')
 a = p.parse_args()
 status = json.loads((a.directory / 'status.json').read_text())
 methods = tuple(name for name in ('longterm', 'nr_rec_fus', 'moglo_net', 'recon', 'dc2_net',
-                                  'two_frame_cnn')
+                                  'dcl_net', 'two_frame_cnn')
                 if name in status or (a.directory / name).exists())
 result = {'experiment': str(a.directory), 'state': status.get('experiment', {}).get('state')}
 for method in methods:

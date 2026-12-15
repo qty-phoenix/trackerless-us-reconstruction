@@ -1,0 +1,119 @@
+{
+  "source": "/data/qty/trackerless-us-reconstruction/runs/plppi_journal_fairbench/seed_0/plppi/source",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.1+cu121",
+  "source_sha256": {
+    "inference.py": "b2ecb5c06320f7e933f76913de961092a169f2a09dec3e655e6e8c0787db502a",
+    "geometry.py": "5eca7c5750a93472f0e567c3c75d6664f56af3c73703184121af575e0eaf2cbc"
+  },
+  "replays": [
+    {
+      "method": "plppi",
+      "seed": 0,
+      "split": "internal_test",
+      "scan_id": "045/LH_Par_C_DtP",
+      "archive": "runs/plppi_journal_fairbench_recovered/seed_0/plppi/internal_test",
+      "manifest_index": 0,
+      "checkpoint_sha256": "c27f915d168a780129b7d3b3f37dfca817fe33f2643b2749fbac6e776e7ae66f",
+      "checkpoint_sha256_verified_against_original_archive": false,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "method": "plppi",
+      "seed": 0,
+      "split": "internal_test",
+      "scan_id": "046/RH_Par_C_DtP",
+      "archive": "runs/plppi_journal_fairbench_recovered/seed_0/plppi/internal_test",
+      "manifest_index": 36,
+      "checkpoint_sha256": "c27f915d168a780129b7d3b3f37dfca817fe33f2643b2749fbac6e776e7ae66f",
+      "checkpoint_sha256_verified_against_original_archive": false,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "method": "plppi",
+      "seed": 0,
+      "split": "internal_test",
+      "scan_id": "046/RH_Par_C_PtD",
+      "archive": "runs/plppi_journal_fairbench_recovered/seed_0/plppi/internal_test",
+      "manifest_index": 37,
+      "checkpoint_sha256": "c27f915d168a780129b7d3b3f37dfca817fe33f2643b2749fbac6e776e7ae66f",
+      "checkpoint_sha256_verified_against_original_archive": false,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "method": "plppi",
+      "seed": 0,
+      "split": "external_val",
+      "scan_id": "050/LH_Par_C_DtP",
+      "archive": "runs/plppi_journal_fairbench_recovered/seed_0/plppi/external_val",
+      "manifest_index": 0,
+      "checkpoint_sha256": "c27f915d168a780129b7d3b3f37dfca817fe33f2643b2749fbac6e776e7ae66f",
+      "checkpoint_sha256_verified_against_original_archive": false,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "method": "plppi",
+      "seed": 0,
+      "split": "external_val",
+      "scan_id": "051/RH_Par_C_DtP",
+      "archive": "runs/plppi_journal_fairbench_recovered/seed_0/plppi/external_val",
+      "manifest_index": 36,
+      "checkpoint_sha256": "c27f915d168a780129b7d3b3f37dfca817fe33f2643b2749fbac6e776e7ae66f",
+      "checkpoint_sha256_verified_against_original_archive": false,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "method": "plppi",
+      "seed": 0,
+      "split": "external_val",
+      "scan_id": "051/RH_Par_C_PtD",
+      "archive": "runs/plppi_journal_fairbench_recovered/seed_0/plppi/external_val",
+      "manifest_index": 37,
+      "checkpoint_sha256": "c27f915d168a780129b7d3b3f37dfca817fe33f2643b2749fbac6e776e7ae66f",
+      "checkpoint_sha256_verified_against_original_archive": false,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    }
+  ]
+}

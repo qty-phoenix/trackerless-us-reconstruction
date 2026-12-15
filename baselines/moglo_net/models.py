@@ -1,9 +1,4 @@
-"""Compact MoGLo-Net implementation following the public US3D source.
-
-The public model uses shared encoders, patch correlation, global-local attention,
-two recurrent heads and two motion predictions. This implementation keeps those
-operations while allowing the TUS 120x160 input and configurable sequence length.
-"""
+"""MoGLo model dispatch and motion conversions, including legacy checkpoints."""
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -123,3 +118,23 @@ class MoGLoNet(nn.Module):
     def transforms(self, frames, motion_scale):
         predictions, embedding, attention = self(frames)
         return se3_from_vec(predictions * motion_scale), embedding, attention
+
+
+def build_model(config):
+    num_samples = config.get('num_samples', 5)
+    if config.get('model') == 'moglo_spatial':
+        if config.get('masked_match'):
+            from .masked_match import MaskedMatchMoGLo
+            return MaskedMatchMoGLo(config)
+        from .spatial import SpatialMoGLoNet
+
+        model = SpatialMoGLoNet(num_samples, (config['height'], config['width']))
+        layout = config.get('motion_readout', 'original')
+        if layout not in ('original', 'parallel', 'conditional'):
+            raise ValueError(f'Unknown MoGLo readout: {layout}')
+        if layout != 'original':
+            from .geometric_head import GeometricReadout
+            model.local_head = GeometricReadout(model.local_head.in_features, config)
+            model.global_head = GeometricReadout(model.global_head.in_features, config)
+        return model
+    return MoGLoNet(num_samples)

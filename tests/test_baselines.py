@@ -382,6 +382,16 @@ class TrainingTests(unittest.TestCase):
         self.assertEqual(attention.shape, (2, 4, 4))
         self.assertTrue(torch.isfinite(predictions).all())
 
+    def test_moglo_patch_search_recovers_signed_shift_on_rectangular_input(self):
+        from baselines.moglo_net.spatial import patch_correlation
+
+        generator = torch.Generator().manual_seed(5)
+        first = torch.randn(1, 4, 28, 36, generator=generator)
+        second = torch.roll(first, shifts=(2, -3), dims=(-2, -1))
+        scores = patch_correlation(first, second)
+        self.assertEqual(scores.shape, (1, 63, 15, 15))
+        self.assertEqual(scores[0, 31].argmax().item(), 9 * 15 + 4)
+
     def test_dc2_net_attention_and_contextual_contrastive_losses(self):
         torch.manual_seed(0)
         model = DC2Net((1, 1, 1, 1), groups=1, base_width=4).eval()

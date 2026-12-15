@@ -3,6 +3,8 @@
 import argparse
 import json
 from pathlib import Path
+import subprocess
+import sys
 import threading
 import traceback
 
@@ -11,7 +13,7 @@ from run_baseline_experiment import (REPO, command, sha256, snapshot, telemetry,
 
 
 METHODS = ('longterm', 'nr_rec_fus', 'moglo_net', 'recon', 'dc2_net',
-           'two_frame_cnn', 'cat_flow')
+           'two_frame_cnn', 'cat_flow', 'plppi', 'dcl_net')
 CONFIGS = {
     name: REPO / f'baselines/{name}/configs/fairbench_v1.json'
     for name in METHODS if name != 'longterm'
@@ -37,18 +39,25 @@ def load_history(path, expected_epochs, allow_partial=False, expected_train_wind
     return history
 
 
-def evaluate_manifest(out, method, gpu, checkpoint, name, extra=(), tag=''):
+def evaluate_manifest(out, method, gpu, checkpoint, name, extra=(), tag='', resume=False,
+                      evaluator='evaluate.py'):
     manifest = FAIR / f'{name}.jsonl'
     suffix = name + (('_' + tag) if tag else '')
     output = out / method / suffix
-    command(out, method, gpu, suffix, [
-        'evaluate.py', '--checkpoint', str(checkpoint), '--method', method,
-        '--device', 'cuda', '--cpu-threads', '4', '--chunk-size', '131072',
-        '--manifest', str(manifest), '--output', str(output), *extra])
-    metrics = json.loads((output / 'metrics.json').read_text())
+    metrics_path = output / 'metrics.json'
+    if not (resume and metrics_path.exists()):
+        continuation = ('--resume',) if resume and (output / 'per_scan.jsonl').exists() else ()
+        command(out, method, gpu, suffix, [
+            evaluator, '--checkpoint', str(checkpoint), '--method', method,
+            '--device', 'cuda', '--cpu-threads', '4', '--chunk-size', '131072',
+            '--manifest', str(manifest), '--output', str(output), *extra, *continuation])
+    metrics = json.loads(metrics_path.read_text())
     expected = 120 if name == 'internal_test' else 72
     if metrics['partial'] or metrics['scan_count'] != expected:
         raise RuntimeError(f'{method} {suffix}: incomplete evaluation')
+    if (Path(metrics['checkpoint']) != checkpoint.resolve() or
+            Path(metrics['manifest']) != manifest.resolve()):
+        raise RuntimeError(f'{method} {suffix}: evaluation inputs do not match this job')
     return metrics
 
 
@@ -150,8 +159,10 @@ def train(out, method, gpu, seed, resume=False, config_override=''):
     modules = {'nr_rec_fus': 'baselines.nr_rec_fus.train',
                'moglo_net': 'baselines.moglo_net.train',
                'dc2_net': 'baselines.dc2_net.train',
+               'dcl_net': 'baselines.dcl_net.train',
                'two_frame_cnn': 'baselines.two_frame_cnn.train',
-               'cat_flow': 'baselines.cat_flow.train'}
+               'cat_flow': 'baselines.cat_flow.train',
+               'plppi': 'baselines.plppi.train'}
     training_args = [
         '-m', modules[method], '--config', str(config_path), '--device', 'cuda',
         '--workers', str(config.get('workers', 0 if method == 'cat_flow' else 4))]
@@ -184,23 +195,34 @@ def main():
     if args.resume:
         update(out, args.method, state='resuming', error=None, traceback=None)
     done, monitor = threading.Event(), None
+    min_gpus = 1 if args.method in ('plppi', 'dc2_net', 'dcl_net') else 2
     try:
         if not args.resume:
-            snapshot(out, min_gpus=2)
+            snapshot(out, min_gpus=min_gpus)
             write_json(out / 'protocol.json', json.loads((FAIR / 'metadata.json').read_text()))
         else:
             resume_snapshot = out / 'resume_snapshot'
             resume_snapshot.mkdir(exist_ok=True)
-            snapshot(resume_snapshot, min_gpus=2)
+            snapshot(resume_snapshot, min_gpus=min_gpus)
         monitor = threading.Thread(target=telemetry, args=(out, done), daemon=True)
         monitor.start()
         checkpoint = train(out, args.method, args.gpu, args.seed, args.resume, args.config)
         primary_extra = ('--rigid-only',) if args.method == 'nr_rec_fus' else ()
+        evaluator = 'evaluate.py'
+        if args.method == 'dc2_net':
+            config = json.loads((folder / 'training' / 'config.json').read_text())
+            if config.get('dc2_head_layout', 'linear') != 'linear':
+                # Use the study's verified full-resolution affine CPU scorer.
+                primary_extra = ('--metric-device', 'cpu')
+                evaluator = 'ccfa-workfiles/experiments/motion-decomposition/evaluate_dc2.py'
+        resume_eval = args.resume and args.method in ('plppi', 'dc2_net', 'dcl_net')
         results = {
             'internal_test': evaluate_manifest(out, args.method, args.gpu, checkpoint,
-                                               'internal_test', primary_extra),
+                                               'internal_test', primary_extra, resume=resume_eval,
+                                               evaluator=evaluator),
             'external_val': evaluate_manifest(out, args.method, args.gpu, checkpoint,
-                                              'external_val', primary_extra)}
+                                              'external_val', primary_extra, resume=resume_eval,
+                                              evaluator=evaluator)}
         if args.method == 'nr_rec_fus':
             results['internal_test_native'] = evaluate_manifest(
                 out, args.method, args.gpu, checkpoint, 'internal_test', tag='native')
@@ -235,10 +257,14 @@ def main():
                  'All results cover complete full-resolution scans.', '']
         for name, metrics in results.items():
             mean = metrics['mean']
+            keys = ('GPE', 'GLE', 'LPE', 'LLE')
+            if args.method == 'plppi':
+                keys += ('DE', 'FD', 'FE', 'elevational_RMSE_mm',
+                         'inference_seconds', 'peak_gpu_memory_MiB')
             lines += [f'## {name}', '',
-                      '| GPE | GLE | LPE | LLE |', '| ---: | ---: | ---: | ---: |',
-                      '| ' + ' | '.join(f"{mean[key]:.6f}" for key in
-                                         ('GPE', 'GLE', 'LPE', 'LLE')) + ' |', '']
+                      '| ' + ' | '.join(keys) + ' |',
+                      '| ' + ' | '.join('---:' for _ in keys) + ' |',
+                      '| ' + ' | '.join(f"{mean[key]:.6f}" for key in keys) + ' |', '']
         (out / 'REPORT.md').write_text('\n'.join(lines) + '\n')
         checksums = {}
         for path in sorted(out.rglob('*')):
@@ -246,6 +272,13 @@ def main():
                                                     'gpu_telemetry.jsonl'):
                 checksums[str(path.relative_to(out))] = sha256(path)
         write_json(out / 'artifacts_sha256.json', checksums)
+        if evaluator != 'evaluate.py' and out.is_relative_to(REPO / 'runs/dc2_motion_decomposition'):
+            # Publish completed splits while the remaining seeds are training.
+            # The campaign performs its own strict final aggregation after all jobs.
+            interim = Path(evaluator).with_name('score_dc2_heads.py')
+            refreshed = subprocess.run([sys.executable, '-B', str(interim), '--available'], cwd=REPO)
+            if refreshed.returncode:
+                print(f'Interim report refresh exited {refreshed.returncode}', flush=True)
         print(json.dumps({'output': str(out), 'results': {k: v['mean'] for k, v in results.items()}}),
               flush=True)
     except BaseException as exc:

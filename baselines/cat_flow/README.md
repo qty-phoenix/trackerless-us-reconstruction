@@ -15,6 +15,51 @@ only and must never enter the formal comparison table. Validation flow noise is
 derived deterministically from the scan/window identity so model selection is
 not contaminated by a fresh generative draw.
 
+## CAT local-pair regression
+
+`configs/cat_local_pair_usf_mae.json` uses frozen USF-MAE image features and
+trains the CAT relation projection and a two-layer pose head. The head pools
+each pair's unweighted relation tokens into a `2×4` spatial grid and predicts a
+six-parameter tool-to-tool transform. A 10-frame training window shares the
+image encoding across all nine adjacent pairs. Each prediction uses only the
+two frames for that edge. The head scales its angular outputs by `0.01` radians
+to balance rotation and translation updates in the point loss. Training uses
+calibrated four-corner MSE and selects
+the checkpoint by mean adjacent four-corner distance over the fixed validation
+windows. The logs include rotation, translation and the zero-motion reference.
+
+```bash
+python -m baselines.cat_flow.train \
+  --config baselines/cat_flow/configs/cat_local_pair_usf_mae.json \
+  --device cuda --workers 4
+
+python evaluate.py --method cat_flow --device cuda \
+  --checkpoint runs/cat_local_pair_usf_mae_seed0/best.pt \
+  --manifest data/tus-rec2024/preprocessed/fairbench_v1/val.jsonl \
+  --output runs/cat_local_pair_usf_mae_seed0/val
+```
+
+The scorer predicts every adjacent edge once and composes the scan trajectory.
+Use the same `val.jsonl` manifest to score the archived 2-Frame CNN and
+Long-Term checkpoints and compare LPE and LLE. The local configuration imports
+external USF-MAE weights so its results retain that pretraining provenance.
+
+`configs/cat_local_pair_cnn.json` replaces the frozen image encoder with a
+trainable four-layer shared CNN. It retains the `8×10` feature grid, feature
+width, pair readout and geometric objective. For a paired comparison, use the
+same config and seed with `match_tokens` set to `false` and a separate output
+directory. This uses the same-position features from the two frames and a
+zero lattice-displacement cue in the same relation projection.
+
+`configs/cat_inplane_residual.json` loads an archived 2-Frame CNN and freezes
+its weights. A stride-8 CNN supplies a `15×20` CAT token grid. A zero-initialized
+readout predicts the x and y translation corrections in millimetres in the
+reference image coordinate system, with the initializer supplying rotation and
+normal translation. Training selects by the in-plane displacement error of the
+image center. Toggle `match_tokens` to train the same-position control.
+
+## Flow-Matching smoke
+
 Run one training and validation micro-batch:
 
 ```bash

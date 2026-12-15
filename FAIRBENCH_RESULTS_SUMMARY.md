@@ -106,6 +106,49 @@ seed 1 最佳检查点的平均熵置信度仅 `3.0e-10`，最大匹配概率 `0
 
 2026-11-25 完成 validation-only 消融后固定 `edge fusion + stride 16 + 4 ODE samples`：16-scan validation 的 GPE/GLE/LPE/LLE 为 `148.330/126.627/3.314/3.034 mm`，相对 legacy 的 `151.405/124.471/6.900/5.544 mm` 在 GPE/LPE/LLE 上改善。随后解锁的相同 Internal 12-scan gate 为 `150.499/123.687/3.317/2.603 mm`；LPE 已通过 `<3.400 mm` 且12/12扫描均改善，但 GPE 仍未达到 `<147.287 mm`。epoch-4 last 在同一 validation 策略下为 `176.408/164.557/6.733/6.026 mm`，排除简单换用现有 last checkpoint。结论更新为：多样本重叠融合修复了主要局部随机抖动，剩余失败是系统性累计漂移，下一轮必须加入整窗累计轨迹训练目标；seed 1 与120+72全量继续停止。
 
+### 3.6 Long-Term 的 SCC-Net 前臂超声指标补评
+
+使用正式归档中 seed 0、1、2 的整扫描预测和跟踪真值。每个 seed 覆盖 120 条内部测试扫描和 72 条外部公开验证扫描。每条扫描等权，表中 `±` 为三个 seed 的扫描均值的总体标准差。
+
+| 数据划分 | RTE ↓ (mm) | RRE ↓ (°) | ATE ↓ (mm) | F-Drift ↓ (mm) | FDR ↓ (%) |
+|---|---:|---:|---:|---:|---:|
+| FairBench 内部测试 | 0.180 ± 0.015 | 0.088 ± 0.007 | 20.20 ± 3.32 | 32.89 ± 6.11 | 19.23 ± 3.63 |
+| FairBench 外部公开验证 | 0.170 ± 0.009 | 0.080 ± 0.004 | 19.86 ± 2.87 | 32.24 ± 5.24 | 18.85 ± 3.16 |
+| SCC-Net 表 1 的 LongTerm（论文均值） | 0.203 | 0.080 | 25.84 | 38.92 | 20.61 |
+
+补评固定首帧来对齐跟踪和预测轨迹，以标定后的原始超声图像中心为轨迹参考点。RTE 和 RRE 分别是相邻帧相对变换残差的平均平移范数和平均旋转角。ATE 是逐帧位置误差的 RMSE，F-Drift 是末帧位置误差，FDR 是 F-Drift 占真值轨迹长度的百分比。真值轨迹长度由相邻帧位移的范数逐步求和。
+
+公开正文给出 FDR 的比值定义，轨迹参考点、ATE 的归约方式及对齐约定仍有实现选择。补评同时存储工具原点口径和逐帧位置误差的算术均值。以内部测试为例，图像中心的 ATE RMSE 为 20.20 mm，算术均值为 17.50 mm，改用跟踪工具原点时 ATE RMSE 为 29.32 mm。论文按受试者做 3∶1∶1 划分，作者反馈说明其测试使用不同起始帧采样出的时间窗。表中论文行用于核对误差量级。Fréchet 距离用于论文的手掌光声实验。[SCC-Net 正文表 1 与第 3 节](https://papers.miccai.org/miccai-2026/paper/0978_paper.pdf#page=6) · [MICCAI 作者反馈](https://papers.miccai.org/miccai-2026/1004-Paper0978.html#authorFeedback-id)
+
+576 份扫描记录均与 FairBench 清单一致。1,740 个评分文件通过原归档 SHA-256 校验，位姿、标志点和标定对照公开数据一致。独立重算的逐标志点误差与存档最大相差 `2.0×10⁻¹² mm`，全量扫描的像素网格抽样复核中，逐扫描 GPE 和 LPE 与原评分最大分别相差 `0.0044 mm` 和 `0.000028 mm`。[逐扫描指标与汇总](ccfa-workfiles/experiments/sccnet-forearm-metrics/longterm.json) · [补评脚本](scripts/score_sccnet_archive.py)
+
+用归档源码和原始检查点在 RTX 3090 上复跑，每个 seed 和数据划分各抽取一条原始扫描。六条扫描的逐帧变换及全分辨率 GPE、GLE、LPE、LLE 与归档结果完全一致，三个检查点也通过 SHA-256 校验。用 CPU 对同一批归档预测重算四项分数的最大差值为 `3.4×10⁻¹² mm`，在 CPU 上重新推理后再评分的最大差值为 `0.0272 mm`。[复跑记录](ccfa-workfiles/experiments/sccnet-forearm-metrics/longterm_replay.json)
+
+```bash
+/data/qty/anaconda3/bin/python -m scripts.score_sccnet_archive \
+  runs/fairbench_v1_formal/seed_{0,1,2}/longterm/longterm/{internal_test,external_val} \
+  --output ccfa-workfiles/experiments/sccnet-forearm-metrics/longterm.json
+```
+
+### 3.7 DC²-Net、MoGLo-Net 和 PLPPI 的 SCC-Net 指标补评
+
+沿用 §3.6 的全分辨率图像中心、首帧对齐和 ATE RMSE。DC²-Net 与修复后 MoGLo-Net 均使用 seed 0、1、2，`±` 为跨 seed 总体标准差。PLPPI 是期刊结构的 FairBench 适配，使用已训练的 seed 0 检查点，归档配置中的 MSE 权重为 2.0，排序 margin 为 0.2。每个 seed 均覆盖 120 条内部测试和 72 条外部公开验证扫描。DCL-Net 在 SCC-Net 的论文表 1 中有结果，在当前项目没有对应归档。[SCC-Net 表 1](https://papers.miccai.org/miccai-2026/paper/0978_paper.pdf#page=6)
+
+| 方法 | 划分 | RTE ↓ (mm) | RRE ↓ (°) | ATE ↓ (mm) | F-Drift ↓ (mm) | FDR ↓ (%) |
+|---|---|---:|---:|---:|---:|---:|
+| DC²-Net | 内部测试 | 0.200 ± 0.006 | 0.096 ± 0.004 | 41.14 ± 2.95 | 69.39 ± 6.30 | 40.59 ± 3.64 |
+| DC²-Net | 外部公开验证 | 0.197 ± 0.007 | 0.092 ± 0.006 | 41.57 ± 3.25 | 70.56 ± 6.40 | 41.59 ± 3.78 |
+| MoGLo-Net（修复后） | 内部测试 | 0.796 ± 0.060 | 0.152 ± 0.002 | 139.60 ± 9.87 | 227.50 ± 19.53 | 134.47 ± 12.22 |
+| MoGLo-Net（修复后） | 外部公开验证 | 0.801 ± 0.075 | 0.142 ± 0.002 | 147.11 ± 14.40 | 231.51 ± 24.43 | 135.04 ± 13.86 |
+| PLPPI（seed 0） | 内部测试 | 1.481 | 1.282 | 146.76 | 222.89 | 131.74 |
+| PLPPI（seed 0） | 外部公开验证 | 1.405 | 1.210 | 143.01 | 215.33 | 127.85 |
+
+DC²-Net 内部测试的平均 RTE 为 0.200 mm，接近 Long-Term 的 0.180 mm，FDR 为 40.59%，约为 Long-Term 的 2.11 倍。MoGLo-Net 和 PLPPI 已出现较大的相邻帧误差，两个划分的平均 FDR 均超过 100%，说明末帧误差相对真值路径长度很大。与 Long-Term 的 seed 0 在同一批 192 条扫描上逐条配对，PLPPI 的五项误差均更高。对照 SCC-Net 表 1，DC²-Net 论文行的 FDR 为 29.77%，MoGLo 和 PLPPI 的论文行分别为 18.88% 和 21.47%。作者的划分和时间窗策略与 FairBench 有别，论文数值用于核对误差量级，归档相符性以复跑为依据。[DC²-Net 与 MoGLo-Net 逐扫描结果](ccfa-workfiles/experiments/sccnet-forearm-metrics/dc2_moglo.json) · [PLPPI 逐扫描结果](ccfa-workfiles/experiments/sccnet-forearm-metrics/plppi.json)
+
+三种方法的 1,344 份记录均通过扫描清单、原始位姿、标志点、标定和旧评分的交叉核对。DC²-Net 保存的首帧变换有约 `7.6×10⁻⁶ mm` 的标定舍入，补评先精确锚定预测首帧，原评分复核使用原始变换。RTX 3090 上每种方法抽样复跑六条扫描，18 条的逐帧变换和原分辨率 GPE、GLE、LPE、LLE 均精确匹配。DC²-Net 的 1,740 个评分文件与原归档 SHA-256 匹配，修复后 MoGLo-Net 和中断的 PLPPI 原评估目录没有对应的评分文件哈希清单。[DC²-Net 复跑](ccfa-workfiles/experiments/sccnet-forearm-metrics/dc2_replay.json) · [MoGLo-Net 复跑](ccfa-workfiles/experiments/sccnet-forearm-metrics/moglo_replay.json) · [PLPPI 复跑](ccfa-workfiles/experiments/sccnet-forearm-metrics/plppi_replay.json)
+
+PLPPI 在新目录保留原评估的 37 条完整扫描，用原检查点和源码补齐 83 条内部测试与 72 条公开验证。接续时重跑的第 38 条与原日志中的四项 FairBench 分数和四项期刊几何分数逐项一致。全部扫描的图像中心 F-Drift 与 PLPPI 原指标 FD 的最大绝对差约为 `1.8×10⁻¹² mm`。[接续来源记录](runs/plppi_journal_fairbench_recovered/seed_0/plppi/recovery.json)
+
 ## 4. 模型输入、输出与监督信号
 
 **表 2｜实际 FairBench 模型接口。** “模型输出”指神经网络内部预测；所有刚性方法随后由统一评估器转换为官方 GP/GL/LP/LL 位移场并计算表 1 的四项误差。

@@ -1,0 +1,12 @@
+{
+  "alphas": {
+    "calibration_debias": 2.0,
+    "scan_balance": 4.0,
+    "anchor_balance": 4.0,
+    "depth_conf": 1.0
+  },
+  "selected_variant": "calibration_debias",
+  "criterion": "Mean selection-set GPE, then signed normal MAE",
+  "offset_sha256": "c7c070971d11c547b8bd4b57f349500f7c3961d70dc66f8c616242a1255f52e8",
+  "original_selection_sha256": "8422bb827a772823d0fa93007cb24a2a13247867842d12430ca7118976a052e3"
+}

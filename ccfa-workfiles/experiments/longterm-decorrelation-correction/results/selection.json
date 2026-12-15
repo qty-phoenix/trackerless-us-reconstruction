@@ -1,0 +1,17 @@
+{
+  "prior": "scale_9_edge",
+  "constant_challenger": "scale_9_edge",
+  "alphas": {
+    "single": 0.25,
+    "depth_equal": 0.25,
+    "depth_conf": 1.0
+  },
+  "best_local_alphas": {
+    "single": 1.0,
+    "depth_equal": 1.0,
+    "depth_conf": 2.0
+  },
+  "selection": "validation scan mean GPE among active weights",
+  "calibration_sha256": "57db82fc4bf3c4a5ee079bef6151035eb013fac3b769210b96f36ffdb37e14b3",
+  "checkpoint_sha256": "83f0917dd963da3a76fce167f5b484890aa54099c47d0d29f407bc99b3519cf9"
+}

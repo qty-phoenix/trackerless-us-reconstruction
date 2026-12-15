@@ -158,6 +158,113 @@ class CATFlowModelTests(unittest.TestCase):
         with torch.no_grad():
             torch.testing.assert_close(model.sample(frames), model(frames))
 
+    def test_local_pair_uses_only_its_frames_and_supervises_all_edges(self):
+        from unittest.mock import patch
+
+        config = {**self.tiny_config(), 'pose_head': 'local_pair', 'encoder_trainable': False}
+        model = CATFlowModel(config).eval()
+        frames = torch.rand(2, 4, 16, 16)
+        swapped = frames.clone()
+        swapped[:, -1] = swapped.flip(0)[:, -1]
+        predicted = model(frames)
+        changed = model(swapped)
+        self.assertEqual(predicted.shape, (2, 3, 6))
+        torch.testing.assert_close(predicted[:, :-1], changed[:, :-1])
+        self.assertGreater((predicted[:, -1] - changed[:, -1]).abs().max().item(), 1e-7)
+
+        transforms = torch.eye(4).repeat(2, 4, 1, 1)
+        transforms[:, 2:, 0, 3] = 2.
+        batch = {'frames': frames, 'tforms': transforms}
+        identity = torch.eye(4)
+        args = batch, identity, identity, config, torch.device('cpu')
+        loss, _ = objective(model, *args)
+        loss.backward()
+        self.assertGreater(model.tokenizer.relation[0].weight.grad.norm().item(), 0.)
+        self.assertGreater(model.local_head.output[-1].weight.grad.norm().item(), 0.)
+        self.assertTrue(all(param.grad is None for param in model.encoder.parameters()))
+
+        with patch.object(model, 'forward', return_value=torch.zeros_like(predicted)):
+            _, metrics = objective(model, *args)
+        torch.testing.assert_close(metrics['adjacent_distance_mm'], torch.tensor(2. / 3))
+        torch.testing.assert_close(metrics['adjacent_distance_mm'], metrics['zero_motion_distance_mm'])
+
+    def test_local_pair_inference_covers_chunk_boundaries(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import numpy as np
+
+        from inference import Predictor
+
+        config = {**self.tiny_config(), 'pose_head': 'local_pair', 'method': 'cat_flow',
+                  'inference_batch_size': 2}
+        model = CATFlowModel(config)
+        with torch.no_grad():
+            model.local_head.output[-1].weight.zero_()
+            model.local_head.output[-1].bias[3] = 2.
+        with TemporaryDirectory() as directory:
+            checkpoint = Path(directory) / 'model.pt'
+            torch.save({'config': config, 'model': model.state_dict()}, checkpoint)
+            calibration = Path(directory) / 'calib_matrix.csv'
+            calibration.write_text(
+                'scaling_from_pixel_to_mm\n1,0,0,0\n0,1,0,0\n0,0,1,0\n0,0,0,1\n'
+                'spatial_calibration_from_image_coordinate_system_to_tracking_tool_coordinate_system\n'
+                '0,-1,0,7\n1,0,0,-3\n0,0,1,2\n0,0,0,1\n')
+            predictor = Predictor(checkpoint, device='cpu')
+            prediction = predictor.predict_scan(np.zeros((6, 480, 640), np.uint8), calibration)
+        torch.testing.assert_close(prediction.tool_global[:, 0, 3],
+                                   2 * torch.arange(6, dtype=torch.float64))
+        torch.testing.assert_close(prediction.tool_global[:, 1, 3],
+                                   torch.zeros(6, dtype=torch.float64))
+
+    def test_local_pair_cnn_matching_branches_share_grid_and_initial_weights(self):
+        config = {'num_samples': 3, 'height': 120, 'width': 160, 'hidden_dim': 16,
+                  'encoder_family': 'spatial_cnn', 'pose_head': 'local_pair'}
+        frames = torch.rand(1, 3, 120, 160)
+        transforms = torch.eye(4).repeat(1, 3, 1, 1)
+        transforms[:, 1:, 0, 3] = 1.
+        batch = {'frames': frames, 'tforms': transforms}
+        identity = torch.eye(4)
+        states = []
+        for match_tokens in (True, False):
+            torch.manual_seed(0)
+            model = CATFlowModel({**config, 'match_tokens': match_tokens})
+            states.append(model.state_dict())
+            self.assertEqual(model.encoder.grid, (8, 10))
+            self.assertEqual(model.encoder(frames).shape, (1, 3, 80, 16))
+            self.assertEqual(model(frames).shape, (1, 2, 6))
+            loss, _ = objective(model, batch, identity, identity, config, torch.device('cpu'))
+            loss.backward()
+            self.assertGreater(model.encoder.features[0].weight.grad.norm().item(), 0.)
+        torch.testing.assert_close(*states)
+
+    def test_inplane_residual_preserves_frozen_rotation_and_normal_translation(self):
+        config = {'num_samples': 3, 'height': 120, 'width': 160, 'hidden_dim': 16,
+                  'encoder_family': 'spatial_cnn', 'encoder_stride': 8,
+                  'pose_head': 'inplane_residual'}
+        model = CATFlowModel(config).train()
+        self.assertEqual(model.encoder.grid, (15, 20))
+        self.assertFalse(model.pose_initializer.training)
+        frames = torch.rand(1, 3, 120, 160)
+        initial, base = model(frames)
+        torch.testing.assert_close(initial, base, atol=0, rtol=0)
+        translation = torch.tensor([.125, -.25])
+        with torch.no_grad():
+            model.local_head.output[-1].bias.copy_(translation)
+        corrected, base = model(frames)
+        torch.testing.assert_close(corrected[..., :2, 3] - base[..., :2, 3],
+                                   translation.expand(1, 2, 2))
+        torch.testing.assert_close(corrected[..., :3], base[..., :3], atol=0, rtol=0)
+        torch.testing.assert_close(corrected[..., 2:, 3], base[..., 2:, 3], atol=0, rtol=0)
+
+        transforms = torch.eye(4).repeat(1, 3, 1, 1)
+        batch = {'frames': frames, 'tforms': transforms}
+        identity = torch.eye(4)
+        loss, _ = objective(model, batch, identity, identity, config, torch.device('cpu'))
+        loss.backward()
+        self.assertGreater(model.local_head.output[-1].weight.grad.norm().item(), 0.)
+        self.assertTrue(all(param.grad is None for param in model.pose_initializer.parameters()))
+
     def test_condition_ablations_preserve_token_shape(self):
         features = torch.rand(2, 4, 4, 16)
         for options in ({'match_tokens': False}, {'pool_context': True}):

@@ -163,18 +163,21 @@ def run_training(model, train, val, loss_fn, config, device, output, epochs,
     if resume:
         checkpoint = torch.load(resume, map_location=device, weights_only=False)
         old = checkpoint.get('config', checkpoint.get('args', {}))
+        if old.get('dc2_head_layout', 'linear') != config.get('dc2_head_layout', 'linear'):
+            raise ValueError('Resume configuration mismatch: dc2_head_layout')
         for key in ('method', 'stage', 'num_samples', 'sample_range', 'height', 'width', 'model',
                     'volume_shape', 'deform_channels', 'max_displacement_mm', 'margin_mm',
                     'reg_loss_weight', 'smooth_weight', 'refined_loss_weight', 'val_windows', 'seed',
-                    'max_steps', 'val_steps', 'batch_size', 'weight_decay', 'motion_scale',
+                    'max_steps', 'val_steps', 'batch_size', 'weight_decay', 'motion_scale', 'motion_mean',
                     'lr_step_size', 'lr_gamma', 'case_windows', 'margin', 'mse_weight',
-                    'correlation_weight', 'ranking_weight', 'model_layers', 'groups',
+                    'correlation_weight', 'ranking_weight', 'normal_motion_weight', 'normal_motion_scale_mm',
+                    'model_layers', 'groups',
                     'base_width', 'optimizer', 'validate_every', 'plot_every',
                     'val_batch_size', 'grad_clip', 'dropout', 'flip_h_prob',
-                    'reverse_sweep_prob', 'skip_frame_prob', 'frame_cache',
+                    'reverse_sweep_prob', 'skip_frame_prob', 'frame_cache', 'frame_cache_size',
                     'pairs_per_scan', 'equivalent_scanwise_epochs', 'train_shuffle',
-                    'initialization', 'effective_batch_size', 'patch_size',
-                    'hidden_dim', 'heads', 'encoder_depth', 'query_tokens',
+                    'initialization', 'effective_batch_size', 'patch_size', 'rotation_scale_mm_per_rad',
+                    'hidden_dim', 'heads', 'encoder_family', 'encoder_depth', 'encoder_stride', 'query_tokens',
                     'query_depth', 'dit_depth', 'correspondence_temperature',
                     'correspondence_subtract_constant_features',
                     'pair_time_encoding', 'confidence_value_gate', 'pose_head',
@@ -185,7 +188,7 @@ def run_training(model, train, val, loss_fn, config, device, output, epochs,
                     'amp', 'amp_dtype', 'fused_optimizer', 'encoder_trainable',
                     'encoder_checkpoint', 'checkpoint_every', 'link_best_checkpoint',
                     'ema_decay', 'ema_warmup_updates', 'validation_ode_selection',
-                    'selection_val_scans', 'selection_val_windows_per_scan',
+                    'selection_val_scans', 'selection_val_windows_per_scan', 'baseline_checkpoint',
                     'selection_metric'):
             if key in old and key in config and old[key] != config[key]:
                 raise ValueError(f'Resume configuration mismatch: {key}')

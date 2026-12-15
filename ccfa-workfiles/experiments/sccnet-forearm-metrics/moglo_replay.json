@@ -1,0 +1,119 @@
+{
+  "source": "/data/qty/trackerless-us-reconstruction/runs/plppi_journal_fairbench/seed_0/plppi/source",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.5.1+cu121",
+  "source_sha256": {
+    "inference.py": "b2ecb5c06320f7e933f76913de961092a169f2a09dec3e655e6e8c0787db502a",
+    "geometry.py": "5eca7c5750a93472f0e567c3c75d6664f56af3c73703184121af575e0eaf2cbc"
+  },
+  "replays": [
+    {
+      "method": "moglo_net",
+      "seed": 0,
+      "split": "internal_test",
+      "scan_id": "045/LH_Par_C_DtP",
+      "archive": "runs/fairbench_v1_moglo_fixed/seed_0/internal_test",
+      "manifest_index": 0,
+      "checkpoint_sha256": "ba5901911315e4544043f2f3735f252ee427526cdbd69054a8e271e691bc5120",
+      "checkpoint_sha256_verified_against_original_archive": true,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "method": "moglo_net",
+      "seed": 0,
+      "split": "external_val",
+      "scan_id": "050/LH_Par_C_DtP",
+      "archive": "runs/fairbench_v1_moglo_fixed/seed_0/external_val",
+      "manifest_index": 0,
+      "checkpoint_sha256": "ba5901911315e4544043f2f3735f252ee427526cdbd69054a8e271e691bc5120",
+      "checkpoint_sha256_verified_against_original_archive": true,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "method": "moglo_net",
+      "seed": 1,
+      "split": "internal_test",
+      "scan_id": "046/LH_Par_L_PtD",
+      "archive": "runs/fairbench_v1_moglo_fixed/seed_1/internal_test",
+      "manifest_index": 27,
+      "checkpoint_sha256": "66587c0b3ff6265890d1c242198e57d49354fdc2073db4faf1b34000f0761eee",
+      "checkpoint_sha256_verified_against_original_archive": true,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "method": "moglo_net",
+      "seed": 1,
+      "split": "external_val",
+      "scan_id": "051/LH_Par_L_PtD",
+      "archive": "runs/fairbench_v1_moglo_fixed/seed_1/external_val",
+      "manifest_index": 27,
+      "checkpoint_sha256": "66587c0b3ff6265890d1c242198e57d49354fdc2073db4faf1b34000f0761eee",
+      "checkpoint_sha256_verified_against_original_archive": true,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "method": "moglo_net",
+      "seed": 2,
+      "split": "internal_test",
+      "scan_id": "047/LH_Per_C_DtP",
+      "archive": "runs/fairbench_v1_moglo_fixed/seed_2/internal_test",
+      "manifest_index": 54,
+      "checkpoint_sha256": "660df0334540721d4fdd43b199012972b46ad0ea60aa22e45280f087f9ba1f69",
+      "checkpoint_sha256_verified_against_original_archive": true,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "method": "moglo_net",
+      "seed": 2,
+      "split": "external_val",
+      "scan_id": "052/LH_Per_C_DtP",
+      "archive": "runs/fairbench_v1_moglo_fixed/seed_2/external_val",
+      "manifest_index": 54,
+      "checkpoint_sha256": "660df0334540721d4fdd43b199012972b46ad0ea60aa22e45280f087f9ba1f69",
+      "checkpoint_sha256_verified_against_original_archive": true,
+      "max_translation_diff_mm": 0.0,
+      "max_rotation_element_diff": 0.0,
+      "fairbench_abs_diff_mm": {
+        "GPE": 0.0,
+        "GLE": 0.0,
+        "LPE": 0.0,
+        "LLE": 0.0
+      }
+    }
+  ]
+}

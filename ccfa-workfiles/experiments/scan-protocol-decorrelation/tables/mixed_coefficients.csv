@@ -1,0 +1,87 @@
+input,term,mean,lo,hi
+texture,Intercept,0.8095272528749017,0.7902922313011482,0.8281712580710722
+texture,"C(protocol, Treatment('L'))[T.C]",-0.004428145395604033,-0.012674100286464323,0.00394934907460019
+texture,"C(protocol, Treatment('L'))[T.S]",-0.010575905159781117,-0.01826756755479383,-0.0025829340153248554
+texture,C(orientation)[T.Per],-0.009280441889606915,-0.027176099186283578,0.00864459069035105
+texture,"C(depth, Treatment('shallow'))[T.deep]",-0.22750975206843643,-0.24564859606092637,-0.2094737309802268
+texture,"C(depth, Treatment('shallow'))[T.middle]",-0.10906047192170784,-0.12044771901525246,-0.09752668532814573
+texture,C(travel)[T.PtD],0.0037299299599521762,0.0002729565682852938,0.007351195879081549
+texture,C(arm)[T.RH],0.011516282928635161,0.006372627252791927,0.01660632143587323
+texture,"C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]",0.004766537465268599,-0.01255729169508347,0.022835069457986242
+texture,"C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]",-0.005654230317130261,-0.02351395207048762,0.012794325843419937
+texture,"C(protocol, Treatment('L'))[T.C]:C(depth, Treatment('shallow'))[T.deep]",0.00041865463479828357,-0.015491383297094801,0.01587798175473766
+texture,"C(protocol, Treatment('L'))[T.S]:C(depth, Treatment('shallow'))[T.deep]",-0.00518993998521106,-0.023527350864719132,0.012737950644199334
+texture,"C(protocol, Treatment('L'))[T.C]:C(depth, Treatment('shallow'))[T.middle]",0.010679698442460408,-0.0025685107035036472,0.024437159596864582
+texture,"C(protocol, Treatment('L'))[T.S]:C(depth, Treatment('shallow'))[T.middle]",0.00122376203281011,-0.011151230959850407,0.013831915690837209
+texture,"C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",0.03839097741779835,0.016731633873217147,0.05959136562611056
+texture,"C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",0.025446042829564093,0.007369279758797075,0.04267262727479017
+texture,"C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",-0.007135345307717253,-0.0375475068015943,0.021782186845735345
+texture,"C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",-0.003324214036950195,-0.03370283431538153,0.024802449270596327
+texture,"C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",-0.04026017436839029,-0.063272229008011,-0.02021874632794005
+texture,"C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",-0.021977607789498494,-0.045972990157635306,0.0024322675787665105
+texture,z,-0.006398958801495047,-0.015188675781257916,0.0027271184667175432
+texture,"z:C(protocol, Treatment('L'))[T.C]",-0.016961271673586617,-0.02408806616763167,-0.009527759660283752
+texture,"z:C(protocol, Treatment('L'))[T.S]",-0.01947329315098463,-0.026619671909185967,-0.012637180014940878
+texture,z:C(orientation)[T.Per],-0.028010443622494684,-0.037705458620670436,-0.018923083351553786
+texture,"z:C(depth, Treatment('shallow'))[T.deep]",0.0012406448779114787,-0.010115791126907317,0.011402849910866132
+texture,"z:C(depth, Treatment('shallow'))[T.middle]",0.0010678781525153673,-0.008251893006951236,0.009368707563291685
+texture,"z:C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]",0.014217728041315663,0.004553051075932486,0.023217380222345995
+texture,"z:C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]",0.02695777732863124,0.018486594314858357,0.03502871763383989
+texture,"z:C(protocol, Treatment('L'))[T.C]:C(depth, Treatment('shallow'))[T.deep]",0.006023684008326869,-0.007053939120305482,0.019087572382822503
+texture,"z:C(protocol, Treatment('L'))[T.S]:C(depth, Treatment('shallow'))[T.deep]",0.016169170870539457,0.0033025283677778406,0.028968303594109405
+texture,"z:C(protocol, Treatment('L'))[T.C]:C(depth, Treatment('shallow'))[T.middle]",0.0027103048981232548,-0.009570469499673502,0.015679450070181476
+texture,"z:C(protocol, Treatment('L'))[T.S]:C(depth, Treatment('shallow'))[T.middle]",0.013527848551088689,0.003191943276657753,0.023896588821558217
+texture,"z:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",0.008864988076113182,-0.0029624914255252295,0.021379440012312536
+texture,"z:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",0.005428619196852572,-0.003545120052273502,0.01622626421626056
+texture,"z:C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",-0.008262974091545413,-0.023672662679357387,0.006657024665358093
+texture,"z:C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",-0.02190208526604639,-0.036179576462422314,-0.006463006576420628
+texture,"z:C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",0.0009368523218019424,-0.012621538559557204,0.014099919428994304
+texture,"z:C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",-0.01254123818997789,-0.02350253844118487,-0.0014439916605850306
+texture,I(z ** 2),-0.0016443215933748673,-0.002947742949134698,-0.00022895162575950763
+texture,planar,-0.2256598706141339,-0.2689857061002078,-0.18019820879697912
+texture,tilt,-0.19649331562550681,-0.3208382358705334,-0.08364400393342555
+texture,z:planar,0.0012781004677605266,-0.01775744404646406,0.01948435639153702
+texture,z:tilt,0.05414384586890224,-0.00017826338699248652,0.10754584793951238
+raw,Intercept,0.8741547600581571,0.8561164280847645,0.8907682692911241
+raw,"C(protocol, Treatment('L'))[T.C]",0.0021455343373692087,-0.004174457443616361,0.008153294858183906
+raw,"C(protocol, Treatment('L'))[T.S]",0.0016413796281331394,-0.0044165548091583936,0.007617216639623763
+raw,C(orientation)[T.Per],-0.00233612194977923,-0.016999548153023132,0.012252883197693763
+raw,"C(depth, Treatment('shallow'))[T.deep]",-0.2196060201789134,-0.23799112466429284,-0.2009680909132098
+raw,"C(depth, Treatment('shallow'))[T.middle]",-0.08748758143292354,-0.0990047224912173,-0.07611250612808236
+raw,C(travel)[T.PtD],0.0029099906831874106,-8.268696920045817e-05,0.006073857561540265
+raw,C(arm)[T.RH],0.010694542476798536,0.00611900469859749,0.015207235705119589
+raw,"C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]",-0.004330161783013566,-0.01691770976105664,0.009467640092288792
+raw,"C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]",-0.012488530243783642,-0.0234503079433769,-0.00044303446698028157
+raw,"C(protocol, Treatment('L'))[T.C]:C(depth, Treatment('shallow'))[T.deep]",0.004551793277604194,-0.010524563470667039,0.018896769985280584
+raw,"C(protocol, Treatment('L'))[T.S]:C(depth, Treatment('shallow'))[T.deep]",-0.0009204414674220117,-0.017508065569316375,0.016360441085406022
+raw,"C(protocol, Treatment('L'))[T.C]:C(depth, Treatment('shallow'))[T.middle]",0.008379962752694163,-0.004604141328330001,0.021769056612939083
+raw,"C(protocol, Treatment('L'))[T.S]:C(depth, Treatment('shallow'))[T.middle]",-0.0009982446060266342,-0.013919144705722683,0.012179948248927297
+raw,"C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",0.03603899364884731,0.01457354975003302,0.05747454403729025
+raw,"C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",0.01919212808271884,0.0029103508998277717,0.03435814136281839
+raw,"C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",0.0004294506167235502,-0.027642217158002053,0.02704108076469101
+raw,"C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",-0.0021789468803713775,-0.029567378841623523,0.02201421884708022
+raw,"C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",-0.030353545945208525,-0.050459601310707494,-0.011682171228775825
+raw,"C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",-0.010989993414542624,-0.03189290297186225,0.009777571399755818
+raw,z,-0.0005518454922727577,-0.009439792491611566,0.008965818041124934
+raw,"z:C(protocol, Treatment('L'))[T.C]",-0.009056757952693074,-0.015082598053082624,-0.0030185048369347303
+raw,"z:C(protocol, Treatment('L'))[T.S]",-0.011800361800157876,-0.01801024078662931,-0.005531931459073883
+raw,z:C(orientation)[T.Per],-0.01623769461648605,-0.024441573243493817,-0.008922041719478274
+raw,"z:C(depth, Treatment('shallow'))[T.deep]",0.0020731340981468573,-0.00974717458998059,0.01238295239421174
+raw,"z:C(depth, Treatment('shallow'))[T.middle]",0.002833711768931097,-0.006554870359294123,0.011049319833041178
+raw,"z:C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]",0.009510171119817733,0.001993345933807457,0.016903321550737004
+raw,"z:C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]",0.018513208886205473,0.011617799256834772,0.02471519504419014
+raw,"z:C(protocol, Treatment('L'))[T.C]:C(depth, Treatment('shallow'))[T.deep]",-0.0015845301492535006,-0.013619403215594886,0.01128196622941458
+raw,"z:C(protocol, Treatment('L'))[T.S]:C(depth, Treatment('shallow'))[T.deep]",0.006579820193225035,-0.005788278422788884,0.018737504181251453
+raw,"z:C(protocol, Treatment('L'))[T.C]:C(depth, Treatment('shallow'))[T.middle]",-0.0020390712812131703,-0.014117194996432303,0.010938424197395161
+raw,"z:C(protocol, Treatment('L'))[T.S]:C(depth, Treatment('shallow'))[T.middle]",0.00655556682005144,-0.004673669637535145,0.01833282973173756
+raw,"z:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",0.004579485356169057,-0.007672666580775066,0.018083144940025463
+raw,"z:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",0.0027108239158977862,-0.006086682656066837,0.012870983683681883
+raw,"z:C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",-0.0036653503553086652,-0.017571474747408708,0.010467823153664001
+raw,"z:C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.deep]",-0.011413730069910434,-0.024911521176535348,0.0035352868349827473
+raw,"z:C(protocol, Treatment('L'))[T.C]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",0.0035423324692114067,-0.009586667371064485,0.016135827294433018
+raw,"z:C(protocol, Treatment('L'))[T.S]:C(orientation)[T.Per]:C(depth, Treatment('shallow'))[T.middle]",-0.007456814526344652,-0.018758057521344837,0.0040476053747107
+raw,I(z ** 2),-0.0012198057396274045,-0.002367686447179338,-3.3049777357427593e-06
+raw,planar,-0.12609553249909192,-0.1665404850397428,-0.0850525761902239
+raw,tilt,-0.10846536555399826,-0.22074570810151375,-0.005222359294861008
+raw,z:planar,-0.0017623326658972164,-0.02005426656408337,0.015346951424687555
+raw,z:tilt,0.013493490367359626,-0.04139095976926751,0.06282714527979347

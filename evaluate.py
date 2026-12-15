@@ -11,11 +11,11 @@ from geometry import ScanPrediction, score_scan
 from inference import Predictor, export_ddfs
 
 
-def main():
+def main(score_fn=score_scan, pixel_scoring='chunked'):
     p = argparse.ArgumentParser()
     p.add_argument('--checkpoint', required=True)
     p.add_argument('--method', choices=('longterm', 'nr_rec_fus', 'moglo_net', 'recon',
-                                        'dc2_net', 'two_frame_cnn', 'cat_flow'))
+                                        'dc2_net', 'dcl_net', 'two_frame_cnn', 'cat_flow', 'plppi'))
     p.add_argument('--root', default='data/tus-rec2024')
     p.add_argument('--split', choices=('train', 'val'), default='val')
     p.add_argument('--manifest', default='',
@@ -69,28 +69,46 @@ def main():
     predictor = Predictor(a.checkpoint, a.device, a.method, a.rigid_only, a.online_epochs,
                           a.cat_flow_stitching, a.window_stride, a.ode_samples, a.zero_noise,
                           cat_longterm_window_edges=a.cat_longterm_window_edges)
+    metric_device = a.metric_device or a.device
+    geometry_metrics = ['GPE', 'GLE', 'LPE', 'LLE']
+    resource_metrics = ['inference_seconds']
+    measure_plppi_memory = predictor.method == 'plppi' and predictor.device.type == 'cuda'
+    if predictor.method == 'plppi':
+        from baselines.plppi.metrics import paper_metrics
+        geometry_metrics.extend(('DE', 'FD', 'FE', 'elevational_RMSE_mm'))
+        if measure_plppi_memory:
+            resource_metrics.append('peak_gpu_memory_MiB')
+    if any(set(geometry_metrics + resource_metrics) - row.keys() for row in results):
+        raise ValueError('Cannot resume evaluation with a different metric set')
     output.mkdir(parents=True, exist_ok=True)
     for row in selected[len(results):]:
+        if measure_plppi_memory:
+            torch.cuda.reset_peak_memory_stats(predictor.device)
         started = time.perf_counter()
         # The predictor receives only frames and calibration. Read labels later.
         with h5py.File(root / row['frames_path'], 'r') as source:
             prediction = predictor.predict_scan(source['frames'], root / 'calib_matrix.csv')
         inference_seconds = time.perf_counter() - started
+        peak_memory = (torch.cuda.max_memory_allocated(predictor.device) / 1024**2
+                       if measure_plppi_memory else None)
         with h5py.File(root / row['tforms_path'], 'r') as source:
             tforms = source['tforms'][:]
         with h5py.File(root / row['landmarks_path'], 'r') as source:
             landmarks = source[row['landmarks_key']][:]
         scoring_started = time.perf_counter()
-        metric_device = a.metric_device or a.device
         scoring_prediction = ScanPrediction(prediction.tool_global.to(metric_device),
                                             prediction.pixel_to_mm.to(metric_device),
                                             prediction.image_mm_to_tool.to(metric_device),
                                             prediction.field.to(metric_device) if prediction.field is not None else None,
                                             tuple(x.to(metric_device) for x in prediction.bounds) if prediction.bounds else None)
-        metrics, details = score_scan(scoring_prediction, tforms, landmarks, chunk_size=a.chunk_size, return_details=True)
+        metrics, details = score_fn(scoring_prediction, tforms, landmarks, chunk_size=a.chunk_size, return_details=True)
+        if predictor.method == 'plppi':
+            metrics.update(paper_metrics(scoring_prediction, tforms))
         result = {'scan_id': row['id'], 'num_frames': len(tforms), **metrics,
                   'inference_seconds': inference_seconds,
                   'scoring_seconds': time.perf_counter() - scoring_started}
+        if peak_memory is not None:
+            result['peak_gpu_memory_MiB'] = peak_memory
         results.append(result)
         print(json.dumps(result), flush=True)
         with per_scan_path.open('a') as stream:
@@ -112,10 +130,15 @@ def main():
                'split': manifest.stem if a.manifest else a.split,
                'manifest': str(manifest.resolve()), 'scan_count': len(results),
                'partial': len(results) != len(rows), 'rigid_only': a.rigid_only,
-               'metric_device': metric_device, 'chunk_size': a.chunk_size,
+               'metric_device': metric_device, 'chunk_size': a.chunk_size if pixel_scoring == 'chunked' else None,
+               'pixel_scoring': pixel_scoring,
                'units': 'mm', 'aggregation': 'unweighted mean over scans',
                'pixel_coordinates': 'official x=1..640, y=1..480, x-fastest',
-               'stitching': ('CAT Long-Term regression; stride K-1; '
+               'stitching': ('TwoFrameCNN in-plane CAT residual; compose every adjacent image transform'
+                             if predictor.method == 'cat_flow' and predictor.cat_pose_head == 'inplane_residual'
+                             else 'CAT local-pair regression; compose every adjacent tool transform'
+                             if predictor.method == 'cat_flow' and predictor.cat_pose_head == 'local_pair'
+                             else 'CAT Long-Term regression; stride K-1; '
                              f'window edges={predictor.cat_longterm_window_edges}'
                              if predictor.method == 'cat_flow' and predictor.cat_pose_head == 'longterm'
                              else 'CAT-Flow adjacent-edge pose9 fusion; '
@@ -128,13 +151,24 @@ def main():
                              'full-sequence adjacent transforms with per-scan online adaptation'
                              if predictor.method == 'recon' else
                              'all overlapping windows; average mean-motion estimates on covered edges'
-                             if predictor.method == 'dc2_net' else
+                             if predictor.method in ('dc2_net', 'dcl_net') else
                              'all adjacent frame pairs; compose predicted image transforms'
                              if predictor.method == 'two_frame_cnn' else
+                             'four-frame stride-1 windows; fuse adjacent edges in rotation-6D and translation'
+                             if predictor.method == 'plppi' else
                              'stride K-1; anchor window first; retain overlap; include tail'),
                'nr_local_definition': 'difference of anchored refined global positions in previous rigid image basis',
-               'mean': {k: float(np.mean([r[k] for r in results])) for k in ('GPE', 'GLE', 'LPE', 'LLE', 'inference_seconds')},
-               'std': {k: float(np.std([r[k] for r in results])) for k in ('GPE', 'GLE', 'LPE', 'LLE')}}
+               'mean': {k: float(np.mean([r[k] for r in results])) for k in geometry_metrics + resource_metrics},
+               'std': {k: float(np.std([r[k] for r in results])) for k in geometry_metrics}}
+    if predictor.method == 'plppi':
+        summary['plppi_metric_definitions'] = {
+            'DE': 'mean global reconstruction error at the four image corners (mm)',
+            'FD': 'global reconstruction error at the final image center (mm)',
+            'FE': 'mean previous-frame-relative error at the four image corners (mm)',
+            'elevational_RMSE_mm': 'RMSE of the slice-center local error along the image normal (mm)',
+            'inference_seconds': 'end-to-end inference time (s/scan, AIT counterpart)',
+            'peak_gpu_memory_MiB': 'peak PyTorch GPU allocation during inference (MiB/scan, CUDA only)',
+        }
     (output / 'metrics.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary['mean']), flush=True)
 

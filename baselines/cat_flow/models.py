@@ -109,6 +109,34 @@ class PatchTransformer(nn.Module):
         return tokens.reshape(batch, length, tokens.shape[1], tokens.shape[2])
 
 
+class SpatialCNNEncoder(nn.Module):
+    """Encode each frame independently on a spatial CAT token grid."""
+
+    def __init__(self, height, width, dim, stride=16):
+        super().__init__()
+        if min(height, width, dim) < 1:
+            raise ValueError('Image and feature sizes must be positive')
+        if stride not in (8, 16):
+            raise ValueError('CNN encoder stride must be 8 or 16')
+        self.input_size = height, width
+        self.grid = math.ceil(height / stride), math.ceil(width / stride)
+        channels = (1, 32, 64, 96, 128)
+        layers = []
+        for source, target, step in zip(channels, channels[1:], (2, 2, 2, stride // 8)):
+            layers.extend((nn.Conv2d(source, target, 3, stride=step, padding=1, bias=False),
+                           nn.GroupNorm(8, target), nn.GELU()))
+        self.features = nn.Sequential(*layers, nn.Conv2d(channels[-1], dim, 1))
+        self.norm = nn.LayerNorm(dim)
+
+    def forward(self, frames):
+        if frames.ndim != 4 or tuple(frames.shape[-2:]) != self.input_size:
+            raise ValueError(f'Expected frames [B,N,{self.input_size[0]},{self.input_size[1]}]')
+        batch, length = frames.shape[:2]
+        grid = self.features(frames.reshape(batch * length, 1, *self.input_size))
+        tokens = self.norm(grid.flatten(2).transpose(1, 2))
+        return tokens.unflatten(0, (batch, length))
+
+
 class MAEVisionTransformerEncoder(nn.Module):
     """Facebook-MAE-compatible ViT encoder for external ultrasound weights.
 
@@ -173,8 +201,11 @@ class MAEVisionTransformerEncoder(nn.Module):
 
 
 def build_cat_flow_encoder(config):
-    """Build either the native train-split encoder or a standard external MAE ViT."""
+    """Build a single-frame encoder for CAT's spatial token grid."""
     family = config.get('encoder_family', 'native_patch_transformer')
+    if family == 'spatial_cnn':
+        return SpatialCNNEncoder(int(config['height']), int(config['width']),
+                                 int(config['hidden_dim']), int(config.get('encoder_stride', 16)))
     arguments = (int(config['height']), int(config['width']), int(config['patch_size']),
                  int(config['hidden_dim']), int(config['heads']),
                  int(config['encoder_depth']))
@@ -437,6 +468,39 @@ class LongTermPairHead(nn.Module):
         return self.output(endpoints)
 
 
+class SpatialPairReadout(nn.Module):
+    """Pool each pair's spatial token grid and apply a shared readout."""
+
+    def __init__(self, dim, grid, outputs, output_std):
+        super().__init__()
+        self.grid = grid
+        self.output = nn.Sequential(nn.Linear(8 * dim, 256), nn.GELU(),
+                                    nn.Linear(256, outputs))
+        if output_std:
+            nn.init.normal_(self.output[-1].weight, std=output_std)
+        else:
+            nn.init.zeros_(self.output[-1].weight)
+        nn.init.zeros_(self.output[-1].bias)
+
+    def forward(self, relation):
+        batch, pairs, _, dim = relation.shape
+        grid = relation.flatten(0, 1).transpose(1, 2).reshape(-1, dim, *self.grid)
+        pooled = F.adaptive_avg_pool2d(grid, (2, 4)).flatten(1)
+        return self.output(pooled).unflatten(0, (batch, pairs))
+
+
+class LocalPairHead(SpatialPairReadout):
+    """Read one tool-frame 6-DoF transform from each pair's CAT token grid."""
+
+    def __init__(self, dim, grid):
+        super().__init__(dim, grid, outputs=6, output_std=1e-4)
+
+    def forward(self, relation):
+        motion = super().forward(relation)
+        # Keep rotation updates comparable to translations at ~100 mm lever arms.
+        return torch.cat((motion[..., :3] * .01, motion[..., 3:]), dim=-1)
+
+
 class CATFlowModel(nn.Module):
     """End-to-end smoke implementation of the paper's load-bearing modules."""
 
@@ -445,7 +509,6 @@ class CATFlowModel(nn.Module):
         self.config = dict(config)
         self.sequence_length = int(config['num_samples'])
         dim = int(config['hidden_dim'])
-        heads = int(config['heads'])
         self.encoder = build_cat_flow_encoder(config)
         self.encoder_trainable = bool(config.get('encoder_trainable', True))
         if not self.encoder_trainable:
@@ -457,9 +520,27 @@ class CATFlowModel(nn.Module):
         self.register_buffer('_encoder_constant_features', None, persistent=False)
         self.tokenizer = CorrespondenceAwareTokenizer(
             dim, self.encoder.grid, config.get('correspondence_temperature', 1.))
+        self.pose_head = config.get('pose_head', 'flow')
+        self.match_tokens = bool(config.get('match_tokens', True))
+        self.encoder_patch_only = bool(config.get('encoder_patch_only', False))
+        if self.encoder_patch_only and (self.encoder_trainable or not isinstance(
+                self.encoder, MAEVisionTransformerEncoder)):
+            raise ValueError('Patch-only encoding requires a frozen MAE encoder')
+        if self.pose_head == 'local_pair':
+            self.local_head = LocalPairHead(dim, self.encoder.grid)
+            return
+        if self.pose_head == 'inplane_residual':
+            from baselines.two_frame_cnn.models import TwoFrameCNN
+
+            self.local_head = SpatialPairReadout(dim, self.encoder.grid, outputs=2, output_std=0.)
+            self.pose_initializer = TwoFrameCNN(config.get('baseline_dropout', .25),
+                                               config['height'], config['width'])
+            self.pose_initializer.requires_grad_(False).eval()
+            return
+
+        heads = int(config['heads'])
         self.query_former = QueryFormer(dim, heads, config['query_tokens'],
                                        config['query_depth'])
-        self.pose_head = config.get('pose_head', 'flow')
         if self.pose_head in ('flow', 'direct_adjacent'):
             self.dit = FlowDiT(self.sequence_length, dim, heads, config['dit_depth'])
         elif self.pose_head == 'longterm':
@@ -468,33 +549,34 @@ class CATFlowModel(nn.Module):
             raise ValueError(f'Unknown CAT pose head: {self.pose_head}')
         self.pair_time_encoding = bool(config.get('pair_time_encoding', False))
         self.confidence_value_gate = bool(config.get('confidence_value_gate', False))
-        self.match_tokens = bool(config.get('match_tokens', True))
         self.pool_context = bool(config.get('pool_context', False))
-        self.encoder_patch_only = bool(config.get('encoder_patch_only', False))
-        if self.encoder_patch_only and (self.encoder_trainable or not isinstance(
-                self.encoder, MAEVisionTransformerEncoder)):
-            raise ValueError('Patch-only encoding requires a frozen MAE encoder')
         if self.confidence_value_gate and (not self.match_tokens or self.pool_context):
             raise ValueError('Confidence value gating requires matching and Q-Former')
 
-    def condition(self, frames, return_diagnostics=False):
+    def _encode_frames(self, frames):
         if self.encoder_trainable:
-            features = self.encoder(frames)
-        else:
-            with torch.no_grad():
-                encode = self.encoder
-                if self.encoder_patch_only:
-                    encode = lambda images: self.encoder.patch_tokens(images).unflatten(
-                        0, images.shape[:2])
-                features = encode(frames)
-                if self.subtract_constant_features:
-                    if self._encoder_constant_features is None:
-                        zeros = frames.new_zeros(1, 1, *frames.shape[-2:])
-                        self._encoder_constant_features = encode(zeros)
-                    features = features - self._encoder_constant_features.to(features)
-        return self.condition_features(features, return_diagnostics)
+            return self.encoder(frames)
+        with torch.no_grad():
+            encode = self.encoder
+            if self.encoder_patch_only:
+                encode = lambda images: self.encoder.patch_tokens(images).unflatten(
+                    0, images.shape[:2])
+            features = encode(frames)
+            if self.subtract_constant_features:
+                if self._encoder_constant_features is None:
+                    zeros = frames.new_zeros(1, 1, *frames.shape[-2:])
+                    self._encoder_constant_features = encode(zeros)
+                features = features - self._encoder_constant_features.to(features)
+            return features
+
+    def condition(self, frames, return_diagnostics=False):
+        return self.condition_features(self._encode_frames(frames), return_diagnostics)
 
     def condition_features(self, features, return_diagnostics=False):
+        if self.pose_head in ('local_pair', 'inplane_residual'):
+            relation = self.tokenizer(features, return_diagnostics and self.match_tokens,
+                                      weight_tokens=False, match_tokens=self.match_tokens)
+            return (relation, None) if return_diagnostics and not self.match_tokens else relation
         if self.match_tokens:
             relation = self.tokenizer(
                 features, return_diagnostics or self.confidence_value_gate,
@@ -525,6 +607,8 @@ class CATFlowModel(nn.Module):
         super().train(mode)
         if not self.encoder_trainable:
             self.encoder.eval()
+        if self.pose_head == 'inplane_residual':
+            self.pose_initializer.eval()
         return self
 
     def velocity(self, noisy_pose, timestep, context):
@@ -532,6 +616,20 @@ class CATFlowModel(nn.Module):
 
     def forward(self, frames, noisy_pose=None, timestep=None):
         context = self.condition(frames)
+        if self.pose_head == 'local_pair':
+            return self.local_head(context)
+        if self.pose_head == 'inplane_residual':
+            from baselines.recon.models import dof_to_matrix
+
+            pairs = torch.stack((frames[:, :-1], frames[:, 1:]), dim=2).flatten(0, 1)
+            with torch.no_grad():
+                motion = self.pose_initializer(pairs).float()
+                motion = torch.cat((motion[:, :3], torch.deg2rad(motion[:, 3:])), dim=-1)
+                base = dof_to_matrix(motion).unflatten(0, (frames.shape[0], frames.shape[1] - 1))
+            correction = self.local_head(context).float()
+            corrected = base.clone()
+            corrected[..., :2, 3] = base[..., :2, 3] + correction
+            return corrected, base
         if self.pose_head == 'longterm':
             return self.dit(context)
         if self.pose_head == 'direct_adjacent':

@@ -1,0 +1,34 @@
+{
+  "root": "../../../data/tus-rec2024",
+  "scans": [
+    {"id": "045/LH_Par_L_DtP", "title": "Straight scan"},
+    {"id": "045/LH_Par_C_DtP", "title": "C-shaped scan"},
+    {"id": "045/LH_Par_S_DtP", "title": "S-shaped scan"}
+  ],
+  "methods": [
+    {
+      "name": "CAT local-pair",
+      "path": "../../../runs/cat_local_pair_formal_seed0/cat_flow/internal_test",
+      "color": "#cc252b"
+    },
+    {
+      "name": "Long-Term",
+      "path": "../../../runs/fairbench_v1_formal/seed_0/longterm/longterm/internal_test",
+      "color": "#2363b0"
+    },
+    {
+      "name": "DC²-Net",
+      "path": "../../../runs/fairbench_v1_formal/seed_0/dc2_net/dc2_net/internal_test",
+      "color": "#aa6809"
+    }
+  ],
+  "frame_step": 180,
+  "camera": [55, 33],
+  "zoom": 1.08,
+  "line_width": 3.2,
+  "intensity": [12, 160],
+  "opacity": 0.82,
+  "voxel_mm": 0.65,
+  "size": [3300, 1150],
+  "output": "build/straight-c-s.png"
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "backbone": "longterm",
+    "role": "internal_test",
+    "reference": "joint",
+    "scans": 113,
+    "interaction_mm": {
+      "mean": -0.003573100014033341,
+      "ci95": [
+        -0.004451806911428284,
+        -0.0025767446211924696
+      ],
+      "n": 5,
+      "negative": 5,
+      "positive": 0
+    }
+  },
+  {
+    "backbone": "longterm",
+    "role": "internal_test",
+    "reference": "mixed",
+    "scans": 113,
+    "interaction_mm": {
+      "mean": -0.0008690855886283934,
+      "ci95": [
+        -0.0023407521574687336,
+        0.0006025809802119465
+      ],
+      "n": 5,
+      "negative": 3,
+      "positive": 2
+    }
+  },
+  {
+    "backbone": "longterm",
+    "role": "external_val",
+    "reference": "joint",
+    "scans": 68,
+    "interaction_mm": {
+      "mean": -0.003124877498223828,
+      "ci95": [
+        -0.0047879085635042055,
+        -0.001499427326723034
+      ],
+      "n": 3,
+      "negative": 3,
+      "positive": 0
+    }
+  },
+  {
+    "backbone": "longterm",
+    "role": "external_val",
+    "reference": "mixed",
+    "scans": 68,
+    "interaction_mm": {
+      "mean": 0.0004388424396956714,
+      "ci95": [
+        -0.0004911519475403321,
+        0.001189000377155142
+      ],
+      "n": 3,
+      "negative": 1,
+      "positive": 2
+    }
+  },
+  {
+    "backbone": "two_frame_cnn",
+    "role": "internal_test",
+    "reference": "joint",
+    "scans": 113,
+    "interaction_mm": {
+      "mean": -0.0035479346507450603,
+      "ci95": [
+        -0.005090590937922505,
+        -0.0020052783635676153
+      ],
+      "n": 5,
+      "negative": 5,
+      "positive": 0
+    }
+  },
+  {
+    "backbone": "two_frame_cnn",
+    "role": "internal_test",
+    "reference": "mixed",
+    "scans": 113,
+    "interaction_mm": {
+      "mean": -0.0021396970069705616,
+      "ci95": [
+        -0.0031216042396757797,
+        -0.0009612517464513464
+      ],
+      "n": 5,
+      "negative": 5,
+      "positive": 0
+    }
+  },
+  {
+    "backbone": "two_frame_cnn",
+    "role": "external_val",
+    "reference": "joint",
+    "scans": 68,
+    "interaction_mm": {
+      "mean": -0.005803731163714319,
+      "ci95": [
+        -0.010695823397396961,
+        -0.002788732211912196
+      ],
+      "n": 3,
+      "negative": 3,
+      "positive": 0
+    }
+  },
+  {
+    "backbone": "two_frame_cnn",
+    "role": "external_val",
+    "reference": "mixed",
+    "scans": 68,
+    "interaction_mm": {
+      "mean": -0.004721187508578181,
+      "ci95": [
+        -0.006510657839257348,
+        -0.0021703056738474717
+      ],
+      "n": 3,
+      "negative": 3,
+      "positive": 0
+    }
+  },
+  {
+    "backbone": "dcl_net",
+    "role": "internal_test",
+    "reference": "joint",
+    "scans": 113,
+    "interaction_mm": {
+      "mean": -0.001654370264244006,
+      "ci95": [
+        -0.00245036506458753,
+        -0.0006137063063618725
+      ],
+      "n": 5,
+      "negative": 4,
+      "positive": 1
+    }
+  },
+  {
+    "backbone": "dcl_net",
+    "role": "internal_test",
+    "reference": "mixed",
+    "scans": 113,
+    "interaction_mm": {
+      "mean": -0.0011860658101321589,
+      "ci95": [
+        -0.00210839559152251,
+        -6.697815800571433e-05
+      ],
+      "n": 5,
+      "negative": 4,
+      "positive": 1
+    }
+  },
+  {
+    "backbone": "dcl_net",
+    "role": "external_val",
+    "reference": "joint",
+    "scans": 68,
+    "interaction_mm": {
+      "mean": -0.001662424574359718,
+      "ci95": [
+        -0.0019987693815476187,
+        -0.0010200723719162052
+      ],
+      "n": 3,
+      "negative": 3,
+      "positive": 0
+    }
+  },
+  {
+    "backbone": "dcl_net",
+    "role": "external_val",
+    "reference": "mixed",
+    "scans": 68,
+    "interaction_mm": {
+      "mean": -0.0011918810222147835,
+      "ci95": [
+        -0.002306760869563202,
+        -0.0006109497799737228
+      ],
+      "n": 3,
+      "negative": 3,
+      "positive": 0
+    }
+  }
+]

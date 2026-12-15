@@ -1,0 +1,2364 @@
+{
+  "archives": {
+    "longterm": {
+      "internal_test": {
+        "path": "runs/fairbench_v1_formal/seed_0/longterm/longterm/internal_test",
+        "checkpoint": "/data/qty/trackerless-us-reconstruction/runs/fairbench_v1_formal/seed_0/longterm/longterm/training/best.pt"
+      },
+      "external_val": {
+        "path": "runs/fairbench_v1_formal/seed_0/longterm/longterm/external_val",
+        "checkpoint": "/data/qty/trackerless-us-reconstruction/runs/fairbench_v1_formal/seed_0/longterm/longterm/training/best.pt"
+      }
+    },
+    "two_frame_cnn": {
+      "internal_test": {
+        "path": "runs/fairbench_v1_formal/seed_0/two_frame_cnn/two_frame_cnn/internal_test",
+        "checkpoint": "/data/qty/trackerless-us-reconstruction/runs/fairbench_v1_formal/seed_0/two_frame_cnn/two_frame_cnn/training/best.pt"
+      },
+      "external_val": {
+        "path": "runs/fairbench_v1_formal/seed_0/two_frame_cnn/two_frame_cnn/external_val",
+        "checkpoint": "/data/qty/trackerless-us-reconstruction/runs/fairbench_v1_formal/seed_0/two_frame_cnn/two_frame_cnn/training/best.pt"
+      }
+    },
+    "recon": {
+      "internal_test": {
+        "path": "runs/fairbench_v1_formal/seed_0/recon/recon/internal_test",
+        "checkpoint": "/data/qty/trackerless-us-reconstruction/runs/fairbench_v1_formal/seed_0/recon/recon/discriminator/best.pt"
+      },
+      "external_val": {
+        "path": "runs/fairbench_v1_formal/seed_0/recon/recon/external_val",
+        "checkpoint": "/data/qty/trackerless-us-reconstruction/runs/fairbench_v1_formal/seed_0/recon/recon/discriminator/best.pt"
+      }
+    },
+    "dcl_net": {
+      "internal_test": {
+        "path": "runs/fairbench_v1_dc2_dcl/seed_0/dcl_net/dcl_net/internal_test",
+        "checkpoint": "/data/qty/trackerless-us-reconstruction/runs/fairbench_v1_dc2_dcl/seed_0/dcl_net/dcl_net/training/best.pt"
+      },
+      "external_val": {
+        "path": "runs/fairbench_v1_dc2_dcl/seed_0/dcl_net/dcl_net/external_val",
+        "checkpoint": "/data/qty/trackerless-us-reconstruction/runs/fairbench_v1_dc2_dcl/seed_0/dcl_net/dcl_net/training/best.pt"
+      }
+    },
+    "dc2_net": {
+      "internal_test": {
+        "path": "runs/fairbench_v1_dc2_dcl/seed_0/dc2_net/dc2_net/internal_test",
+        "checkpoint": "/data/qty/trackerless-us-reconstruction/runs/fairbench_v1_dc2_dcl/seed_0/dc2_net/dc2_net/training/best.pt"
+      },
+      "external_val": {
+        "path": "runs/fairbench_v1_dc2_dcl/seed_0/dc2_net/dc2_net/external_val",
+        "checkpoint": "/data/qty/trackerless-us-reconstruction/runs/fairbench_v1_dc2_dcl/seed_0/dc2_net/dc2_net/training/best.pt"
+      }
+    }
+  },
+  "summary": [
+    {
+      "role": "internal_test",
+      "layout": "longterm",
+      "scans": 120,
+      "subjects": 5,
+      "seeds": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "tx_mm": 0.09394167977260634,
+          "ty_mm": 0.03241599268889805,
+          "tz_mm": 0.1109530940425376,
+          "omega_x_deg": 0.04512663351317721,
+          "omega_y_deg": 0.035209019344123564,
+          "omega_z_deg": 0.043538479160577216,
+          "plane_pixel_mm": 0.11369324095902496,
+          "normal_pixel_mm": 0.1161952023096553,
+          "plane_translation_mm": 0.10504066535136933,
+          "signed_normal_mm": 0.1109530940425376,
+          "amplitude_mm": 0.09472963155371669,
+          "yaw_deg": 0.043538479160577216,
+          "tilt_deg": 0.06331129023040874,
+          "sign_fraction": 0.801094260917354,
+          "GPE": 17.057263513562443,
+          "LPE": 0.17714882525066822,
+          "end_GPE": 30.674034488060723,
+          "GLE": 15.783302731603447,
+          "LLE": 0.16113610480876986
+        }
+      ],
+      "mean": {
+        "tx_mm": 0.09394167977260634,
+        "ty_mm": 0.03241599268889805,
+        "tz_mm": 0.1109530940425376,
+        "omega_x_deg": 0.04512663351317721,
+        "omega_y_deg": 0.035209019344123564,
+        "omega_z_deg": 0.043538479160577216,
+        "plane_pixel_mm": 0.11369324095902496,
+        "normal_pixel_mm": 0.1161952023096553,
+        "plane_translation_mm": 0.10504066535136933,
+        "signed_normal_mm": 0.1109530940425376,
+        "amplitude_mm": 0.09472963155371669,
+        "yaw_deg": 0.043538479160577216,
+        "tilt_deg": 0.06331129023040874,
+        "sign_fraction": 0.801094260917354,
+        "GPE": 17.057263513562443,
+        "LPE": 0.17714882525066822,
+        "end_GPE": 30.674034488060723,
+        "GLE": 15.783302731603447,
+        "LLE": 0.16113610480876986
+      },
+      "sd": {
+        "tx_mm": 0.0,
+        "ty_mm": 0.0,
+        "tz_mm": 0.0,
+        "omega_x_deg": 0.0,
+        "omega_y_deg": 0.0,
+        "omega_z_deg": 0.0,
+        "plane_pixel_mm": 0.0,
+        "normal_pixel_mm": 0.0,
+        "plane_translation_mm": 0.0,
+        "signed_normal_mm": 0.0,
+        "amplitude_mm": 0.0,
+        "yaw_deg": 0.0,
+        "tilt_deg": 0.0,
+        "sign_fraction": 0.0,
+        "GPE": 0.0,
+        "LPE": 0.0,
+        "end_GPE": 0.0,
+        "GLE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "role": "internal_test",
+      "layout": "two_frame_cnn",
+      "scans": 120,
+      "subjects": 5,
+      "seeds": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "tx_mm": 0.10269163947074446,
+          "ty_mm": 0.031990862156262366,
+          "tz_mm": 0.16308179509299034,
+          "omega_x_deg": 0.03786056231840311,
+          "omega_y_deg": 0.028868539512405745,
+          "omega_z_deg": 0.04116696334867973,
+          "plane_pixel_mm": 0.1213567653419554,
+          "normal_pixel_mm": 0.16604642868221048,
+          "plane_translation_mm": 0.1129256928767374,
+          "signed_normal_mm": 0.16308179509299034,
+          "amplitude_mm": 0.13317577788119522,
+          "yaw_deg": 0.041166963348679725,
+          "tilt_deg": 0.052705067688807526,
+          "sign_fraction": 0.7154710984621209,
+          "GPE": 33.42816314497421,
+          "LPE": 0.22360850856208975,
+          "end_GPE": 61.096000486438484,
+          "GLE": 31.585994368057694,
+          "LLE": 0.21606787321318646
+        }
+      ],
+      "mean": {
+        "tx_mm": 0.10269163947074446,
+        "ty_mm": 0.031990862156262366,
+        "tz_mm": 0.16308179509299034,
+        "omega_x_deg": 0.03786056231840311,
+        "omega_y_deg": 0.028868539512405745,
+        "omega_z_deg": 0.04116696334867973,
+        "plane_pixel_mm": 0.1213567653419554,
+        "normal_pixel_mm": 0.16604642868221048,
+        "plane_translation_mm": 0.1129256928767374,
+        "signed_normal_mm": 0.16308179509299034,
+        "amplitude_mm": 0.13317577788119522,
+        "yaw_deg": 0.041166963348679725,
+        "tilt_deg": 0.052705067688807526,
+        "sign_fraction": 0.7154710984621209,
+        "GPE": 33.42816314497421,
+        "LPE": 0.22360850856208975,
+        "end_GPE": 61.096000486438484,
+        "GLE": 31.585994368057694,
+        "LLE": 0.21606787321318646
+      },
+      "sd": {
+        "tx_mm": 0.0,
+        "ty_mm": 0.0,
+        "tz_mm": 0.0,
+        "omega_x_deg": 0.0,
+        "omega_y_deg": 0.0,
+        "omega_z_deg": 0.0,
+        "plane_pixel_mm": 0.0,
+        "normal_pixel_mm": 0.0,
+        "plane_translation_mm": 0.0,
+        "signed_normal_mm": 0.0,
+        "amplitude_mm": 0.0,
+        "yaw_deg": 0.0,
+        "tilt_deg": 0.0,
+        "sign_fraction": 0.0,
+        "GPE": 0.0,
+        "LPE": 0.0,
+        "end_GPE": 0.0,
+        "GLE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "role": "internal_test",
+      "layout": "recon",
+      "scans": 120,
+      "subjects": 5,
+      "seeds": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "tx_mm": 0.07234382572277465,
+          "ty_mm": 0.02708377013861189,
+          "tz_mm": 0.11991193736443802,
+          "omega_x_deg": 0.03718297591375362,
+          "omega_y_deg": 0.02797267525574864,
+          "omega_z_deg": 0.03349343324914302,
+          "plane_pixel_mm": 0.08978554022715961,
+          "normal_pixel_mm": 0.12312302318145323,
+          "plane_translation_mm": 0.08240069289197643,
+          "signed_normal_mm": 0.119911937364438,
+          "amplitude_mm": 0.09799835904212208,
+          "yaw_deg": 0.03349343324914302,
+          "tilt_deg": 0.051422340649312524,
+          "sign_fraction": 0.7826667322066394,
+          "GPE": 19.888945373948555,
+          "LPE": 0.16523745487935262,
+          "end_GPE": 33.55159977096567,
+          "GLE": 18.597472040250068,
+          "LLE": 0.1536910670352082
+        }
+      ],
+      "mean": {
+        "tx_mm": 0.07234382572277465,
+        "ty_mm": 0.02708377013861189,
+        "tz_mm": 0.11991193736443802,
+        "omega_x_deg": 0.03718297591375362,
+        "omega_y_deg": 0.02797267525574864,
+        "omega_z_deg": 0.03349343324914302,
+        "plane_pixel_mm": 0.08978554022715961,
+        "normal_pixel_mm": 0.12312302318145323,
+        "plane_translation_mm": 0.08240069289197643,
+        "signed_normal_mm": 0.119911937364438,
+        "amplitude_mm": 0.09799835904212208,
+        "yaw_deg": 0.03349343324914302,
+        "tilt_deg": 0.051422340649312524,
+        "sign_fraction": 0.7826667322066394,
+        "GPE": 19.888945373948555,
+        "LPE": 0.16523745487935262,
+        "end_GPE": 33.55159977096567,
+        "GLE": 18.597472040250068,
+        "LLE": 0.1536910670352082
+      },
+      "sd": {
+        "tx_mm": 0.0,
+        "ty_mm": 0.0,
+        "tz_mm": 0.0,
+        "omega_x_deg": 0.0,
+        "omega_y_deg": 0.0,
+        "omega_z_deg": 0.0,
+        "plane_pixel_mm": 0.0,
+        "normal_pixel_mm": 0.0,
+        "plane_translation_mm": 0.0,
+        "signed_normal_mm": 0.0,
+        "amplitude_mm": 0.0,
+        "yaw_deg": 0.0,
+        "tilt_deg": 0.0,
+        "sign_fraction": 0.0,
+        "GPE": 0.0,
+        "LPE": 0.0,
+        "end_GPE": 0.0,
+        "GLE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "role": "internal_test",
+      "layout": "dcl_net",
+      "scans": 120,
+      "subjects": 5,
+      "seeds": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "tx_mm": 0.06055094618801773,
+          "ty_mm": 0.02228171693626437,
+          "tz_mm": 0.0866488726380042,
+          "omega_x_deg": 0.03801396336480425,
+          "omega_y_deg": 0.027806885508403288,
+          "omega_z_deg": 0.03220582855190184,
+          "plane_pixel_mm": 0.07575187074502131,
+          "normal_pixel_mm": 0.09100405538148358,
+          "plane_translation_mm": 0.06855939729352244,
+          "signed_normal_mm": 0.0866488726380042,
+          "amplitude_mm": 0.07191001449808115,
+          "yaw_deg": 0.032205828551901856,
+          "tilt_deg": 0.05197211779416082,
+          "sign_fraction": 0.8242895266183535,
+          "GPE": 11.262339882543893,
+          "LPE": 0.12960912012066936,
+          "end_GPE": 20.147747948178623,
+          "GLE": 10.499402491397044,
+          "LLE": 0.11453124217059484
+        }
+      ],
+      "mean": {
+        "tx_mm": 0.06055094618801773,
+        "ty_mm": 0.02228171693626437,
+        "tz_mm": 0.0866488726380042,
+        "omega_x_deg": 0.03801396336480425,
+        "omega_y_deg": 0.027806885508403288,
+        "omega_z_deg": 0.03220582855190184,
+        "plane_pixel_mm": 0.07575187074502131,
+        "normal_pixel_mm": 0.09100405538148358,
+        "plane_translation_mm": 0.06855939729352244,
+        "signed_normal_mm": 0.0866488726380042,
+        "amplitude_mm": 0.07191001449808115,
+        "yaw_deg": 0.032205828551901856,
+        "tilt_deg": 0.05197211779416082,
+        "sign_fraction": 0.8242895266183535,
+        "GPE": 11.262339882543893,
+        "LPE": 0.12960912012066936,
+        "end_GPE": 20.147747948178623,
+        "GLE": 10.499402491397044,
+        "LLE": 0.11453124217059484
+      },
+      "sd": {
+        "tx_mm": 0.0,
+        "ty_mm": 0.0,
+        "tz_mm": 0.0,
+        "omega_x_deg": 0.0,
+        "omega_y_deg": 0.0,
+        "omega_z_deg": 0.0,
+        "plane_pixel_mm": 0.0,
+        "normal_pixel_mm": 0.0,
+        "plane_translation_mm": 0.0,
+        "signed_normal_mm": 0.0,
+        "amplitude_mm": 0.0,
+        "yaw_deg": 0.0,
+        "tilt_deg": 0.0,
+        "sign_fraction": 0.0,
+        "GPE": 0.0,
+        "LPE": 0.0,
+        "end_GPE": 0.0,
+        "GLE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "role": "internal_test",
+      "layout": "dc2_net",
+      "scans": 120,
+      "subjects": 5,
+      "seeds": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "tx_mm": 0.0710593275883556,
+          "ty_mm": 0.03466416940968407,
+          "tz_mm": 0.099946975929769,
+          "omega_x_deg": 0.04779743308549279,
+          "omega_y_deg": 0.039953033333496875,
+          "omega_z_deg": 0.04056238311032645,
+          "plane_pixel_mm": 0.09421060660144362,
+          "normal_pixel_mm": 0.10699284646861557,
+          "plane_translation_mm": 0.08541267319765086,
+          "signed_normal_mm": 0.099946975929769,
+          "amplitude_mm": 0.08519754844492675,
+          "yaw_deg": 0.04056238311032645,
+          "tilt_deg": 0.06892626728802478,
+          "sign_fraction": 0.8029588857177254,
+          "GPE": 20.87138904195431,
+          "LPE": 0.15553875957325905,
+          "end_GPE": 40.817259910270316,
+          "GLE": 18.34271540427594,
+          "LLE": 0.1398183327012891
+        }
+      ],
+      "mean": {
+        "tx_mm": 0.0710593275883556,
+        "ty_mm": 0.03466416940968407,
+        "tz_mm": 0.099946975929769,
+        "omega_x_deg": 0.04779743308549279,
+        "omega_y_deg": 0.039953033333496875,
+        "omega_z_deg": 0.04056238311032645,
+        "plane_pixel_mm": 0.09421060660144362,
+        "normal_pixel_mm": 0.10699284646861557,
+        "plane_translation_mm": 0.08541267319765086,
+        "signed_normal_mm": 0.099946975929769,
+        "amplitude_mm": 0.08519754844492675,
+        "yaw_deg": 0.04056238311032645,
+        "tilt_deg": 0.06892626728802478,
+        "sign_fraction": 0.8029588857177254,
+        "GPE": 20.87138904195431,
+        "LPE": 0.15553875957325905,
+        "end_GPE": 40.817259910270316,
+        "GLE": 18.34271540427594,
+        "LLE": 0.1398183327012891
+      },
+      "sd": {
+        "tx_mm": 0.0,
+        "ty_mm": 0.0,
+        "tz_mm": 0.0,
+        "omega_x_deg": 0.0,
+        "omega_y_deg": 0.0,
+        "omega_z_deg": 0.0,
+        "plane_pixel_mm": 0.0,
+        "normal_pixel_mm": 0.0,
+        "plane_translation_mm": 0.0,
+        "signed_normal_mm": 0.0,
+        "amplitude_mm": 0.0,
+        "yaw_deg": 0.0,
+        "tilt_deg": 0.0,
+        "sign_fraction": 0.0,
+        "GPE": 0.0,
+        "LPE": 0.0,
+        "end_GPE": 0.0,
+        "GLE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "role": "external_val",
+      "layout": "longterm",
+      "scans": 72,
+      "subjects": 3,
+      "seeds": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "tx_mm": 0.09190390842682436,
+          "ty_mm": 0.03237010192658077,
+          "tz_mm": 0.10830189967626828,
+          "omega_x_deg": 0.04164140210444182,
+          "omega_y_deg": 0.03498909494726864,
+          "omega_z_deg": 0.040969127994972154,
+          "plane_pixel_mm": 0.1107208505934241,
+          "normal_pixel_mm": 0.11309372727853687,
+          "plane_translation_mm": 0.10304083409224946,
+          "signed_normal_mm": 0.1083018996762683,
+          "amplitude_mm": 0.09384218124483144,
+          "yaw_deg": 0.04096912799497216,
+          "tilt_deg": 0.060100184939259366,
+          "sign_fraction": 0.8165822249268728,
+          "GPE": 16.74835473920136,
+          "LPE": 0.17236532418970446,
+          "end_GPE": 31.049002240953932,
+          "GLE": 16.268424964744018,
+          "LLE": 0.15757121467262283
+        }
+      ],
+      "mean": {
+        "tx_mm": 0.09190390842682436,
+        "ty_mm": 0.03237010192658077,
+        "tz_mm": 0.10830189967626828,
+        "omega_x_deg": 0.04164140210444182,
+        "omega_y_deg": 0.03498909494726864,
+        "omega_z_deg": 0.040969127994972154,
+        "plane_pixel_mm": 0.1107208505934241,
+        "normal_pixel_mm": 0.11309372727853687,
+        "plane_translation_mm": 0.10304083409224946,
+        "signed_normal_mm": 0.1083018996762683,
+        "amplitude_mm": 0.09384218124483144,
+        "yaw_deg": 0.04096912799497216,
+        "tilt_deg": 0.060100184939259366,
+        "sign_fraction": 0.8165822249268728,
+        "GPE": 16.74835473920136,
+        "LPE": 0.17236532418970446,
+        "end_GPE": 31.049002240953932,
+        "GLE": 16.268424964744018,
+        "LLE": 0.15757121467262283
+      },
+      "sd": {
+        "tx_mm": 0.0,
+        "ty_mm": 0.0,
+        "tz_mm": 0.0,
+        "omega_x_deg": 0.0,
+        "omega_y_deg": 0.0,
+        "omega_z_deg": 0.0,
+        "plane_pixel_mm": 0.0,
+        "normal_pixel_mm": 0.0,
+        "plane_translation_mm": 0.0,
+        "signed_normal_mm": 0.0,
+        "amplitude_mm": 0.0,
+        "yaw_deg": 0.0,
+        "tilt_deg": 0.0,
+        "sign_fraction": 0.0,
+        "GPE": 0.0,
+        "LPE": 0.0,
+        "end_GPE": 0.0,
+        "GLE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "role": "external_val",
+      "layout": "two_frame_cnn",
+      "scans": 72,
+      "subjects": 3,
+      "seeds": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "tx_mm": 0.0983383787753884,
+          "ty_mm": 0.030652346424158546,
+          "tz_mm": 0.15252220115532025,
+          "omega_x_deg": 0.03380820432062803,
+          "omega_y_deg": 0.026639033204310048,
+          "omega_z_deg": 0.03538150551127047,
+          "plane_pixel_mm": 0.11483229539991546,
+          "normal_pixel_mm": 0.15491888696325448,
+          "plane_translation_mm": 0.10834263176922049,
+          "signed_normal_mm": 0.15252220115532023,
+          "amplitude_mm": 0.12805852242692733,
+          "yaw_deg": 0.035381505511270464,
+          "tilt_deg": 0.04760952085498858,
+          "sign_fraction": 0.7368142619073185,
+          "GPE": 32.576254355029064,
+          "LPE": 0.2100213333217346,
+          "end_GPE": 57.91622522982498,
+          "GLE": 32.45829638421372,
+          "LLE": 0.2066013233933953
+        }
+      ],
+      "mean": {
+        "tx_mm": 0.0983383787753884,
+        "ty_mm": 0.030652346424158546,
+        "tz_mm": 0.15252220115532025,
+        "omega_x_deg": 0.03380820432062803,
+        "omega_y_deg": 0.026639033204310048,
+        "omega_z_deg": 0.03538150551127047,
+        "plane_pixel_mm": 0.11483229539991546,
+        "normal_pixel_mm": 0.15491888696325448,
+        "plane_translation_mm": 0.10834263176922049,
+        "signed_normal_mm": 0.15252220115532023,
+        "amplitude_mm": 0.12805852242692733,
+        "yaw_deg": 0.035381505511270464,
+        "tilt_deg": 0.04760952085498858,
+        "sign_fraction": 0.7368142619073185,
+        "GPE": 32.576254355029064,
+        "LPE": 0.2100213333217346,
+        "end_GPE": 57.91622522982498,
+        "GLE": 32.45829638421372,
+        "LLE": 0.2066013233933953
+      },
+      "sd": {
+        "tx_mm": 0.0,
+        "ty_mm": 0.0,
+        "tz_mm": 0.0,
+        "omega_x_deg": 0.0,
+        "omega_y_deg": 0.0,
+        "omega_z_deg": 0.0,
+        "plane_pixel_mm": 0.0,
+        "normal_pixel_mm": 0.0,
+        "plane_translation_mm": 0.0,
+        "signed_normal_mm": 0.0,
+        "amplitude_mm": 0.0,
+        "yaw_deg": 0.0,
+        "tilt_deg": 0.0,
+        "sign_fraction": 0.0,
+        "GPE": 0.0,
+        "LPE": 0.0,
+        "end_GPE": 0.0,
+        "GLE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "role": "external_val",
+      "layout": "recon",
+      "scans": 72,
+      "subjects": 3,
+      "seeds": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "tx_mm": 0.06976088372888259,
+          "ty_mm": 0.02739161430548394,
+          "tz_mm": 0.12104542779332116,
+          "omega_x_deg": 0.033558164004455944,
+          "omega_y_deg": 0.02634275769282014,
+          "omega_z_deg": 0.029712017634474952,
+          "plane_pixel_mm": 0.0858174317072949,
+          "normal_pixel_mm": 0.12378013810299136,
+          "plane_translation_mm": 0.07995502010223751,
+          "signed_normal_mm": 0.12104542779332116,
+          "amplitude_mm": 0.09665118861171883,
+          "yaw_deg": 0.029712017634474952,
+          "tilt_deg": 0.04712461201638137,
+          "sign_fraction": 0.7804007785097424,
+          "GPE": 20.191117087367225,
+          "LPE": 0.16302042641444608,
+          "end_GPE": 34.55827130896158,
+          "GLE": 19.10638590960322,
+          "LLE": 0.15691321761974691
+        }
+      ],
+      "mean": {
+        "tx_mm": 0.06976088372888259,
+        "ty_mm": 0.02739161430548394,
+        "tz_mm": 0.12104542779332116,
+        "omega_x_deg": 0.033558164004455944,
+        "omega_y_deg": 0.02634275769282014,
+        "omega_z_deg": 0.029712017634474952,
+        "plane_pixel_mm": 0.0858174317072949,
+        "normal_pixel_mm": 0.12378013810299136,
+        "plane_translation_mm": 0.07995502010223751,
+        "signed_normal_mm": 0.12104542779332116,
+        "amplitude_mm": 0.09665118861171883,
+        "yaw_deg": 0.029712017634474952,
+        "tilt_deg": 0.04712461201638137,
+        "sign_fraction": 0.7804007785097424,
+        "GPE": 20.191117087367225,
+        "LPE": 0.16302042641444608,
+        "end_GPE": 34.55827130896158,
+        "GLE": 19.10638590960322,
+        "LLE": 0.15691321761974691
+      },
+      "sd": {
+        "tx_mm": 0.0,
+        "ty_mm": 0.0,
+        "tz_mm": 0.0,
+        "omega_x_deg": 0.0,
+        "omega_y_deg": 0.0,
+        "omega_z_deg": 0.0,
+        "plane_pixel_mm": 0.0,
+        "normal_pixel_mm": 0.0,
+        "plane_translation_mm": 0.0,
+        "signed_normal_mm": 0.0,
+        "amplitude_mm": 0.0,
+        "yaw_deg": 0.0,
+        "tilt_deg": 0.0,
+        "sign_fraction": 0.0,
+        "GPE": 0.0,
+        "LPE": 0.0,
+        "end_GPE": 0.0,
+        "GLE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "role": "external_val",
+      "layout": "dcl_net",
+      "scans": 72,
+      "subjects": 3,
+      "seeds": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "tx_mm": 0.058067146683201835,
+          "ty_mm": 0.021879646541008865,
+          "tz_mm": 0.08360230004069938,
+          "omega_x_deg": 0.035620779364822094,
+          "omega_y_deg": 0.025952040233170375,
+          "omega_z_deg": 0.030022053956485915,
+          "plane_pixel_mm": 0.07253447664284225,
+          "normal_pixel_mm": 0.08743384261023153,
+          "plane_translation_mm": 0.066072055296104,
+          "signed_normal_mm": 0.08360230004069939,
+          "amplitude_mm": 0.07023162553671036,
+          "yaw_deg": 0.030022053956485915,
+          "tilt_deg": 0.04854950407203572,
+          "sign_fraction": 0.843222112530142,
+          "GPE": 11.265512571058077,
+          "LPE": 0.12436445589394671,
+          "end_GPE": 19.733611226653125,
+          "GLE": 10.8522931032444,
+          "LLE": 0.11111728277269556
+        }
+      ],
+      "mean": {
+        "tx_mm": 0.058067146683201835,
+        "ty_mm": 0.021879646541008865,
+        "tz_mm": 0.08360230004069938,
+        "omega_x_deg": 0.035620779364822094,
+        "omega_y_deg": 0.025952040233170375,
+        "omega_z_deg": 0.030022053956485915,
+        "plane_pixel_mm": 0.07253447664284225,
+        "normal_pixel_mm": 0.08743384261023153,
+        "plane_translation_mm": 0.066072055296104,
+        "signed_normal_mm": 0.08360230004069939,
+        "amplitude_mm": 0.07023162553671036,
+        "yaw_deg": 0.030022053956485915,
+        "tilt_deg": 0.04854950407203572,
+        "sign_fraction": 0.843222112530142,
+        "GPE": 11.265512571058077,
+        "LPE": 0.12436445589394671,
+        "end_GPE": 19.733611226653125,
+        "GLE": 10.8522931032444,
+        "LLE": 0.11111728277269556
+      },
+      "sd": {
+        "tx_mm": 0.0,
+        "ty_mm": 0.0,
+        "tz_mm": 0.0,
+        "omega_x_deg": 0.0,
+        "omega_y_deg": 0.0,
+        "omega_z_deg": 0.0,
+        "plane_pixel_mm": 0.0,
+        "normal_pixel_mm": 0.0,
+        "plane_translation_mm": 0.0,
+        "signed_normal_mm": 0.0,
+        "amplitude_mm": 0.0,
+        "yaw_deg": 0.0,
+        "tilt_deg": 0.0,
+        "sign_fraction": 0.0,
+        "GPE": 0.0,
+        "LPE": 0.0,
+        "end_GPE": 0.0,
+        "GLE": 0.0,
+        "LLE": 0.0
+      }
+    },
+    {
+      "role": "external_val",
+      "layout": "dc2_net",
+      "scans": 72,
+      "subjects": 3,
+      "seeds": 1,
+      "per_seed": [
+        {
+          "seed": 0,
+          "tx_mm": 0.06734607889361491,
+          "ty_mm": 0.0349114159798304,
+          "tz_mm": 0.09479658991884128,
+          "omega_x_deg": 0.044040236296629905,
+          "omega_y_deg": 0.038769712626676806,
+          "omega_z_deg": 0.03857090237157547,
+          "plane_pixel_mm": 0.09044621270187997,
+          "normal_pixel_mm": 0.1012679799753549,
+          "plane_translation_mm": 0.08229541253739184,
+          "signed_normal_mm": 0.09479658991884128,
+          "amplitude_mm": 0.08374266471891406,
+          "yaw_deg": 0.03857090237157547,
+          "tilt_deg": 0.0649921579356054,
+          "sign_fraction": 0.8297360328334213,
+          "GPE": 20.02634099971756,
+          "LPE": 0.1479398357859964,
+          "end_GPE": 39.42855184222568,
+          "GLE": 18.323817148967446,
+          "LLE": 0.1322328962501621
+        }
+      ],
+      "mean": {
+        "tx_mm": 0.06734607889361491,
+        "ty_mm": 0.0349114159798304,
+        "tz_mm": 0.09479658991884128,
+        "omega_x_deg": 0.044040236296629905,
+        "omega_y_deg": 0.038769712626676806,
+        "omega_z_deg": 0.03857090237157547,
+        "plane_pixel_mm": 0.09044621270187997,
+        "normal_pixel_mm": 0.1012679799753549,
+        "plane_translation_mm": 0.08229541253739184,
+        "signed_normal_mm": 0.09479658991884128,
+        "amplitude_mm": 0.08374266471891406,
+        "yaw_deg": 0.03857090237157547,
+        "tilt_deg": 0.0649921579356054,
+        "sign_fraction": 0.8297360328334213,
+        "GPE": 20.02634099971756,
+        "LPE": 0.1479398357859964,
+        "end_GPE": 39.42855184222568,
+        "GLE": 18.323817148967446,
+        "LLE": 0.1322328962501621
+      },
+      "sd": {
+        "tx_mm": 0.0,
+        "ty_mm": 0.0,
+        "tz_mm": 0.0,
+        "omega_x_deg": 0.0,
+        "omega_y_deg": 0.0,
+        "omega_z_deg": 0.0,
+        "plane_pixel_mm": 0.0,
+        "normal_pixel_mm": 0.0,
+        "plane_translation_mm": 0.0,
+        "signed_normal_mm": 0.0,
+        "amplitude_mm": 0.0,
+        "yaw_deg": 0.0,
+        "tilt_deg": 0.0,
+        "sign_fraction": 0.0,
+        "GPE": 0.0,
+        "LPE": 0.0,
+        "end_GPE": 0.0,
+        "GLE": 0.0,
+        "LLE": 0.0
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "role": "external_val",
+      "method": "two_frame_cnn",
+      "reference": "longterm",
+      "paired": {
+        "tx_mm": {
+          "mean": 0.006434470348564032,
+          "ci95": [
+            -0.0007403262818204276,
+            0.01282149640946105
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2
+        },
+        "ty_mm": {
+          "mean": -0.0017177555024222313,
+          "ci95": [
+            -0.006870446721848132,
+            0.0032159544464379665
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1
+        },
+        "tz_mm": {
+          "mean": 0.044220301479051954,
+          "ci95": [
+            0.03984365019160975,
+            0.05134985100377448
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "omega_x_deg": {
+          "mean": -0.00783319778381379,
+          "ci95": [
+            -0.011683164143930419,
+            -0.0050320618684430996
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "omega_y_deg": {
+          "mean": -0.008350061742958588,
+          "ci95": [
+            -0.012117398656421493,
+            -0.005930370136115155
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "omega_z_deg": {
+          "mean": -0.005587622483701688,
+          "ci95": [
+            -0.009189106078702394,
+            -0.00351040389501283
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "plane_pixel_mm": {
+          "mean": 0.004111444806491361,
+          "ci95": [
+            -0.005321938058510084,
+            0.012437612609894344
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2
+        },
+        "normal_pixel_mm": {
+          "mean": 0.04182515968471764,
+          "ci95": [
+            0.037598764726326867,
+            0.04938703682390209
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "plane_translation_mm": {
+          "mean": 0.005301797676971022,
+          "ci95": [
+            -0.0037468381301165865,
+            0.013673168611442077
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2
+        },
+        "signed_normal_mm": {
+          "mean": 0.04422030147905193,
+          "ci95": [
+            0.03984365019160968,
+            0.05134985100377451
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "amplitude_mm": {
+          "mean": 0.03421634118209587,
+          "ci95": [
+            0.02673373126636272,
+            0.044974296503896706
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "yaw_deg": {
+          "mean": -0.00558762248370169,
+          "ci95": [
+            -0.009189106078702387,
+            -0.003510403895012837
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "tilt_deg": {
+          "mean": -0.012490664084270783,
+          "ci95": [
+            -0.01852407196570826,
+            -0.008240452081521764
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "sign_fraction": {
+          "mean": -0.0797679630195544,
+          "ci95": [
+            -0.0879371848785393,
+            -0.07172542269826687
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "GPE": {
+          "mean": 15.827899615827699,
+          "ci95": [
+            13.347403739959,
+            18.451727246011504
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "LPE": {
+          "mean": 0.03765600913203018,
+          "ci95": [
+            0.028007360812069643,
+            0.0498728271968194
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "end_GPE": {
+          "mean": 26.86722298887106,
+          "ci95": [
+            22.268372174214345,
+            29.835130218582027
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "GLE": {
+          "mean": 16.1898714194697,
+          "ci95": [
+            12.873983858453885,
+            20.2450216692093
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "LLE": {
+          "mean": 0.049030108720772486,
+          "ci95": [
+            0.04027988231359275,
+            0.0657982244095697
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "recon",
+      "reference": "longterm",
+      "paired": {
+        "tx_mm": {
+          "mean": -0.02214302469794176,
+          "ci95": [
+            -0.032472222903272896,
+            -0.015383146341321485
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "ty_mm": {
+          "mean": -0.004978487621096838,
+          "ci95": [
+            -0.010218583541477994,
+            -0.0010270451577149217
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "tz_mm": {
+          "mean": 0.012743528117052871,
+          "ci95": [
+            0.003934406363511653,
+            0.017506230904639056
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "omega_x_deg": {
+          "mean": -0.00808323809998588,
+          "ci95": [
+            -0.011515173022858968,
+            -0.00577124964104421
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "omega_y_deg": {
+          "mean": -0.0086463372544485,
+          "ci95": [
+            -0.013029085877623726,
+            -0.006166049065690973
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "omega_z_deg": {
+          "mean": -0.011257110360497204,
+          "ci95": [
+            -0.013986629258250859,
+            -0.008522829681408498
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "plane_pixel_mm": {
+          "mean": -0.024903418886129198,
+          "ci95": [
+            -0.03701945238582016,
+            -0.016188898754953746
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "normal_pixel_mm": {
+          "mean": 0.010686410824454526,
+          "ci95": [
+            0.0013807105501724287,
+            0.015637328702535744
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "plane_translation_mm": {
+          "mean": -0.023085813990011948,
+          "ci95": [
+            -0.03510112876391645,
+            -0.014821996379011451
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "signed_normal_mm": {
+          "mean": 0.012743528117052863,
+          "ci95": [
+            0.003934406363511625,
+            0.017506230904639042
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "amplitude_mm": {
+          "mean": 0.002809007366887393,
+          "ci95": [
+            -0.002581881047540077,
+            0.009401147573214419
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2
+        },
+        "yaw_deg": {
+          "mean": -0.011257110360497204,
+          "ci95": [
+            -0.013986629258250859,
+            -0.008522829681408505
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "tilt_deg": {
+          "mean": -0.012975572922878001,
+          "ci95": [
+            -0.019071674487794295,
+            -0.009113055096462985
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "sign_fraction": {
+          "mean": -0.036181446417130426,
+          "ci95": [
+            -0.055662498519405634,
+            -0.02604149850760351
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "GPE": {
+          "mean": 3.4427623481658647,
+          "ci95": [
+            2.610935080771206,
+            4.163788447889585
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "LPE": {
+          "mean": -0.009344897775258367,
+          "ci95": [
+            -0.025318355309045942,
+            0.0004088798796614834
+          ],
+          "n": 3,
+          "negative": 2,
+          "positive": 1
+        },
+        "end_GPE": {
+          "mean": 3.509269068007645,
+          "ci95": [
+            1.0028239166921153,
+            4.918516032993892
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "GLE": {
+          "mean": 2.837960944859203,
+          "ci95": [
+            1.9534675857598955,
+            3.5201808617260735
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "LLE": {
+          "mean": -0.0006579970528759008,
+          "ci95": [
+            -0.016986286972402065,
+            0.010241932828753575
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "dcl_net",
+      "reference": "longterm",
+      "paired": {
+        "tx_mm": {
+          "mean": -0.033836761743622525,
+          "ci95": [
+            -0.04413372078676706,
+            -0.026425409971980424
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "ty_mm": {
+          "mean": -0.010490455385571909,
+          "ci95": [
+            -0.014915253311113935,
+            -0.007639168993624355
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "tz_mm": {
+          "mean": -0.024699599635568906,
+          "ci95": [
+            -0.03218018360652197,
+            -0.018575226841448328
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "omega_x_deg": {
+          "mean": -0.00602062273961972,
+          "ci95": [
+            -0.0089796362007563,
+            -0.002367445613257302
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "omega_y_deg": {
+          "mean": -0.009037054714098264,
+          "ci95": [
+            -0.012015203939070787,
+            -0.007499754379148814
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "omega_z_deg": {
+          "mean": -0.010947074038486245,
+          "ci95": [
+            -0.01338605809494884,
+            -0.008930416873143363
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "plane_pixel_mm": {
+          "mean": -0.03818637395058183,
+          "ci95": [
+            -0.0500246642860038,
+            -0.029718586548185807
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "normal_pixel_mm": {
+          "mean": -0.02565988466830531,
+          "ci95": [
+            -0.03347753950232503,
+            -0.019759613518687394
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "plane_translation_mm": {
+          "mean": -0.036968778796145456,
+          "ci95": [
+            -0.04863408446056172,
+            -0.028820011153016828
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "signed_normal_mm": {
+          "mean": -0.024699599635568916,
+          "ci95": [
+            -0.032180183606522014,
+            -0.018575226841448314
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "amplitude_mm": {
+          "mean": -0.023610555708121077,
+          "ci95": [
+            -0.029565310391792332,
+            -0.018043447539816487
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "yaw_deg": {
+          "mean": -0.010947074038486248,
+          "ci95": [
+            -0.013386058094948838,
+            -0.00893041687314337
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "tilt_deg": {
+          "mean": -0.011550680867223646,
+          "ci95": [
+            -0.016220635489369133,
+            -0.007231727740341691
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "sign_fraction": {
+          "mean": 0.026639887603269036,
+          "ci95": [
+            0.018109688203754692,
+            0.03814837611727828
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "GPE": {
+          "mean": -5.482842168143283,
+          "ci95": [
+            -6.383115358205647,
+            -4.048507007361405
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "LPE": {
+          "mean": -0.04800086829575775,
+          "ci95": [
+            -0.06233622215844986,
+            -0.04048939434550344
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "end_GPE": {
+          "mean": -11.31539101430081,
+          "ci95": [
+            -15.483844546549202,
+            -7.81036707239662
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "GLE": {
+          "mean": -5.416131861499619,
+          "ci95": [
+            -7.071505424303868,
+            -3.817338973755078
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "LLE": {
+          "mean": -0.04645393189992725,
+          "ci95": [
+            -0.06193558462871337,
+            -0.032528098692393675
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        }
+      }
+    },
+    {
+      "role": "external_val",
+      "method": "dc2_net",
+      "reference": "longterm",
+      "paired": {
+        "tx_mm": {
+          "mean": -0.024557829533209452,
+          "ci95": [
+            -0.03431947505421987,
+            -0.01699047655856982
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "ty_mm": {
+          "mean": 0.002541314053249623,
+          "ci95": [
+            -0.003477658655451084,
+            0.0056674346407178215
+          ],
+          "n": 3,
+          "negative": 1,
+          "positive": 2
+        },
+        "tz_mm": {
+          "mean": -0.013505309757427008,
+          "ci95": [
+            -0.019795914069033055,
+            -0.009839220222388131
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "omega_x_deg": {
+          "mean": 0.0023988341921880756,
+          "ci95": [
+            0.0013285412833115087,
+            0.004148843045178888
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "omega_y_deg": {
+          "mean": 0.0037806176794081665,
+          "ci95": [
+            0.0003671266540203333,
+            0.005828178703091921
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "omega_z_deg": {
+          "mean": -0.0023982256233966944,
+          "ci95": [
+            -0.004431955320248343,
+            -0.0003284453963548137
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "plane_pixel_mm": {
+          "mean": -0.020274637891544118,
+          "ci95": [
+            -0.0323505211146822,
+            -0.011877616377208577
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "normal_pixel_mm": {
+          "mean": -0.01182574730318194,
+          "ci95": [
+            -0.01868845934190938,
+            -0.008006370397031712
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "plane_translation_mm": {
+          "mean": -0.02074542155485762,
+          "ci95": [
+            -0.032914859144088426,
+            -0.012518795489639939
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "signed_normal_mm": {
+          "mean": -0.013505309757427012,
+          "ci95": [
+            -0.01979591406903307,
+            -0.009839220222388104
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "amplitude_mm": {
+          "mean": -0.010099516525917363,
+          "ci95": [
+            -0.013746270346302658,
+            -0.007914851791504071
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "yaw_deg": {
+          "mean": -0.0023982256233966923,
+          "ci95": [
+            -0.004431955320248336,
+            -0.0003284453963548137
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "tilt_deg": {
+          "mean": 0.004891972996346028,
+          "ci95": [
+            0.0013274540064313473,
+            0.00742459374867345
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "sign_fraction": {
+          "mean": 0.013153807906548484,
+          "ci95": [
+            0.006554055723505092,
+            0.024937278508051608
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "GPE": {
+          "mean": 3.277986260516198,
+          "ci95": [
+            2.138233790444371,
+            3.95025051105395
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "LPE": {
+          "mean": -0.024425488403708034,
+          "ci95": [
+            -0.038331926211701006,
+            -0.015322365283339773
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        },
+        "end_GPE": {
+          "mean": 8.379549601271746,
+          "ci95": [
+            7.147272669312194,
+            9.78285242362286
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "GLE": {
+          "mean": 2.055392184223423,
+          "ci95": [
+            0.824794082185706,
+            3.4635105100930463
+          ],
+          "n": 3,
+          "negative": 0,
+          "positive": 3
+        },
+        "LLE": {
+          "mean": -0.025338318422460687,
+          "ci95": [
+            -0.03863627590897167,
+            -0.012394868775359252
+          ],
+          "n": 3,
+          "negative": 3,
+          "positive": 0
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "two_frame_cnn",
+      "reference": "longterm",
+      "paired": {
+        "tx_mm": {
+          "mean": 0.008749959698138136,
+          "ci95": [
+            0.003605655099795316,
+            0.013894264296480954
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "ty_mm": {
+          "mean": -0.0004251305326356862,
+          "ci95": [
+            -0.0028426051101725137,
+            0.0025985656548025925
+          ],
+          "n": 5,
+          "negative": 3,
+          "positive": 2
+        },
+        "tz_mm": {
+          "mean": 0.05212870105045275,
+          "ci95": [
+            0.05061672520185177,
+            0.0545113806796373
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "omega_x_deg": {
+          "mean": -0.00726607119477409,
+          "ci95": [
+            -0.008614321393700396,
+            -0.005987134965120213
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "omega_y_deg": {
+          "mean": -0.006340479831717821,
+          "ci95": [
+            -0.007515709536594621,
+            -0.005385427816216027
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "omega_z_deg": {
+          "mean": -0.00237151581189749,
+          "ci95": [
+            -0.003834222745323483,
+            -0.0012085902922557511
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "plane_pixel_mm": {
+          "mean": 0.007663524382930434,
+          "ci95": [
+            0.0019469452977462609,
+            0.013299166723664813
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4
+        },
+        "normal_pixel_mm": {
+          "mean": 0.04985122637255522,
+          "ci95": [
+            0.048295385429806395,
+            0.05211661314254914
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "plane_translation_mm": {
+          "mean": 0.007885027525368057,
+          "ci95": [
+            0.0021231122754979182,
+            0.013646942775238197
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4
+        },
+        "signed_normal_mm": {
+          "mean": 0.05212870105045277,
+          "ci95": [
+            0.05061672520185181,
+            0.05451138067963733
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "amplitude_mm": {
+          "mean": 0.03844614632747852,
+          "ci95": [
+            0.034560341411069916,
+            0.04219145440938294
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "yaw_deg": {
+          "mean": -0.0023715158118974913,
+          "ci95": [
+            -0.00383422274532349,
+            -0.0012085902922557457
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "tilt_deg": {
+          "mean": -0.010606222541601217,
+          "ci95": [
+            -0.012335305655910227,
+            -0.00887713942729221
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "sign_fraction": {
+          "mean": -0.08562316245523312,
+          "ci95": [
+            -0.09673561725750797,
+            -0.07033762338180502
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "GPE": {
+          "mean": 16.370899631411767,
+          "ci95": [
+            15.626103675157674,
+            17.258310747054686
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "LPE": {
+          "mean": 0.04645968331142149,
+          "ci95": [
+            0.0431278045686191,
+            0.04979156205422387
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "end_GPE": {
+          "mean": 30.42196599837776,
+          "ci95": [
+            28.7979502939529,
+            31.983338541104235
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "GLE": {
+          "mean": 15.80269163645425,
+          "ci95": [
+            14.936974962160125,
+            16.674509453089513
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "LLE": {
+          "mean": 0.054931768404416624,
+          "ci95": [
+            0.04701463750700276,
+            0.06284456116977749
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "recon",
+      "reference": "longterm",
+      "paired": {
+        "tx_mm": {
+          "mean": -0.0215978540498317,
+          "ci95": [
+            -0.02584162321067069,
+            -0.016576620624294103
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "ty_mm": {
+          "mean": -0.005332222550286166,
+          "ci95": [
+            -0.0071650184288089905,
+            -0.0037967262735807694
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "tz_mm": {
+          "mean": 0.008958843321900412,
+          "ci95": [
+            0.0050591904012689485,
+            0.013159334033489987
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "omega_x_deg": {
+          "mean": -0.007943657599423577,
+          "ci95": [
+            -0.008957094920414568,
+            -0.006930220278432583
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "omega_y_deg": {
+          "mean": -0.0072363440883749285,
+          "ci95": [
+            -0.0084073103327598,
+            -0.006138297335278172
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "omega_z_deg": {
+          "mean": -0.010045045911434196,
+          "ci95": [
+            -0.01076467115278934,
+            -0.009243409912656996
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "plane_pixel_mm": {
+          "mean": -0.023907700731865343,
+          "ci95": [
+            -0.027823141100199955,
+            -0.01959393341341521
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "normal_pixel_mm": {
+          "mean": 0.006927820871797913,
+          "ci95": [
+            0.0030111990386834627,
+            0.011245749603667546
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "plane_translation_mm": {
+          "mean": -0.022639972459392903,
+          "ci95": [
+            -0.026832802255921367,
+            -0.01780826735363588
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "signed_normal_mm": {
+          "mean": 0.008958843321900407,
+          "ci95": [
+            0.005059190401268935,
+            0.013159334033489978
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "amplitude_mm": {
+          "mean": 0.0032687274884053764,
+          "ci95": [
+            0.0020373973940971736,
+            0.004500057582713579
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "yaw_deg": {
+          "mean": -0.010045045911434201,
+          "ci95": [
+            -0.010764671152789352,
+            -0.009243409912656993
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "tilt_deg": {
+          "mean": -0.011888949581096219,
+          "ci95": [
+            -0.013544853092687836,
+            -0.010353061698037451
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "sign_fraction": {
+          "mean": -0.018427528710714514,
+          "ci95": [
+            -0.038683143793585596,
+            0.0018280863721565677
+          ],
+          "n": 5,
+          "negative": 3,
+          "positive": 2
+        },
+        "GPE": {
+          "mean": 2.8316818603861096,
+          "ci95": [
+            1.5353238047639244,
+            3.924227840548572
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "LPE": {
+          "mean": -0.011911370371315627,
+          "ci95": [
+            -0.016310483887343748,
+            -0.007604666737465615
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "end_GPE": {
+          "mean": 2.877565282904956,
+          "ci95": [
+            1.5560748000387246,
+            4.510117222642196
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "GLE": {
+          "mean": 2.8141693086466204,
+          "ci95": [
+            1.1161024326038695,
+            4.297825559836816
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4
+        },
+        "LLE": {
+          "mean": -0.007445037773561658,
+          "ci95": [
+            -0.013933304604634489,
+            0.00026416889742599816
+          ],
+          "n": 5,
+          "negative": 4,
+          "positive": 1
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "dcl_net",
+      "reference": "longterm",
+      "paired": {
+        "tx_mm": {
+          "mean": -0.0333907335845886,
+          "ci95": [
+            -0.03695179792317831,
+            -0.03066279215650808
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "ty_mm": {
+          "mean": -0.010134275752633681,
+          "ci95": [
+            -0.011744266651751444,
+            -0.008617079344227665
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "tz_mm": {
+          "mean": -0.024304221404533397,
+          "ci95": [
+            -0.0279631674548942,
+            -0.021505161825294782
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "omega_x_deg": {
+          "mean": -0.007112670148372947,
+          "ci95": [
+            -0.007740537090579936,
+            -0.006687815912917517
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "omega_y_deg": {
+          "mean": -0.007402133835720273,
+          "ci95": [
+            -0.008731036686759872,
+            -0.006073230984680674
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "omega_z_deg": {
+          "mean": -0.01133265060867537,
+          "ci95": [
+            -0.012474716552764734,
+            -0.010061363451783264
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "plane_pixel_mm": {
+          "mean": -0.03794137021400366,
+          "ci95": [
+            -0.04184057976619645,
+            -0.03502545018355751
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "normal_pixel_mm": {
+          "mean": -0.025191146928171714,
+          "ci95": [
+            -0.028863161789528514,
+            -0.02235009614898731
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "plane_translation_mm": {
+          "mean": -0.036481268057846884,
+          "ci95": [
+            -0.04041455700108351,
+            -0.03346789879102181
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "signed_normal_mm": {
+          "mean": -0.024304221404533387,
+          "ci95": [
+            -0.027963167454894182,
+            -0.021505161825294775
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "amplitude_mm": {
+          "mean": -0.02281961705563553,
+          "ci95": [
+            -0.025829469438815783,
+            -0.0203960807991704
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "yaw_deg": {
+          "mean": -0.01133265060867537,
+          "ci95": [
+            -0.012474716552764744,
+            -0.010061363451783262
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "tilt_deg": {
+          "mean": -0.011339172436247925,
+          "ci95": [
+            -0.012819494154835742,
+            -0.010158416469082998
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "sign_fraction": {
+          "mean": 0.023195265700999612,
+          "ci95": [
+            0.016335834465964094,
+            0.02876066228339589
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "GPE": {
+          "mean": -5.794923631018551,
+          "ci95": [
+            -6.797090410107343,
+            -4.827931139255007
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "LPE": {
+          "mean": -0.04753970512999887,
+          "ci95": [
+            -0.05165465420528137,
+            -0.043424756054716365
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "end_GPE": {
+          "mean": -10.526286539882097,
+          "ci95": [
+            -13.19841470223017,
+            -8.25422296985237
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "GLE": {
+          "mean": -5.283900240206404,
+          "ci95": [
+            -6.249064699786305,
+            -4.318735780626502
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "LLE": {
+          "mean": -0.046604862638175024,
+          "ci95": [
+            -0.052163499966899673,
+            -0.04148286571340927
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        }
+      }
+    },
+    {
+      "role": "internal_test",
+      "method": "dc2_net",
+      "reference": "longterm",
+      "paired": {
+        "tx_mm": {
+          "mean": -0.02288235218425072,
+          "ci95": [
+            -0.02580605186489186,
+            -0.02007730785509531
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "ty_mm": {
+          "mean": 0.0022481767207860243,
+          "ci95": [
+            -0.00034753472414786324,
+            0.004093213782657168
+          ],
+          "n": 5,
+          "negative": 1,
+          "positive": 4
+        },
+        "tz_mm": {
+          "mean": -0.011006118112768599,
+          "ci95": [
+            -0.013308327853798102,
+            -0.00874439546849759
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "omega_x_deg": {
+          "mean": 0.0026707995723155935,
+          "ci95": [
+            0.0007446918730258864,
+            0.004683244476660252
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "omega_y_deg": {
+          "mean": 0.004744013989373309,
+          "ci95": [
+            0.003876222244319184,
+            0.0055818900495905235
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "omega_z_deg": {
+          "mean": -0.0029760960502507607,
+          "ci95": [
+            -0.004334545679071137,
+            -0.0013046441280075247
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "plane_pixel_mm": {
+          "mean": -0.01948263435758133,
+          "ci95": [
+            -0.02315687999110517,
+            -0.016804866857315255
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "normal_pixel_mm": {
+          "mean": -0.009202355841039747,
+          "ci95": [
+            -0.011581024113392421,
+            -0.00683680760641277
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "plane_translation_mm": {
+          "mean": -0.019627992153718462,
+          "ci95": [
+            -0.023641330729371104,
+            -0.01655742930714314
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "signed_normal_mm": {
+          "mean": -0.011006118112768592,
+          "ci95": [
+            -0.013308327853798088,
+            -0.00874439546849759
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "amplitude_mm": {
+          "mean": -0.009532083108789937,
+          "ci95": [
+            -0.012086284081849766,
+            -0.007280865207931994
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "yaw_deg": {
+          "mean": -0.002976096050250769,
+          "ci95": [
+            -0.004334545679071144,
+            -0.0013046441280075414
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "tilt_deg": {
+          "mean": 0.005614977057616032,
+          "ci95": [
+            0.003984136772678279,
+            0.007402866797414769
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "sign_fraction": {
+          "mean": 0.0018646248003713283,
+          "ci95": [
+            -0.006139403541355448,
+            0.009868653142098106
+          ],
+          "n": 5,
+          "negative": 3,
+          "positive": 2
+        },
+        "GPE": {
+          "mean": 3.8141255283918625,
+          "ci95": [
+            2.726186644171712,
+            4.902064412612014
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "LPE": {
+          "mean": -0.021610065677409175,
+          "ci95": [
+            -0.02635229525923837,
+            -0.017724153161939354
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        },
+        "end_GPE": {
+          "mean": 10.143225422209605,
+          "ci95": [
+            7.698032003653961,
+            12.693042767184801
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "GLE": {
+          "mean": 2.5594126726724884,
+          "ci95": [
+            1.341313712764731,
+            3.728424521030269
+          ],
+          "n": 5,
+          "negative": 0,
+          "positive": 5
+        },
+        "LLE": {
+          "mean": -0.021317772107480766,
+          "ci95": [
+            -0.028812378234604724,
+            -0.013650847254885945
+          ],
+          "n": 5,
+          "negative": 5,
+          "positive": 0
+        }
+      }
+    }
+  ]
+}

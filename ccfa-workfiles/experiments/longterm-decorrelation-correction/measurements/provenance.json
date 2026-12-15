@@ -1,0 +1,22 @@
+{
+  "checkpoint_sha256": "83f0917dd963da3a76fce167f5b484890aa54099c47d0d29f407bc99b3519cf9",
+  "seed": 0,
+  "train_pairs_per_scan": 80,
+  "calibration_subjects": [
+    "000",
+    "004",
+    "008",
+    "012",
+    "016",
+    "020",
+    "024",
+    "028",
+    "032",
+    "036"
+  ],
+  "cpu_replay": {
+    "scan": "040/LH_Par_C_DtP",
+    "rotation_matrix_max": 1.3109722668547263e-08,
+    "translation_max_mm": 1.124143898323382e-05
+  }
+}

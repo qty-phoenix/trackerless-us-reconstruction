@@ -19,6 +19,16 @@ The paper used 618 transrectal scans and 100 transperineal/abdominal scans, crop
 
 At inference, all overlapping five-frame windows are evaluated. A window predicts the mean motion of its four edges; every edge receives the mean prediction of all windows that cover it. Adjacent rigid transforms are then composed. Only frames and calibration enter inference; tracked poses are opened later by the scorer.
 
+### FairBench normal-motion supervision experiment
+
+The archived FairBench model underestimates displacement along the typical scan-normal direction. `fairbench_normal_supervision.json` keeps its 3D backbone, five-frame mean-motion target, native losses, and complete-scan inference. It adds a squared residual on the signed normal displacement of the calibrated image center, weighted more heavily for large target motions. The fixed weight scale `0.315185988 mm` is the 75th percentile of the absolute four-edge mean center-normal displacement on subjects 000–039. Optimization and checkpoint selection use the existing FairBench roles and update budget. Training logs include the signed normal residual on the validation cases.
+
+```bash
+python -u scripts/run_fairbench_queue.py --methods dc2_net --gpus 0 --seeds 0 1 2 \
+  --config baselines/dc2_net/configs/fairbench_normal_supervision.json \
+  --output runs/fairbench_v1_dc2_dcl --status-name dc2_net_status.json
+```
+
 ## Commands
 
 ```bash
