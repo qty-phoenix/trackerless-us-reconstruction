@@ -23,7 +23,7 @@ def train(layout,seed, *, runs=RUNS, options=None):
         raise ValueError(f'Configuration conflict in {folder}')
     path.write_text(json.dumps(cfg,indent=2)+'\n')
     history=folder/'training/history.json'
-    if history.exists() and len(json.loads(history.read_text()))==4:
+    if history.exists() and len(json.loads(history.read_text()))==cfg['epochs']:
         return
     cmd=[sys.executable,'-Bu','-m','baselines.moglo_net.train','--config',str(path),'--workers','4']
     last=folder/'training/last.pt'

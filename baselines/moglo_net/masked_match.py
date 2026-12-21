@@ -67,7 +67,8 @@ class MaskedMatchMoGLo(SpatialMoGLoNet):
             self.matcher = CorrespondenceChangeModule(
                 64, config['correspondence_agreement'],
                 offset_cnn=config.get('offset_cnn', False),
-                change_cnn=config.get('change_cnn', False))
+                change_cnn=config.get('change_cnn', False),
+                gate=config.get('evidence_gate'), pairs=config['num_samples']-1)
             self.fusion = nn.Identity()
         elif config.get('dual_softmax'):
             from .local_matching import DualSoftmaxMatcher
@@ -78,7 +79,14 @@ class MaskedMatchMoGLo(SpatialMoGLoNet):
             self.fusion = nn.Conv2d(25+64,128,1)
             nn.init.zeros_(self.fusion.weight)
             nn.init.zeros_(self.fusion.bias)
-        self.pose = nn.Linear(1024,6)
+        if config.get('geometric_pose'):
+            from .geometric_head import GeometricReadout
+            self.pose = GeometricReadout(1024, dict(config, motion_readout='parallel'))
+        else:
+            self.pose = nn.Linear(1024,6)
+        self.fusion_mode = config.get('fusion_mode')
+        if self.fusion_mode == 'learned':
+            self.fusion_gain = nn.Parameter(torch.ones(()))
         del self.local_head, self.global_head
         self.use_patch_correlation = config.get('use_patch_correlation', True)
         if not self.use_patch_correlation:
@@ -94,12 +102,29 @@ class MaskedMatchMoGLo(SpatialMoGLoNet):
         state = state.copy()
         state['pose.weight'] = torch.cat([state.pop(k+'.weight') for k in ('local_head','global_head')],1)*.5
         state['pose.bias'] = (state.pop('local_head.bias')+state.pop('global_head.bias'))*.5
+        if not isinstance(self.pose, nn.Linear):
+            self.pose.initialize_from(state.pop('pose.weight'), state.pop('pose.bias'))
+            state.update({'pose.'+k:v for k,v in self.pose.state_dict().items()})
         for prefix, module in [('fusion',self.fusion),('matcher',self.matcher)]:
             state.update({prefix+'.'+k:v for k,v in module.state_dict().items()})
         if not self.use_patch_correlation:
             for name in ('global_encoder.0.skip.weight', 'global_encoder.0.body.0.weight'):
                 state[name] = state[name][:, :self.global_encoder[0].skip.in_channels]
+        if self.fusion_mode == 'learned':
+            state['fusion_gain'] = self.fusion_gain.detach()
         self.load_state_dict(state,strict=True)
+
+    def scale_feature(self, local, feature):
+        if self.fusion_mode == 'rms':
+            # Normalize independently per frame pair. A floor keeps the zero
+            # initialization stable and bounds gradients in the first updates.
+            def rms(x):
+                return x.float().square().mean((1,2,3), keepdim=True).clamp_min(1e-16).sqrt()
+            target = 0.01 * rms(local).detach()
+            return feature * (target / rms(feature).clamp_min(1e-8)).clamp_max(10.)
+        if self.fusion_mode == 'learned':
+            return feature * self.fusion_gain
+        return feature
 
     def forward(self,frames,auxiliary=False):
         b,n = frames.shape[:2]
@@ -107,7 +132,8 @@ class MaskedMatchMoGLo(SpatialMoGLoNet):
         left,right = maps[:,:-1].flatten(0,1),maps[:,1:].flatten(0,1)
         local = self.local(torch.cat((left,right),1))
         feature,aux_loss = self.matcher(left,right,auxiliary)
-        local = local + F.interpolate(self.fusion(feature),size=local.shape[-2:],mode='bilinear',align_corners=False)
+        feature = F.interpolate(self.fusion(feature),size=local.shape[-2:],mode='bilinear',align_corners=False)
+        local = local + self.scale_feature(local, feature)
         deep = self.deep(local)
         if self.use_patch_correlation:
             corr = F.interpolate(patch_correlation(left,right),size=deep.shape[-2:],mode='bilinear',align_corners=True)

@@ -1,0 +1,26 @@
+{
+  "feature_local": {
+    "mean": 0.009999995119869709,
+    "median": 0.009999996051192284,
+    "p95": 0.01000000536441803
+  },
+  "delta_feature": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p95": 0.0
+  },
+  "delta_local": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p95": 0.0
+  },
+  "point_shift_mm": {
+    "mean": 0.0,
+    "median": 0.0,
+    "p95": 0.0
+  },
+  "checkpoint": "cbed8f34ee1d9b2a6b134bb0c17ec10005e1aa64228925a9bfc30003246cad5e",
+  "lrs": [
+    1e-05
+  ]
+}

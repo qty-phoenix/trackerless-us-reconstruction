@@ -127,11 +127,19 @@ def run_training(model, train, val, loss_fn, config, device, output, epochs,
     fused_optimizer = bool(config.get('fused_optimizer', False))
     if fused_optimizer and device.type != 'cuda':
         raise ValueError('Fused optimizer requires CUDA')
+    optimizer_params = trainable_parameters
+    if config.get('special_lr_prefix'):
+        prefix = config['special_lr_prefix']
+        special = [p for n,p in named_trainable_parameters.items() if n.startswith(prefix)]
+        base = [p for n,p in named_trainable_parameters.items() if not n.startswith(prefix)]
+        if not special or not base or config['special_lr'] <= 0:
+            raise ValueError('Invalid optimizer parameter group')
+        optimizer_params = [dict(params=base), dict(params=special, lr=config['special_lr'])]
     if optimizer_name == 'adam':
-        optimizer = torch.optim.Adam(trainable_parameters, lr=lr, weight_decay=weight_decay,
+        optimizer = torch.optim.Adam(optimizer_params, lr=lr, weight_decay=weight_decay,
                                      fused=fused_optimizer)
     elif optimizer_name == 'adamw':
-        optimizer = torch.optim.AdamW(trainable_parameters, lr=lr, weight_decay=weight_decay,
+        optimizer = torch.optim.AdamW(optimizer_params, lr=lr, weight_decay=weight_decay,
                                       fused=fused_optimizer)
     else:
         raise ValueError(f'Unsupported optimizer: {optimizer_name}')
@@ -191,6 +199,9 @@ def run_training(model, train, val, loss_fn, config, device, output, epochs,
                     'selection_val_scans', 'selection_val_windows_per_scan', 'baseline_checkpoint',
                     'selection_metric'):
             if key in old and key in config and old[key] != config[key]:
+                raise ValueError(f'Resume configuration mismatch: {key}')
+        for key in ('special_lr_prefix', 'special_lr', 'fusion_mode', 'evidence_gate'):
+            if old.get(key) != config.get(key):
                 raise ValueError(f'Resume configuration mismatch: {key}')
         model.load_state_dict(checkpoint['model'])
         optimizer.load_state_dict(checkpoint['optimizer'])

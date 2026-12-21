@@ -69,6 +69,12 @@ def objective(model, batch, scale, spatial, config, device):
             predicted_points[:, 0].index_select(-1, corners) -
             true_points[:, 0].index_select(-1, corners), dim=1).mean()
     auxiliary_metrics = {}
+    if config.get('point_supervision'):
+        from .point_supervision import displacement_losses
+        with torch.autocast(device_type=frames.device.type, enabled=False):
+            terms = displacement_losses(predictions.mean(1) * scale_motion, true_motion, config)
+            loss = loss + sum(terms.values())
+            auxiliary_metrics.update(terms)
     if aux_loss is not None:
         loss = loss + config['mask_weight'] * aux_loss
         auxiliary_metrics['masked_cosine_loss'] = aux_loss

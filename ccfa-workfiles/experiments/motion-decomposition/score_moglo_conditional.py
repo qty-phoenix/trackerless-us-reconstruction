@@ -18,16 +18,17 @@ from scoring import pixel_distances
 RESULTS = HERE/'results/moglo_conditional'
 
 
-def audit_training(folder, seed):
+def audit_training(folder, seed, epochs=4):
     manifest = DATA/'preprocessed/fairbench_v1'
     train_ids = {json.loads(line)['id'] for line in (manifest/'train.jsonl').read_text().splitlines()}
     val_ids = {json.loads(line)['id'] for line in (manifest/'val.jsonl').read_text().splitlines()}
     assert len(train_ids)==960 and len(val_ids)==120 and train_ids.isdisjoint(val_ids)
     hist = json.loads((folder/'training/history.json').read_text())
-    assert len(hist)==4 and all(row['optimizer_steps']==120 and row['train_windows']==960 for row in hist)
-    assert [r['epoch'] for r in hist if 'val_selection_distance_mm' in r]==[1,3]
+    assert len(hist)==epochs and all(row['optimizer_steps']==120 and row['train_windows']==960 for row in hist)
+    assert [r['epoch'] for r in hist if 'val_selection_distance_mm' in r]==list(range(1,epochs,2))
     scans = {}
     digest = hashlib.sha256()
+    prefix = hashlib.sha256()
     with (folder/'training/steps.jsonl').open() as f:
         for line in f:
             r = json.loads(line)
@@ -35,13 +36,17 @@ def audit_training(folder, seed):
                 continue
             k = (r['epoch'], r['split'])
             scans.setdefault(k, []).extend(r['scan_ids'])
-            digest.update(json.dumps([k,r['scan_ids'],r['frame_indices']]).encode())
+            record = json.dumps([k,r['scan_ids'],r['frame_indices']]).encode()
+            digest.update(record)
+            if k[0]<4:
+                prefix.update(record)
+    assert len(scans)==epochs+epochs//2
     for (_,split), ids in scans.items():
         expected = train_ids if split=='train' else val_ids
         assert set(ids)==expected and len(ids)==len(expected)*(1 if split=='train' else 16)
     cfg = json.loads((folder/'training/config.json').read_text())
     assert cfg['seed']==seed and cfg['lr']==1e-5
-    return dict(sample_order_sha256=digest.hexdigest(), parameters=cfg['trainable_parameters'],
+    return dict(first_four_sha256=prefix.hexdigest(),sample_order_sha256=digest.hexdigest(), parameters=cfg['trainable_parameters'],
                 selected_epoch=1+min((r for r in hist if 'val_selection_distance_mm' in r),
                                      key=lambda r:r['val_selection_distance_mm'])['epoch'],
                 best_sha256=sha256(folder/'training/best.pt'),initial_sha256=sha256(archive(seed)/'training/best.pt'))

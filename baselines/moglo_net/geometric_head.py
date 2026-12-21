@@ -18,6 +18,11 @@ class GeometricReadout(nn.Module):
         for output in (self.plane_residual, self.normal_residual):
             nn.init.zeros_(output.weight)
             nn.init.zeros_(output.bias)
+        self.refine = None
+        if config.get('refine_pose'):
+            self.refine = nn.Sequential(nn.Linear(features, 32), nn.GELU(), nn.Linear(32, features))
+            nn.init.zeros_(self.refine[-1].weight)
+            nn.init.zeros_(self.refine[-1].bias)
         self.register_buffer('scale', torch.tensor(config['motion_scale'], dtype=torch.float32))
         self.register_buffer('center', torch.tensor(config['image_center_mm'], dtype=torch.float32))
 
@@ -35,6 +40,8 @@ class GeometricReadout(nn.Module):
             layer.bias.copy_(transform @ bias)
 
     def components(self, value):
+        if self.refine is not None:
+            value = value + self.refine(value)
         plane = self.plane(value) + self.plane_residual(torch.nn.functional.gelu(self.plane_hidden(value)))
         hidden = self.normal_hidden(value)
         if self.conditional:

@@ -37,9 +37,11 @@ class DualSoftmaxMatcher(LocalMatcher):
 
 class CorrespondenceChangeModule(DualSoftmaxMatcher):
     """Encode the local displacement distribution and the aligned feature residual."""
-    def __init__(self, channels, use_agreement, offset_cnn=False, change_cnn=False):
+    def __init__(self, channels, use_agreement, offset_cnn=False, change_cnn=False, gate=None, pairs=None):
         super().__init__(channels)
         self.use_agreement = use_agreement
+        self.gate = gate
+        self.pairs = pairs
         self.correspondence = nn.Sequential(nn.Linear(25, 64), nn.GELU())
         self.change = nn.Sequential(nn.Linear(channels, 64), nn.GELU())
         self.output = nn.Linear(128, 128)
@@ -55,6 +57,39 @@ class CorrespondenceChangeModule(DualSoftmaxMatcher):
             self.change_context = nn.Sequential(
                 nn.Conv2d(channels, channels, 3, padding=1, groups=channels),
                 nn.GELU(), nn.Conv2d(channels, channels, 1))
+
+    @torch.no_grad()
+    def branch_delta(self, agreement, query, reference, shape):
+        # Scale within each pair so gates are independent of batch composition.
+        def standardize(x):
+            var, mean = torch.var_mean(x, dim=1, unbiased=False, keepdim=True)
+            return (x - mean) * torch.rsqrt(var + 1e-6)
+
+        q = query.float()
+        magnitude = (q-reference).norm(dim=-1) / (q.norm(dim=-1)+reference.norm(dim=-1)+1e-6)
+        if self.gate == 'temporal':
+            # Every contiguous group of pairs belongs to a single input window.
+            a = agreement.mean(1).reshape(-1, self.pairs)
+            r = magnitude.mean(1).reshape_as(a)
+            score = (standardize(a)-standardize(r))*0.5
+            delta = 0.5 * torch.tanh(score)
+            return (delta-delta.mean(1, keepdim=True)).reshape(-1, 1, 1)
+        confidence = standardize(agreement)
+        change = standardize(magnitude)
+        if self.gate == 'confidence':
+            score = confidence
+        elif self.gate == 'residual':
+            score = -change
+        elif self.gate in ('joint', 'shifted'):
+            score = (confidence-change)*0.5
+        else:
+            raise ValueError(self.gate)
+        delta = 0.5 * torch.tanh(score)
+        delta = delta - delta.mean(dim=1, keepdim=True)
+        if self.gate == 'shifted':
+            # Negative control: preserve the histogram, break spatial alignment.
+            delta = delta.reshape(-1,*shape).roll((shape[0]//2,shape[1]//2),(1,2)).flatten(1)
+        return delta.unsqueeze(-1)
 
     def evidence(self, left, right, query, loc):
         scores, row = self.match_scores(left, right, query, loc)
@@ -81,6 +116,10 @@ class CorrespondenceChangeModule(DualSoftmaxMatcher):
             grid = residual.transpose(1, 2).reshape(len(query), -1, *shape)
             residual = (grid + self.change_context(grid)).flatten(2).transpose(1, 2)
         change = self.change(residual)
+        if self.gate:
+            delta = self.branch_delta(agreement, query, reference, shape)
+            correspondence = correspondence * (1 + delta)
+            change = change * (1 - delta)
         feature = self.output(torch.cat((correspondence, change), dim=-1))
         return feature.transpose(1, 2).reshape(len(query), 128, *shape), None
 
