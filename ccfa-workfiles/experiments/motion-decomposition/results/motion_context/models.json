@@ -1,0 +1,41 @@
+{
+  "C2": {
+    "seed": 0,
+    "sha256": "0f0affc42ada0e360ec17bbd4a826bc4661db0d4b3109fc7257f4e39e1d2d7a6"
+  },
+  "pair": {
+    "name": "pair",
+    "step": 1400,
+    "low": 1.0,
+    "parameters": 292710,
+    "sha256": "1b53970690556da7e8b85eb4788c9fe08f5034ed562ce8f3b81a670c4b471be4"
+  },
+  "latent": {
+    "name": "latent",
+    "step": 1400,
+    "low": 1.0,
+    "parameters": 346518,
+    "sha256": "88aaba8c0c4d3cd7d6e2a3811c8d6204f769324cf4e3b250f56ecdeb63ce760d"
+  },
+  "long": {
+    "name": "long",
+    "step": 3600,
+    "low": 0.85,
+    "parameters": 292710,
+    "sha256": "66ac84080fb879aac9a71834a984a7f9a0e680dcead49b9e0f7c14c5d0969f1e"
+  },
+  "wide": {
+    "name": "wide",
+    "step": 3600,
+    "low": 1.0,
+    "parameters": 346518,
+    "sha256": "5a1888ca3dff1e74ada4d37e788819e60d3663d4098f793786c9e88c3419d174"
+  },
+  "local": {
+    "name": "local",
+    "step": 2500,
+    "low": 1.0,
+    "parameters": 292710,
+    "sha256": "a62290abfd5026619188b03bd8491527ed964d889f940d8a56eacd055f6c4c5d"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "C2": {
+    "seed": 0,
+    "sha256": "0f0affc42ada0e360ec17bbd4a826bc4661db0d4b3109fc7257f4e39e1d2d7a6"
+  },
+  "wide": {
+    "name": "wide",
+    "step": 3600,
+    "low": 1.0,
+    "parameters": 346518,
+    "sha256": "5a1888ca3dff1e74ada4d37e788819e60d3663d4098f793786c9e88c3419d174"
+  }
+}

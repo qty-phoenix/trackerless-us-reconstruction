@@ -1,0 +1,222 @@
+{
+  "internal_test": {
+    "LPE": {
+      "means": {
+        "wide": 0.1136390483434441,
+        "balance": 0.1096605514628718,
+        "mean": 0.10816529035191558
+      },
+      "n": 120,
+      "subject_wins": {
+        "balance": 5,
+        "mean": 5
+      }
+    },
+    "GPE": {
+      "means": {
+        "wide": 8.161302107758356,
+        "balance": 7.801730362184711,
+        "mean": 7.544243599104302
+      },
+      "n": 120,
+      "subject_wins": {
+        "balance": 4,
+        "mean": 5
+      }
+    },
+    "end_GPE": {
+      "means": {
+        "wide": 14.195462030012107,
+        "balance": 13.20932761208706,
+        "mean": 12.87571956150755
+      },
+      "n": 120,
+      "subject_wins": {
+        "balance": 5,
+        "mean": 5
+      }
+    },
+    "plane_pixel_mm": {
+      "means": {
+        "wide": 0.06194593139463939,
+        "balance": 0.05983757097934066,
+        "mean": 0.05906817853591807
+      },
+      "n": 120,
+      "subject_wins": {
+        "balance": 5,
+        "mean": 5
+      }
+    },
+    "normal_pixel_mm": {
+      "means": {
+        "wide": 0.08363439505613557,
+        "balance": 0.08071475090437893,
+        "mean": 0.07957725832868857
+      },
+      "n": 120,
+      "subject_wins": {
+        "balance": 5,
+        "mean": 5
+      }
+    },
+    "tilt_deg": {
+      "means": {
+        "wide": 0.05362380674412853,
+        "balance": 0.05157007939461298,
+        "mean": 0.0509882703106933
+      },
+      "n": 120,
+      "subject_wins": {
+        "balance": 5,
+        "mean": 5
+      }
+    },
+    "plane_dominant_normal_mm": {
+      "means": {
+        "wide": 0.08673313375222814,
+        "balance": 0.08252073263128047,
+        "mean": 0.08091960522173078
+      },
+      "n": 113,
+      "subject_wins": {
+        "balance": 5,
+        "mean": 5
+      }
+    },
+    "normal_dominant_normal_mm": {
+      "means": {
+        "wide": 0.10243605887077482,
+        "balance": 0.09737883932236521,
+        "mean": 0.09793736912461529
+      },
+      "n": 101,
+      "subject_wins": {
+        "balance": 5,
+        "mean": 5
+      }
+    },
+    "mixed_motion_normal_mm": {
+      "means": {
+        "wide": 0.10180954325651784,
+        "balance": 0.09832888833246557,
+        "mean": 0.09768501952118196
+      },
+      "n": 120,
+      "subject_wins": {
+        "balance": 5,
+        "mean": 5
+      }
+    }
+  },
+  "external_val": {
+    "LPE": {
+      "means": {
+        "wide": 0.10993566168651803,
+        "balance": 0.10403484576520328,
+        "mean": 0.10352257702436783
+      },
+      "n": 72,
+      "subject_wins": {
+        "balance": 3,
+        "mean": 3
+      }
+    },
+    "GPE": {
+      "means": {
+        "wide": 8.98291083286297,
+        "balance": 8.13183909343161,
+        "mean": 8.157941615096926
+      },
+      "n": 72,
+      "subject_wins": {
+        "balance": 3,
+        "mean": 3
+      }
+    },
+    "end_GPE": {
+      "means": {
+        "wide": 17.084615208800034,
+        "balance": 15.221512034004894,
+        "mean": 15.404905676932625
+      },
+      "n": 72,
+      "subject_wins": {
+        "balance": 3,
+        "mean": 3
+      }
+    },
+    "plane_pixel_mm": {
+      "means": {
+        "wide": 0.060531442410743715,
+        "balance": 0.05844373916271308,
+        "mean": 0.0575765548623412
+      },
+      "n": 72,
+      "subject_wins": {
+        "balance": 3,
+        "mean": 3
+      }
+    },
+    "normal_pixel_mm": {
+      "means": {
+        "wide": 0.08040141918621249,
+        "balance": 0.07534147563579485,
+        "mean": 0.07536169820408178
+      },
+      "n": 72,
+      "subject_wins": {
+        "balance": 3,
+        "mean": 3
+      }
+    },
+    "tilt_deg": {
+      "means": {
+        "wide": 0.04989460275400999,
+        "balance": 0.04686888732113585,
+        "mean": 0.046996488559233426
+      },
+      "n": 72,
+      "subject_wins": {
+        "balance": 3,
+        "mean": 3
+      }
+    },
+    "plane_dominant_normal_mm": {
+      "means": {
+        "wide": 0.08195634531741891,
+        "balance": 0.07592517661797596,
+        "mean": 0.07573664226626474
+      },
+      "n": 68,
+      "subject_wins": {
+        "balance": 3,
+        "mean": 3
+      }
+    },
+    "normal_dominant_normal_mm": {
+      "means": {
+        "wide": 0.09885092075571565,
+        "balance": 0.09024245894888723,
+        "mean": 0.09309547145914707
+      },
+      "n": 54,
+      "subject_wins": {
+        "balance": 3,
+        "mean": 3
+      }
+    },
+    "mixed_motion_normal_mm": {
+      "means": {
+        "wide": 0.09541567411696165,
+        "balance": 0.09053893977817944,
+        "mean": 0.09081314703620937
+      },
+      "n": 72,
+      "subject_wins": {
+        "balance": 3,
+        "mean": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "mean",
+  "seed": 0,
+  "metric": "LPE + 0.003 GPE",
+  "scores": {
+    "wide": 0.13616800123059541,
+    "bands": 0.1362824170220465,
+    "evidence": 0.13396638768121072,
+    "spatial": 0.13394452973406393,
+    "balance": 0.13223920721360782,
+    "mean": 0.12972987041173997,
+    "frequency": 0.12994878590065062
+  },
+  "weights": {
+    "wide": "5a1888ca3dff1e74ada4d37e788819e60d3663d4098f793786c9e88c3419d174",
+    "evidence": "1c463608fb01a42ed4da02fbae818abd1be9466295543f43835c8cc12fcb156d",
+    "balance": "60dd006bcaa79c5d6b818b16b523b0fb4904ccce1f5e496d137c6d0b38ed8341"
+  }
+}

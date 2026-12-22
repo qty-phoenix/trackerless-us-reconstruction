@@ -1,0 +1,11 @@
+{
+  "name": "wide",
+  "model": {
+    "name": "wide",
+    "step": 3600,
+    "low": 1.0,
+    "parameters": 346518,
+    "sha256": "5a1888ca3dff1e74ada4d37e788819e60d3663d4098f793786c9e88c3419d174"
+  },
+  "metric": "LPE + 0.003 GPE"
+}
